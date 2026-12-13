@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hiragana: the full chart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --paper:#F4F5F1; --sheet:#FFFFFF; --ink:#1D2433; --muted:#646B78; --rule:#DCDFE5;
+  --seal:#B3261E; --seal-wash:#FBEDEC; --chip:#E7E9EF; --indigo:#2C3E73; --indigo-wash:#E9EDF7;
+  --jp:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;
+  --en:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --paper:#15181F; --sheet:#1C2029; --ink:#E6E8EE; --muted:#9AA1AD; --rule:#2E3340;
+    --seal:#F2837B; --seal-wash:#3A2224; --chip:#262B36; --indigo:#8FA6E8; --indigo-wash:#232B40;
+  }}/*theme-dark*/:root[data-theme="dark"]{
+    --paper:#15181F; --sheet:#1C2029; --ink:#E6E8EE; --muted:#9AA1AD; --rule:#2E3340;
+    --seal:#F2837B; --seal-wash:#3A2224; --chip:#262B36; --indigo:#8FA6E8; --indigo-wash:#232B40;
+  }
+:root[data-theme="dark"]{
+  --paper:#15181F; --sheet:#1C2029; --ink:#E6E8EE; --muted:#9AA1AD; --rule:#2E3340;
+  --seal:#F2837B; --seal-wash:#3A2224; --chip:#262B36; --indigo:#8FA6E8; --indigo-wash:#232B40;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--en);font-size:16px;line-height:1.45}
+header{max-width:960px;margin:0 auto;padding:2rem 1.25rem .6rem}
+h1{font-family:var(--jp);font-weight:600;font-size:clamp(2.2rem,7vw,3.6rem);margin:0;line-height:1.1;letter-spacing:.02em}
+.sub{margin:.6rem 0 0;color:var(--muted);max-width:62ch}
+.controls{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--rule)}
+.controls-inner{max-width:960px;margin:0 auto;padding:.6rem 1.25rem;display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center}
+.seg{display:flex;background:var(--chip);border-radius:8px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.9rem;padding:.3rem .65rem;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--sheet);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--rule)}
+nav.jump{max-width:960px;margin:0 auto;padding:0 1.25rem .6rem;display:flex;gap:.4rem;overflow-x:auto;scrollbar-width:none}
+nav.jump a{flex:0 0 auto;text-decoration:none;color:var(--ink);font-size:.88rem;padding:.25rem .65rem;border:1px solid var(--rule);border-radius:999px;background:var(--sheet)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--indigo);outline-offset:2px}
+main{max-width:960px;margin:0 auto;padding:1rem 1.25rem 4rem}
+section.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;margin:1.5rem 0;padding:1.4rem 1.4rem 1.2rem;scroll-margin-top:96px}
+.sheet h2{margin:0;display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
+.sheet h2 .jp{font-family:var(--jp);font-weight:600;font-size:1.7rem}
+.sheet h2 .en{font-size:1.05rem;color:var(--muted);font-weight:400}
+.intro{margin:.5rem 0 0;color:var(--muted);font-size:.95rem;max-width:64ch}
+.no-romaji .rj{visibility:hidden}
+
+/* the charts */
+.chart{margin-top:1.1rem;display:grid;gap:.3rem;grid-template-columns:1.6rem repeat(5,1fr)}
+.chart.y{grid-template-columns:1.6rem repeat(3,1fr)}
+.chart .hd{font-size:.78rem;color:var(--muted);text-align:center;font-style:italic;padding-bottom:.1rem}
+.chart .lb{font-size:.82rem;color:var(--muted);display:grid;place-items:center;font-weight:600}
+.chart .lb small{font-weight:400;font-size:.9em;opacity:.8}
+.cell{display:grid;place-items:center;gap:.05rem;padding:.42rem .15rem .3rem;border:1px solid var(--rule);border-radius:6px;background:var(--paper);color:inherit;font:inherit;cursor:pointer;text-align:center;min-width:0}
+.cell:hover,.cell:focus-visible{border-color:var(--indigo);background:var(--indigo-wash)}
+.cell .hg{font-family:var(--jp);font-size:clamp(1.4rem,6.2vw,2rem);line-height:1.15}
+.cell .rj{font-style:italic;color:var(--muted);font-size:.74rem;line-height:1.2}
+.cell.odd{border-color:var(--seal)}
+.cell.odd .rj{color:var(--seal)}
+.cell .fn{display:block;font-size:.62rem;color:var(--seal);line-height:1.15;margin-top:.1rem}
+.no-romaji .cell .fn{visibility:hidden}
+.gap{border:1px dashed var(--rule);border-radius:6px;opacity:.45}
+.cell.playing{border-color:var(--indigo);background:var(--indigo-wash)}
+
+/* beats */
+.beat{border-top:1px solid var(--rule);margin-top:1.1rem;padding-top:1rem}
+.beat:first-of-type{border-top:0;padding-top:0}
+.beat h3{margin:0;display:flex;align-items:baseline;gap:.6rem}
+.beat h3 .mk{font-family:var(--jp);font-size:2rem;line-height:1;color:var(--seal)}
+.beat h3 .nm{font-size:1.05rem;font-weight:600}
+.beat .what{margin:.4rem 0 0;color:var(--muted);font-size:.95rem;max-width:64ch}
+.pairs{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
+.pair{flex:1 1 260px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:.6rem .7rem;display:flex;align-items:center;gap:.6rem}
+.pair .side{flex:1 1 0;min-width:0}
+.pair .vs{color:var(--muted);font-size:.8rem;font-style:italic}
+.pair .w{font-family:var(--jp);font-size:1.3rem;display:block;line-height:1.2}
+.pair .r{font-style:italic;color:var(--muted);font-size:.8rem;display:block}
+.pair .e{font-size:.85rem;display:block}
+.more{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem}
+.mw{border:1px solid var(--rule);border-radius:999px;background:var(--paper);padding:.25rem .7rem;font-size:.85rem;display:inline-flex;align-items:baseline;gap:.4rem}
+.mw .w{font-family:var(--jp);font-size:1.05rem;white-space:nowrap}
+.mw .r{font-style:italic;color:var(--muted);font-size:.78rem}
+.mw .n{color:var(--seal);font-size:.75rem}
+
+/* notes */
+.note{border-top:1px solid var(--rule);padding:.9rem 0 .2rem;display:grid;grid-template-columns:2.6rem 1fr;gap:.2rem .8rem;align-items:start}
+.note:first-of-type{border-top:0}
+.note .k{font-family:var(--jp);font-size:2rem;line-height:1;color:var(--seal);grid-row:span 2;text-align:center}
+.note .head{font-weight:600}
+.note .body{display:block;color:var(--muted);font-size:.93rem;max-width:62ch}
+.note .ex{display:block;margin-top:.4rem;font-size:.9rem;cursor:pointer}
+.note .ex .w{font-family:var(--jp);font-size:1.05rem}
+.note .ex .r{font-style:italic;color:var(--muted);margin-left:.4rem}
+.note .ex .e{margin-left:.4rem}
+
+/* look-alikes */
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.7rem;margin-top:1rem}
+.set{border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:.7rem .8rem}
+.set .row{display:flex;gap:.5rem;align-items:baseline}
+.set .one{display:grid;place-items:center}
+.set .one .hg{font-family:var(--jp);font-size:2.1rem;line-height:1.1}
+.set .one .rj{font-style:italic;color:var(--muted);font-size:.75rem}
+.set .tell{margin:.45rem 0 0;font-size:.86rem;color:var(--muted)}
+
+/* next */
+.next{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.7rem;margin-top:1rem}
+.nx{display:block;text-decoration:none;color:inherit;border:1px solid var(--rule);border-radius:6px;background:var(--paper);padding:.7rem .8rem}
+.nx:hover{border-color:var(--indigo);background:var(--indigo-wash)}
+.nx .jp{font-family:var(--jp);font-size:1.15rem;display:block}
+.nx b{display:block;margin-top:.1rem}
+.nx .d{display:block;color:var(--muted);font-size:.85rem;margin-top:.15rem}
+@media (max-width:520px){
+  section.sheet{padding:1.1rem .8rem 1rem}
+  .chart{gap:.22rem;grid-template-columns:1.1rem repeat(5,1fr)}
+  .chart.y{grid-template-columns:1.1rem repeat(3,1fr)}
+  .cell{padding:.35rem .05rem .25rem}
+  .note{grid-template-columns:2rem 1fr;gap:.2rem .5rem}
+}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#B3261E">
+<link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<header>
+  <h1>ひらがな</h1>
+  <p class="sub">Every hiragana sign in one place. The forty-six basic signs come first, then the two marks that change a sound, then the small signs that combine. The notes at the end cover the handful that do not behave the way the chart suggests.</p>
+</header>
+<div class="controls">
+  <div class="controls-inner">
+    <div class="seg" role="group" aria-label="Romaji">
+      <button data-romaji="on" aria-pressed="true">Rōmaji on</button>
+      <button data-romaji="off" aria-pressed="false">Off</button>
+    </div>
+    <span style="color:var(--muted);font-size:.85rem">Tap any sign to hear it</span>
+  </div>
+  <nav class="jump" id="jump"></nav>
+</div>
+<main id="main"></main>
+<script src="../assets/common.js?v=c7b1cad390"></script>
+<script>
+const D = {"lede":"Every hiragana sign in one place. The forty-six basic signs come first, then the two marks that change a sound, then the small signs that combine. The notes at the end cover the handful that do not behave the way the chart suggests.","vowels":["a","i","u","e","o"],"basic":{"title":"The forty-six signs","jp":"五十音","intro":"Read across: each row keeps the same consonant and runs through the five vowels a, i, u, e, o. That order is the one Japanese dictionaries, menus and forms use, so it is worth knowing by heart. Four signs do not follow their row, and are marked.","rows":[{"c":"","cells":[["あ","a"],["い","i"],["う","u"],["え","e"],["お","o"]]},{"c":"k","cells":[["か","ka"],["き","ki"],["く","ku"],["け","ke"],["こ","ko"]]},{"c":"s","cells":[["さ","sa"],["し","shi","not si"],["す","su"],["せ","se"],["そ","so"]]},{"c":"t","cells":[["た","ta"],["ち","chi","not ti"],["つ","tsu","not tu"],["て","te"],["と","to"]]},{"c":"n","cells":[["な","na"],["に","ni"],["ぬ","nu"],["ね","ne"],["の","no"]]},{"c":"h","cells":[["は","ha"],["ひ","hi"],["ふ","fu","not hu"],["へ","he"],["ほ","ho"]]},{"c":"m","cells":[["ま","ma"],["み","mi"],["む","mu"],["め","me"],["も","mo"]]},{"c":"y","cells":[["や","ya"],null,["ゆ","yu"],null,["よ","yo"]]},{"c":"r","cells":[["ら","ra"],["り","ri"],["る","ru"],["れ","re"],["ろ","ro"]]},{"c":"w","cells":[["わ","wa"],null,null,null,["を","o","only the object particle"]]},{"c":"n","cells":[["ん","n"],null,null,null,null]}]},"dakuten":{"title":"Two marks that change the sound","jp":"濁点・半濁点","intro":"Two strokes in the top right, called dakuten, soften a consonant: k becomes g, s becomes z, t becomes d, h becomes b. A small circle, handakuten, turns h into p. The signs themselves are the ones you have already learnt.","rows":[{"c":"g","from":"k","cells":[["が","ga"],["ぎ","gi"],["ぐ","gu"],["げ","ge"],["ご","go"]]},{"c":"z","from":"s","cells":[["ざ","za"],["じ","ji","not zi"],["ず","zu"],["ぜ","ze"],["ぞ","zo"]]},{"c":"d","from":"t","cells":[["だ","da"],["ぢ","ji","rare"],["づ","zu","rare"],["で","de"],["ど","do"]]},{"c":"b","from":"h","cells":[["ば","ba"],["び","bi"],["ぶ","bu"],["べ","be"],["ぼ","bo"]]},{"c":"p","from":"h","cells":[["ぱ","pa"],["ぴ","pi"],["ぷ","pu"],["ぺ","pe"],["ぽ","po"]]}]},"yoon":{"title":"Small や ゆ よ","jp":"拗音","intro":"A small や, ゆ or よ after an i-column sign glues the two together into one beat. きや is two beats, ki-ya. きゃ is one, kya. Notice the small sign sits low and takes less room than a full-size one.","cols":["ya","yu","yo"],"rows":[{"c":"k","cells":[["きゃ","kya"],["きゅ","kyu"],["きょ","kyo"]]},{"c":"s","cells":[["しゃ","sha"],["しゅ","shu"],["しょ","sho"]]},{"c":"t","cells":[["ちゃ","cha"],["ちゅ","chu"],["ちょ","cho"]]},{"c":"n","cells":[["にゃ","nya"],["にゅ","nyu"],["にょ","nyo"]]},{"c":"h","cells":[["ひゃ","hya"],["ひゅ","hyu"],["ひょ","hyo"]]},{"c":"m","cells":[["みゃ","mya"],["みゅ","myu"],["みょ","myo"]]},{"c":"r","cells":[["りゃ","rya"],["りゅ","ryu"],["りょ","ryo"]]},{"c":"g","cells":[["ぎゃ","gya"],["ぎゅ","gyu"],["ぎょ","gyo"]]},{"c":"j","cells":[["じゃ","ja"],["じゅ","ju"],["じょ","jo"]]},{"c":"b","cells":[["びゃ","bya"],["びゅ","byu"],["びょ","byo"]]},{"c":"p","cells":[["ぴゃ","pya"],["ぴゅ","pyu"],["ぴょ","pyo"]]}]},"beats":{"title":"Signs that change the length","jp":"促音・長音","intro":"Japanese is counted in beats, and every sign is one beat. Two things add a beat without adding a new sound.","items":[{"mark":"っ","name":"Small つ","what":"Holds the next consonant and takes a beat of silence of its own. Written small, like the small や ゆ よ.","pairs":[{"a":"きて","ar":"kite","ae":"come","b":"きって","br":"kitte","be":"stamp"},{"a":"いしょ","ar":"isho","ae":"a will","b":"いっしょ","br":"issho","be":"together"}],"more":[{"w":"がっこう","r":"gakkou","e":"school"},{"w":"ざっし","r":"zasshi","e":"magazine"},{"w":"きっぷ","r":"kippu","e":"ticket"}]},{"mark":"ああ","name":"Long vowels","what":"A vowel held for two beats, written by adding a vowel sign rather than a dash. The a, i and u rows add their own vowel; the e row usually adds い and the o row usually adds う.","pairs":[{"a":"おばさん","ar":"obasan","ae":"aunt","b":"おばあさん","br":"obaasan","be":"grandmother"},{"a":"ゆき","ar":"yuki","ae":"snow","b":"ゆうき","br":"yuuki","be":"courage"}],"more":[{"w":"おかあさん","r":"okaasan","e":"mother"},{"w":"おにいさん","r":"oniisan","e":"older brother"},{"w":"せんせい","r":"sensei","e":"teacher"},{"w":"おとうさん","r":"otousan","e":"father"},{"w":"とおい","r":"tooi","e":"far","note":"adds お, not う"}]}]},"notes":{"title":"The ones that catch people out","jp":"注意","items":[{"k":"は","head":"は is read wa when it marks the topic","body":"わたし は イギリス人 です reads watashi wa. Everywhere else は is ha, as in はな, flower.","ex":{"w":"わたし は 学生 です","r":"watashi wa gakusei desu","e":"I am a student"}},{"k":"へ","head":"へ is read e when it points somewhere","body":"東京 へ 行きます reads Toukyou e. Everywhere else へ is he, as in へや, room.","ex":{"w":"東京 へ 行きます","r":"Toukyou e ikimasu","e":"I am going to Tokyo"}},{"k":"を","head":"を sounds exactly like お","body":"It is used for one job only, marking the thing a verb acts on, so if you hear o at the end of a noun before a verb it is almost certainly を. Older books write it wo.","ex":{"w":"水 を 飲みます","r":"mizu o nomimasu","e":"I drink water"}},{"k":"ふ","head":"ふ is neither the English f nor an h","body":"The lips come close but do not touch the teeth, more like blowing out a candle. Writing it fu is the nearest English gets, and hu turns up in some older romanisation systems.","ex":{"w":"お風呂","r":"ofuro","e":"bath"}},{"k":"ん","head":"ん is the only sign that stands alone as a consonant","body":"It still takes a full beat. にほん is ni-ho-n, three beats, not two. Its sound bends to what follows: nearer m before b, p and m, nearer ng before k and g.","ex":{"w":"日本","r":"nihon","e":"Japan"}},{"k":"じ","head":"じ and ぢ both say ji, ず and づ both say zu","body":"じ and ず are the ordinary ones and cover almost every word. ぢ and づ appear mainly where a compound pushes ち or つ into a voiced sound: はな and ち give はなぢ, a nosebleed.","ex":{"w":"地図","r":"chizu","e":"map"}},{"k":"う","head":"う after o is usually just length","body":"おとうさん is otousan with a long o, not oto-u-san. The same goes for こうえん, kouen, a park.","ex":{"w":"公園","r":"kouen","e":"park"}}]},"lookalikes":{"title":"Easy to mix up","jp":"似ている字","intro":"These are the pairs that cost the most time early on. Look for the one stroke that differs.","sets":[{"of":[["れ","re"],["わ","wa"],["ね","ne"]],"tell":"All three share the same left upright. れ ends with a hook turning out, わ closes into a round belly, ね loops right round into a curl."},{"of":[["さ","sa"],["き","ki"]],"tell":"き has two crossbars, さ has one."},{"of":[["ぬ","nu"],["め","me"]],"tell":"ぬ finishes with a loop, め does not."},{"of":[["る","ru"],["ろ","ro"]],"tell":"る finishes with a loop, ろ does not. Same difference as ぬ and め."},{"of":[["は","ha"],["ほ","ho"]],"tell":"ほ has two crossbars on the right, は has one."},{"of":[["い","i"],["り","ri"]],"tell":"い is two separate strokes leaning apart, り is taller with the strokes closing in."},{"of":[["つ","tsu"],["う","u"]],"tell":"つ is one flat stroke. う has a short tick above it."},{"of":[["あ","a"],["お","o"]],"tell":"あ has a crossbar through a closed loop, お has a tick on the right and no closed loop."}]},"next":[{"href":"kana-words.html","jp":"かなの言葉","en":"Kana words","d":"The words you write in hiragana rather than kanji, grouped by use."},{"href":"katakana-words.html","jp":"カタカナの言葉","en":"Katakana words","d":"The other syllabary, used for loanwords, by topic."},{"href":"kana-sounds.html","jp":"かなの音","en":"Kana and their sounds","d":"Deeper: the signs built from each sign, spellings that sound alike, and pitch."}]};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// one tappable square: the sign, its rōmaji, and a note when the sign breaks its row's pattern
+function cell(c){
+  if(!c) return '<span class="gap"></span>';
+  const [hg, rj, fn] = c;
+  return `<button type="button" class="cell${fn ? " odd" : ""}" data-say="${esc(hg)}" aria-label="${esc(hg)}, ${esc(rj)}">`
+       + `<span class="hg">${esc(hg)}</span><span class="rj">${esc(rj)}</span>`
+       + (fn ? `<span class="fn">${esc(fn)}</span>` : "") + `</button>`;
+}
+
+function chart(sec, cols, wide){
+  const head = `<span></span>` + cols.map(v => `<span class="hd rj">${esc(v)}</span>`).join("");
+  const rows = sec.rows.map(r => {
+    const lb = r.from ? `<span class="lb">${esc(r.from)}<small>→</small>${esc(r.c)}</span>`
+                      : `<span class="lb">${esc(r.c) || "&nbsp;"}</span>`;
+    return lb + r.cells.map(cell).join("");
+  }).join("");
+  return `<div class="chart${wide ? "" : " y"}">${head}${rows}</div>`;
+}
+
+function sheet(id, title, jp, intro, body){
+  return `<section class="sheet" id="${id}"><h2><span class="jp">${esc(jp)}</span><span class="en">${esc(title)}</span></h2>`
+       + (intro ? `<p class="intro">${esc(intro)}</p>` : "") + body + `</section>`;
+}
+
+function word(w, r, e, n){
+  return `<span class="mw" data-say="${esc(w)}" role="button" tabindex="0">`
+       + `<span class="w">${esc(w)}</span><span class="r rj">${esc(r)}</span><span class="e">${esc(e)}</span>`
+       + (n ? `<span class="n">${esc(n)}</span>` : "") + `</span>`;
+}
+
+function beats(sec){
+  return sec.items.map(it => {
+    const pairs = it.pairs.map(p =>
+      `<span class="pair"><span class="side" data-say="${esc(p.a)}" role="button" tabindex="0">`
+      + `<span class="w">${esc(p.a)}</span><span class="r rj">${esc(p.ar)}</span><span class="e">${esc(p.ae)}</span></span>`
+      + `<span class="vs">vs</span>`
+      + `<span class="side" data-say="${esc(p.b)}" role="button" tabindex="0">`
+      + `<span class="w">${esc(p.b)}</span><span class="r rj">${esc(p.br)}</span><span class="e">${esc(p.be)}</span></span></span>`).join("");
+    const more = it.more.map(m => word(m.w, m.r, m.e, m.note)).join("");
+    return `<div class="beat"><h3><span class="mk">${esc(it.mark)}</span><span class="nm">${esc(it.name)}</span></h3>`
+         + `<p class="what">${esc(it.what)}</p><div class="pairs">${pairs}</div><div class="more">${more}</div></div>`;
+  }).join("");
+}
+
+function notes(sec){
+  return sec.items.map(n =>
+    `<div class="note"><span class="k">${esc(n.k)}</span><span class="head">${esc(n.head)}</span>`
+    + `<span><span class="body">${esc(n.body)}</span>`
+    + `<span class="ex" data-say="${esc(n.ex.w)}" role="button" tabindex="0"><span class="w">${esc(n.ex.w)}</span>`
+    + `<span class="r rj">${esc(n.ex.r)}</span><span class="e">${esc(n.ex.e)}</span></span></span></div>`).join("");
+}
+
+function lookalikes(sec){
+  return `<div class="sets">` + sec.sets.map(s =>
+    `<div class="set"><div class="row">` + s.of.map(([hg, rj]) =>
+      `<span class="one" data-say="${esc(hg)}" role="button" tabindex="0"><span class="hg">${esc(hg)}</span><span class="rj">${esc(rj)}</span></span>`).join("")
+    + `</div><p class="tell">${esc(s.tell)}</p></div>`).join("") + `</div>`;
+}
+
+const parts = [
+  ["basic",      sheet("basic", D.basic.title, D.basic.jp, D.basic.intro, chart(D.basic, D.vowels, true))],
+  ["dakuten",    sheet("dakuten", D.dakuten.title, D.dakuten.jp, D.dakuten.intro, chart(D.dakuten, D.vowels, true))],
+  ["yoon",       sheet("yoon", D.yoon.title, D.yoon.jp, D.yoon.intro, chart(D.yoon, D.yoon.cols, false))],
+  ["beats",      sheet("beats", D.beats.title, D.beats.jp, D.beats.intro, beats(D.beats))],
+  ["notes",      sheet("notes", D.notes.title, D.notes.jp, "", notes(D.notes))],
+  ["lookalikes", sheet("lookalikes", D.lookalikes.title, D.lookalikes.jp, D.lookalikes.intro, lookalikes(D.lookalikes))],
+  ["next",       sheet("next", "Where to go next", "つぎは", "", `<div class="next">` + D.next.map(n =>
+                   `<a class="nx" href="${esc(n.href)}"><span class="jp">${esc(n.jp)}</span><b>${esc(n.en)}</b><span class="d">${esc(n.d)}</span></a>`).join("") + `</div>`)]
+];
+document.getElementById("main").innerHTML = parts.map(p => p[1]).join("");
+document.getElementById("jump").innerHTML = parts.map(([id]) => {
+  const h = document.getElementById(id).querySelector("h2 .en").textContent;
+  return `<a href="#${id}">${esc(h)}</a>`;
+}).join("");
+
+// rōmaji on or off, remembered for next time
+(function(){
+  let v = "on";
+  try{ v = localStorage.getItem("hiragana") || "on"; }catch(e){}
+  const set = x => {
+    v = x;
+    document.body.classList.toggle("no-romaji", v === "off");
+    document.querySelectorAll("[data-romaji]").forEach(b => b.setAttribute("aria-pressed", b.dataset.romaji === v));
+    try{ localStorage.setItem("hiragana", v); }catch(e){}
+  };
+  document.querySelectorAll("[data-romaji]").forEach(b => b.addEventListener("click", () => set(b.dataset.romaji)));
+  set(v);
+})();
+</script>
+</body>
+</html>

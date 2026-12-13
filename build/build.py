@@ -727,6 +727,8 @@ write("kanji/learn-n5-n4.html", '<!DOCTYPE html><meta charset="utf-8"><title>Mov
 _vocab = vocabulary()
 write("words/vocabulary.html", fill("vocabulary.html", DATA=dump(_vocab), KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS,
       COUNT=f"{len(_vocab):,}"))
+_hira = load("hiragana.json")
+write("kana/hiragana.html", fill("hiragana.html", DATA=dump(_hira), LEDE=_hira["lede"]))
 write("kana/kana-sounds.html", fill("kana-sounds.html", KANJI_SET=KANJI_SET))
 write("kana/kana-words.html", fill("kana-words.html", DATA=dump(kana_words("kana-words.json")), KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS,
       TITLE="Kana words: the Japanese you write without kanji", H1="かなの言葉", STORE="kana-words", FROM="kw",

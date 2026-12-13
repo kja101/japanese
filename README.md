@@ -20,6 +20,7 @@ Open `index.html` locally or visit the site: <https://kja101.github.io/japanese/
 | `words/grammar.html` | 112 grammar patterns from N5 to N2, with a cumulative level switch: meaning, how to form each, usage notes, and examples with audio. |
 | `words/sentence-builder.html` | **The grammar behind it.** 1,465 sentences in 13 situations, in colour-coded blocks with a level switch, the English order beside the Japanese, and all N5/N4 verbs and adjectives with their forms. |
 | `words/phrase-guide.html` | Earlier phrase guide, now included in the phrasebook. Kept so old links still work; not part of the build. |
+| `kana/hiragana.html` | **The hiragana chart.** All 46 signs, the dakuten and handakuten rows, the small や ゆ よ combinations, small っ and long vowels, the signs that break their row, and the look-alike pairs. Tap any sign to hear it. |
 | `kana/kana-words.html` | 454 N5–N2 words written in kana, grouped by use (greetings, question and pointing words, linking words, adverbs, sound words, verbs, nouns by topic), with example sentences. |
 | `kana/katakana-words.html` | 353 N5–N2 loanwords by topic, with notes on false friends and non-English origins, and example sentences. |
 | `kana/kana-sounds.html` | Kana by sign family, by sound, and same-sound words with pitch patterns. |
@@ -102,6 +103,7 @@ so it could not check, or still saving pages for offline use.
 | The other example sentences | `data/sentences-extra.json` |
 | Phrasebook sections and swap-in words | `data/phrasebook.json` |
 | Situation topics, kanji rows and notes | `data/situation.json` |
+| The hiragana chart | `data/hiragana.json`, rendered by `src/hiragana.html` |
 | Kana words and their groups | `data/kana-words.json` (hiragana), `data/katakana-words.json` (katakana); both pages share `src/kana-words.html` |
 | Grammar patterns and examples | `data/grammar.json` |
 | Offline caching | `src/sw.js` (the build writes `sw.js` with the file list and a version) |
