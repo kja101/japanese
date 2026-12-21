@@ -1,53 +1,609 @@
 {
  "lede": "Every hiragana sign in one place. The forty-six basic signs come first, then the two marks that change a sound, then the small signs that combine. The notes at the end cover the handful that do not behave the way the chart suggests.",
- "vowels": ["a", "i", "u", "e", "o"],
+ "vowels": [
+  "a",
+  "i",
+  "u",
+  "e",
+  "o"
+ ],
  "basic": {
   "title": "The forty-six signs",
   "jp": "五十音",
   "intro": "Read across: each row keeps the same consonant and runs through the five vowels a, i, u, e, o. That order is the one Japanese dictionaries, menus and forms use, so it is worth knowing by heart. Four signs do not follow their row, and are marked.",
   "rows": [
-   {"c": "", "cells": [["あ", "a"], ["い", "i"], ["う", "u"], ["え", "e"], ["お", "o"]]},
-   {"c": "k", "cells": [["か", "ka"], ["き", "ki"], ["く", "ku"], ["け", "ke"], ["こ", "ko"]]},
-   {"c": "s", "cells": [["さ", "sa"], ["し", "shi", "not si"], ["す", "su"], ["せ", "se"], ["そ", "so"]]},
-   {"c": "t", "cells": [["た", "ta"], ["ち", "chi", "not ti"], ["つ", "tsu", "not tu"], ["て", "te"], ["と", "to"]]},
-   {"c": "n", "cells": [["な", "na"], ["に", "ni"], ["ぬ", "nu"], ["ね", "ne"], ["の", "no"]]},
-   {"c": "h", "cells": [["は", "ha"], ["ひ", "hi"], ["ふ", "fu", "not hu"], ["へ", "he"], ["ほ", "ho"]]},
-   {"c": "m", "cells": [["ま", "ma"], ["み", "mi"], ["む", "mu"], ["め", "me"], ["も", "mo"]]},
-   {"c": "y", "cells": [["や", "ya"], null, ["ゆ", "yu"], null, ["よ", "yo"]]},
-   {"c": "r", "cells": [["ら", "ra"], ["り", "ri"], ["る", "ru"], ["れ", "re"], ["ろ", "ro"]]},
-   {"c": "w", "cells": [["わ", "wa"], null, null, null, ["を", "o", "only the object particle"]]},
-   {"c": "n", "cells": [["ん", "n"], null, null, null, null]}
+   {
+    "c": "",
+    "cells": [
+     [
+      "あ",
+      "a"
+     ],
+     [
+      "い",
+      "i"
+     ],
+     [
+      "う",
+      "u"
+     ],
+     [
+      "え",
+      "e"
+     ],
+     [
+      "お",
+      "o"
+     ]
+    ]
+   },
+   {
+    "c": "k",
+    "cells": [
+     [
+      "か",
+      "ka"
+     ],
+     [
+      "き",
+      "ki"
+     ],
+     [
+      "く",
+      "ku"
+     ],
+     [
+      "け",
+      "ke"
+     ],
+     [
+      "こ",
+      "ko"
+     ]
+    ]
+   },
+   {
+    "c": "s",
+    "cells": [
+     [
+      "さ",
+      "sa"
+     ],
+     [
+      "し",
+      "shi",
+      "not si"
+     ],
+     [
+      "す",
+      "su"
+     ],
+     [
+      "せ",
+      "se"
+     ],
+     [
+      "そ",
+      "so"
+     ]
+    ]
+   },
+   {
+    "c": "t",
+    "cells": [
+     [
+      "た",
+      "ta"
+     ],
+     [
+      "ち",
+      "chi",
+      "not ti"
+     ],
+     [
+      "つ",
+      "tsu",
+      "not tu"
+     ],
+     [
+      "て",
+      "te"
+     ],
+     [
+      "と",
+      "to"
+     ]
+    ]
+   },
+   {
+    "c": "n",
+    "cells": [
+     [
+      "な",
+      "na"
+     ],
+     [
+      "に",
+      "ni"
+     ],
+     [
+      "ぬ",
+      "nu"
+     ],
+     [
+      "ね",
+      "ne"
+     ],
+     [
+      "の",
+      "no"
+     ]
+    ]
+   },
+   {
+    "c": "h",
+    "cells": [
+     [
+      "は",
+      "ha"
+     ],
+     [
+      "ひ",
+      "hi"
+     ],
+     [
+      "ふ",
+      "fu",
+      "not hu"
+     ],
+     [
+      "へ",
+      "he"
+     ],
+     [
+      "ほ",
+      "ho"
+     ]
+    ]
+   },
+   {
+    "c": "m",
+    "cells": [
+     [
+      "ま",
+      "ma"
+     ],
+     [
+      "み",
+      "mi"
+     ],
+     [
+      "む",
+      "mu"
+     ],
+     [
+      "め",
+      "me"
+     ],
+     [
+      "も",
+      "mo"
+     ]
+    ]
+   },
+   {
+    "c": "y",
+    "cells": [
+     [
+      "や",
+      "ya"
+     ],
+     null,
+     [
+      "ゆ",
+      "yu"
+     ],
+     null,
+     [
+      "よ",
+      "yo"
+     ]
+    ]
+   },
+   {
+    "c": "r",
+    "cells": [
+     [
+      "ら",
+      "ra"
+     ],
+     [
+      "り",
+      "ri"
+     ],
+     [
+      "る",
+      "ru"
+     ],
+     [
+      "れ",
+      "re"
+     ],
+     [
+      "ろ",
+      "ro"
+     ]
+    ]
+   },
+   {
+    "c": "w",
+    "cells": [
+     [
+      "わ",
+      "wa"
+     ],
+     null,
+     null,
+     null,
+     [
+      "を",
+      "o",
+      "only the object particle"
+     ]
+    ]
+   },
+   {
+    "c": "n",
+    "cells": [
+     [
+      "ん",
+      "n"
+     ],
+     null,
+     null,
+     null,
+     null
+    ]
+   }
   ]
  },
  "dakuten": {
   "title": "Two marks that change the sound",
   "jp": "濁点・半濁点",
-  "intro": "Two strokes in the top right, called dakuten, soften a consonant: k becomes g, s becomes z, t becomes d, h becomes b. A small circle, handakuten, turns h into p. The signs themselves are the ones you have already learnt.",
+  "intro": "Two strokes in the top right, called dakuten, switch a consonant on at the throat: k becomes g, s becomes z, t becomes d, h becomes b. Put a hand on your throat and say ka, then ga: the g buzzes and the k does not. A small circle, handakuten, turns h into p. The signs themselves are the ones you have already learnt.",
   "rows": [
-   {"c": "g", "from": "k", "cells": [["が", "ga"], ["ぎ", "gi"], ["ぐ", "gu"], ["げ", "ge"], ["ご", "go"]]},
-   {"c": "z", "from": "s", "cells": [["ざ", "za"], ["じ", "ji", "not zi"], ["ず", "zu"], ["ぜ", "ze"], ["ぞ", "zo"]]},
-   {"c": "d", "from": "t", "cells": [["だ", "da"], ["ぢ", "ji", "rare"], ["づ", "zu", "rare"], ["で", "de"], ["ど", "do"]]},
-   {"c": "b", "from": "h", "cells": [["ば", "ba"], ["び", "bi"], ["ぶ", "bu"], ["べ", "be"], ["ぼ", "bo"]]},
-   {"c": "p", "from": "h", "cells": [["ぱ", "pa"], ["ぴ", "pi"], ["ぷ", "pu"], ["ぺ", "pe"], ["ぽ", "po"]]}
+   {
+    "c": "g",
+    "from": "k",
+    "cells": [
+     [
+      "が",
+      "ga"
+     ],
+     [
+      "ぎ",
+      "gi"
+     ],
+     [
+      "ぐ",
+      "gu"
+     ],
+     [
+      "げ",
+      "ge"
+     ],
+     [
+      "ご",
+      "go"
+     ]
+    ]
+   },
+   {
+    "c": "z",
+    "from": "s",
+    "cells": [
+     [
+      "ざ",
+      "za"
+     ],
+     [
+      "じ",
+      "ji",
+      "not zi"
+     ],
+     [
+      "ず",
+      "zu"
+     ],
+     [
+      "ぜ",
+      "ze"
+     ],
+     [
+      "ぞ",
+      "zo"
+     ]
+    ]
+   },
+   {
+    "c": "d",
+    "from": "t",
+    "cells": [
+     [
+      "だ",
+      "da"
+     ],
+     [
+      "ぢ",
+      "ji",
+      "rare"
+     ],
+     [
+      "づ",
+      "zu",
+      "rare"
+     ],
+     [
+      "で",
+      "de"
+     ],
+     [
+      "ど",
+      "do"
+     ]
+    ]
+   },
+   {
+    "c": "b",
+    "from": "h",
+    "cells": [
+     [
+      "ば",
+      "ba"
+     ],
+     [
+      "び",
+      "bi"
+     ],
+     [
+      "ぶ",
+      "bu"
+     ],
+     [
+      "べ",
+      "be"
+     ],
+     [
+      "ぼ",
+      "bo"
+     ]
+    ]
+   },
+   {
+    "c": "p",
+    "from": "h",
+    "cells": [
+     [
+      "ぱ",
+      "pa"
+     ],
+     [
+      "ぴ",
+      "pi"
+     ],
+     [
+      "ぷ",
+      "pu"
+     ],
+     [
+      "ぺ",
+      "pe"
+     ],
+     [
+      "ぽ",
+      "po"
+     ]
+    ]
+   }
   ]
  },
  "yoon": {
   "title": "Small や ゆ よ",
   "jp": "拗音",
   "intro": "A small や, ゆ or よ after an i-column sign glues the two together into one beat. きや is two beats, ki-ya. きゃ is one, kya. Notice the small sign sits low and takes less room than a full-size one.",
-  "cols": ["ya", "yu", "yo"],
+  "cols": [
+   "ya",
+   "yu",
+   "yo"
+  ],
   "rows": [
-   {"c": "k", "cells": [["きゃ", "kya"], ["きゅ", "kyu"], ["きょ", "kyo"]]},
-   {"c": "s", "cells": [["しゃ", "sha"], ["しゅ", "shu"], ["しょ", "sho"]]},
-   {"c": "t", "cells": [["ちゃ", "cha"], ["ちゅ", "chu"], ["ちょ", "cho"]]},
-   {"c": "n", "cells": [["にゃ", "nya"], ["にゅ", "nyu"], ["にょ", "nyo"]]},
-   {"c": "h", "cells": [["ひゃ", "hya"], ["ひゅ", "hyu"], ["ひょ", "hyo"]]},
-   {"c": "m", "cells": [["みゃ", "mya"], ["みゅ", "myu"], ["みょ", "myo"]]},
-   {"c": "r", "cells": [["りゃ", "rya"], ["りゅ", "ryu"], ["りょ", "ryo"]]},
-   {"c": "g", "cells": [["ぎゃ", "gya"], ["ぎゅ", "gyu"], ["ぎょ", "gyo"]]},
-   {"c": "j", "cells": [["じゃ", "ja"], ["じゅ", "ju"], ["じょ", "jo"]]},
-   {"c": "b", "cells": [["びゃ", "bya"], ["びゅ", "byu"], ["びょ", "byo"]]},
-   {"c": "p", "cells": [["ぴゃ", "pya"], ["ぴゅ", "pyu"], ["ぴょ", "pyo"]]}
+   {
+    "c": "k",
+    "cells": [
+     [
+      "きゃ",
+      "kya"
+     ],
+     [
+      "きゅ",
+      "kyu"
+     ],
+     [
+      "きょ",
+      "kyo"
+     ]
+    ]
+   },
+   {
+    "c": "s",
+    "cells": [
+     [
+      "しゃ",
+      "sha"
+     ],
+     [
+      "しゅ",
+      "shu"
+     ],
+     [
+      "しょ",
+      "sho"
+     ]
+    ]
+   },
+   {
+    "c": "t",
+    "cells": [
+     [
+      "ちゃ",
+      "cha"
+     ],
+     [
+      "ちゅ",
+      "chu"
+     ],
+     [
+      "ちょ",
+      "cho"
+     ]
+    ]
+   },
+   {
+    "c": "n",
+    "cells": [
+     [
+      "にゃ",
+      "nya"
+     ],
+     [
+      "にゅ",
+      "nyu"
+     ],
+     [
+      "にょ",
+      "nyo"
+     ]
+    ]
+   },
+   {
+    "c": "h",
+    "cells": [
+     [
+      "ひゃ",
+      "hya"
+     ],
+     [
+      "ひゅ",
+      "hyu"
+     ],
+     [
+      "ひょ",
+      "hyo"
+     ]
+    ]
+   },
+   {
+    "c": "m",
+    "cells": [
+     [
+      "みゃ",
+      "mya"
+     ],
+     [
+      "みゅ",
+      "myu"
+     ],
+     [
+      "みょ",
+      "myo"
+     ]
+    ]
+   },
+   {
+    "c": "r",
+    "cells": [
+     [
+      "りゃ",
+      "rya"
+     ],
+     [
+      "りゅ",
+      "ryu"
+     ],
+     [
+      "りょ",
+      "ryo"
+     ]
+    ]
+   },
+   {
+    "c": "g",
+    "cells": [
+     [
+      "ぎゃ",
+      "gya"
+     ],
+     [
+      "ぎゅ",
+      "gyu"
+     ],
+     [
+      "ぎょ",
+      "gyo"
+     ]
+    ]
+   },
+   {
+    "c": "j",
+    "cells": [
+     [
+      "じゃ",
+      "ja"
+     ],
+     [
+      "じゅ",
+      "ju"
+     ],
+     [
+      "じょ",
+      "jo"
+     ]
+    ]
+   },
+   {
+    "c": "b",
+    "cells": [
+     [
+      "びゃ",
+      "bya"
+     ],
+     [
+      "びゅ",
+      "byu"
+     ],
+     [
+      "びょ",
+      "byo"
+     ]
+    ]
+   },
+   {
+    "c": "p",
+    "cells": [
+     [
+      "ぴゃ",
+      "pya"
+     ],
+     [
+      "ぴゅ",
+      "pyu"
+     ],
+     [
+      "ぴょ",
+      "pyo"
+     ]
+    ]
+   }
   ]
  },
  "beats": {
@@ -60,20 +616,91 @@
     "name": "Small つ",
     "what": "Holds the next consonant and takes a beat of silence of its own. Written small, like the small や ゆ よ.",
     "pairs": [
-     {"a": "きて", "ar": "kite", "ae": "come", "b": "きって", "br": "kitte", "be": "stamp"},
-     {"a": "いしょ", "ar": "isho", "ae": "a will", "b": "いっしょ", "br": "issho", "be": "together"}
+     {
+      "a": "きて",
+      "ar": "kite",
+      "ae": "come",
+      "b": "きって",
+      "br": "kitte",
+      "be": "stamp"
+     },
+     {
+      "a": "おと",
+      "ar": "oto",
+      "ae": "a sound",
+      "b": "おっと",
+      "br": "otto",
+      "be": "husband"
+     }
     ],
-    "more": [{"w": "がっこう", "r": "gakkou", "e": "school"}, {"w": "ざっし", "r": "zasshi", "e": "magazine"}, {"w": "きっぷ", "r": "kippu", "e": "ticket"}]
+    "more": [
+     {
+      "w": "がっこう",
+      "r": "gakkou",
+      "e": "school"
+     },
+     {
+      "w": "ざっし",
+      "r": "zasshi",
+      "e": "magazine"
+     },
+     {
+      "w": "きっぷ",
+      "r": "kippu",
+      "e": "ticket"
+     }
+    ]
    },
    {
     "mark": "ああ",
     "name": "Long vowels",
-    "what": "A vowel held for two beats, written by adding a vowel sign rather than a dash. The a, i and u rows add their own vowel; the e row usually adds い and the o row usually adds う.",
+    "what": "A vowel held for two beats, written by adding a vowel sign rather than a dash. The a, i and u rows add their own vowel; the e row usually adds い and the o row usually adds う. The rōmaji lines here spell what the kana say, so とうきょう is written Toukyou. English keeps the familiar spelling and drops the length: Tokyo. Same city, two conventions.",
     "pairs": [
-     {"a": "おばさん", "ar": "obasan", "ae": "aunt", "b": "おばあさん", "br": "obaasan", "be": "grandmother"},
-     {"a": "ゆき", "ar": "yuki", "ae": "snow", "b": "ゆうき", "br": "yuuki", "be": "courage"}
+     {
+      "a": "おばさん",
+      "ar": "obasan",
+      "ae": "aunt",
+      "b": "おばあさん",
+      "br": "obaasan",
+      "be": "grandmother"
+     },
+     {
+      "a": "ゆき",
+      "ar": "yuki",
+      "ae": "snow",
+      "b": "ゆうき",
+      "br": "yuuki",
+      "be": "courage"
+     }
     ],
-    "more": [{"w": "おかあさん", "r": "okaasan", "e": "mother"}, {"w": "おにいさん", "r": "oniisan", "e": "older brother"}, {"w": "せんせい", "r": "sensei", "e": "teacher"}, {"w": "おとうさん", "r": "otousan", "e": "father"}, {"w": "とおい", "r": "tooi", "e": "far", "note": "adds お, not う"}]
+    "more": [
+     {
+      "w": "おかあさん",
+      "r": "okaasan",
+      "e": "mother"
+     },
+     {
+      "w": "おにいさん",
+      "r": "oniisan",
+      "e": "older brother"
+     },
+     {
+      "w": "せんせい",
+      "r": "sensei",
+      "e": "teacher"
+     },
+     {
+      "w": "おとうさん",
+      "r": "otousan",
+      "e": "father"
+     },
+     {
+      "w": "とおい",
+      "r": "tooi",
+      "e": "far",
+      "note": "adds お, not う"
+     }
+    ]
    }
   ]
  },
@@ -81,13 +708,76 @@
   "title": "The ones that catch people out",
   "jp": "注意",
   "items": [
-   {"k": "は", "head": "は is read wa when it marks the topic", "body": "わたし は イギリス人 です reads watashi wa. Everywhere else は is ha, as in はな, flower.", "ex": {"w": "わたし は 学生 です", "r": "watashi wa gakusei desu", "e": "I am a student"}},
-   {"k": "へ", "head": "へ is read e when it points somewhere", "body": "東京 へ 行きます reads Toukyou e. Everywhere else へ is he, as in へや, room.", "ex": {"w": "東京 へ 行きます", "r": "Toukyou e ikimasu", "e": "I am going to Tokyo"}},
-   {"k": "を", "head": "を sounds exactly like お", "body": "It is used for one job only, marking the thing a verb acts on, so if you hear o at the end of a noun before a verb it is almost certainly を. Older books write it wo.", "ex": {"w": "水 を 飲みます", "r": "mizu o nomimasu", "e": "I drink water"}},
-   {"k": "ふ", "head": "ふ is neither the English f nor an h", "body": "The lips come close but do not touch the teeth, more like blowing out a candle. Writing it fu is the nearest English gets, and hu turns up in some older romanisation systems.", "ex": {"w": "お風呂", "r": "ofuro", "e": "bath"}},
-   {"k": "ん", "head": "ん is the only sign that stands alone as a consonant", "body": "It still takes a full beat. にほん is ni-ho-n, three beats, not two. Its sound bends to what follows: nearer m before b, p and m, nearer ng before k and g.", "ex": {"w": "日本", "r": "nihon", "e": "Japan"}},
-   {"k": "じ", "head": "じ and ぢ both say ji, ず and づ both say zu", "body": "じ and ず are the ordinary ones and cover almost every word. ぢ and づ appear mainly where a compound pushes ち or つ into a voiced sound: はな and ち give はなぢ, a nosebleed.", "ex": {"w": "地図", "r": "chizu", "e": "map"}},
-   {"k": "う", "head": "う after o is usually just length", "body": "おとうさん is otousan with a long o, not oto-u-san. The same goes for こうえん, kouen, a park.", "ex": {"w": "公園", "r": "kouen", "e": "park"}}
+   {
+    "k": "は",
+    "head": "は is read wa when it marks the topic",
+    "body": "わたし は イギリス人 です reads watashi wa. Everywhere else は is ha, as in はな, flower.",
+    "ex": {
+     "w": "わたし は 学生 です",
+     "r": "watashi wa gakusei desu",
+     "e": "I am a student"
+    }
+   },
+   {
+    "k": "へ",
+    "head": "へ is read e when it points somewhere",
+    "body": "東京 へ 行きます reads Toukyou e. Everywhere else へ is he, as in へや, room.",
+    "ex": {
+     "w": "東京 へ 行きます",
+     "r": "Toukyou e ikimasu",
+     "e": "I am going to Tokyo"
+    }
+   },
+   {
+    "k": "を",
+    "head": "を sounds exactly like お",
+    "body": "It is used for one job only, marking the thing a verb acts on, so if you hear o at the end of a noun before a verb it is almost certainly を. Older books write it wo.",
+    "ex": {
+     "w": "水 を 飲みます",
+     "r": "mizu o nomimasu",
+     "e": "I drink water"
+    }
+   },
+   {
+    "k": "ふ",
+    "head": "ふ is neither the English f nor an h",
+    "body": "The lips come close but do not touch the teeth, more like blowing out a candle. Writing it fu is the nearest English gets, and hu turns up in some older romanisation systems.",
+    "ex": {
+     "w": "お風呂",
+     "r": "ofuro",
+     "e": "bath"
+    }
+   },
+   {
+    "k": "ん",
+    "head": "ん is the only sign that stands alone as a consonant",
+    "body": "It still takes a full beat. にほん is ni-ho-n, three beats, not two. Its sound bends to what follows: nearer m before b, p and m, nearer ng before k and g.",
+    "ex": {
+     "w": "日本",
+     "r": "nihon",
+     "e": "Japan"
+    }
+   },
+   {
+    "k": "じ",
+    "head": "じ and ぢ both say ji, ず and づ both say zu",
+    "body": "じ and ず are the ordinary ones and cover almost every word. ぢ and づ appear mainly where a compound pushes ち or つ into a voiced sound: はな and ち give はなぢ, a nosebleed.",
+    "ex": {
+     "w": "地図",
+     "r": "chizu",
+     "e": "map"
+    }
+   },
+   {
+    "k": "う",
+    "head": "う after o is usually just length",
+    "body": "おとうさん is otousan with a long o, not oto-u-san. The same goes for こうえん, kouen, a park.",
+    "ex": {
+     "w": "公園",
+     "r": "kouen",
+     "e": "park"
+    }
+   }
   ]
  },
  "lookalikes": {
@@ -95,20 +785,140 @@
   "jp": "似ている字",
   "intro": "These are the pairs that cost the most time early on. Look for the one stroke that differs.",
   "sets": [
-   {"of": [["れ", "re"], ["わ", "wa"], ["ね", "ne"]], "tell": "All three share the same left upright. れ ends with a hook turning out, わ closes into a round belly, ね loops right round into a curl."},
-   {"of": [["さ", "sa"], ["き", "ki"]], "tell": "き has two crossbars, さ has one."},
-   {"of": [["ぬ", "nu"], ["め", "me"]], "tell": "ぬ finishes with a loop, め does not."},
-   {"of": [["る", "ru"], ["ろ", "ro"]], "tell": "る finishes with a loop, ろ does not. Same difference as ぬ and め."},
-   {"of": [["は", "ha"], ["ほ", "ho"]], "tell": "ほ has two crossbars on the right, は has one."},
-   {"of": [["い", "i"], ["り", "ri"]], "tell": "い is two separate strokes leaning apart, り is taller with the strokes closing in."},
-   {"of": [["つ", "tsu"], ["う", "u"]], "tell": "つ is one flat stroke. う has a short tick above it."},
-   {"of": [["あ", "a"], ["お", "o"]], "tell": "あ has a crossbar through a closed loop, お has a tick on the right and no closed loop."}
+   {
+    "of": [
+     [
+      "れ",
+      "re"
+     ],
+     [
+      "わ",
+      "wa"
+     ],
+     [
+      "ね",
+      "ne"
+     ]
+    ],
+    "tell": "All three share the same left upright. れ ends with a hook turning out, わ closes into a round belly, ね loops right round into a curl."
+   },
+   {
+    "of": [
+     [
+      "さ",
+      "sa"
+     ],
+     [
+      "き",
+      "ki"
+     ]
+    ],
+    "tell": "き has two crossbars, さ has one."
+   },
+   {
+    "of": [
+     [
+      "ぬ",
+      "nu"
+     ],
+     [
+      "め",
+      "me"
+     ]
+    ],
+    "tell": "ぬ finishes with a loop, め does not."
+   },
+   {
+    "of": [
+     [
+      "る",
+      "ru"
+     ],
+     [
+      "ろ",
+      "ro"
+     ]
+    ],
+    "tell": "る finishes with a loop, ろ does not. Same difference as ぬ and め."
+   },
+   {
+    "of": [
+     [
+      "は",
+      "ha"
+     ],
+     [
+      "ほ",
+      "ho"
+     ]
+    ],
+    "tell": "ほ has two crossbars on the right, は has one."
+   },
+   {
+    "of": [
+     [
+      "い",
+      "i"
+     ],
+     [
+      "り",
+      "ri"
+     ]
+    ],
+    "tell": "い is two separate strokes leaning apart, り is taller with the strokes closing in."
+   },
+   {
+    "of": [
+     [
+      "つ",
+      "tsu"
+     ],
+     [
+      "う",
+      "u"
+     ]
+    ],
+    "tell": "つ is one flat stroke. う has a short tick above it."
+   },
+   {
+    "of": [
+     [
+      "あ",
+      "a"
+     ],
+     [
+      "お",
+      "o"
+     ]
+    ],
+    "tell": "あ has a crossbar through a closed loop, お has a tick on the right and no closed loop."
+   }
   ]
  },
  "next": [
-  {"href": "katakana.html", "jp": "カタカナ", "en": "Katakana chart", "d": "The same sounds in their angular shapes, used for loanwords and names."},
-  {"href": "kana-words.html", "jp": "かなの言葉", "en": "Kana words", "d": "The words you write in hiragana rather than kanji, grouped by use."},
-  {"href": "katakana-words.html", "jp": "カタカナの言葉", "en": "Katakana words", "d": "The other syllabary, used for loanwords, by topic."},
-  {"href": "kana-sounds.html", "jp": "かなの音", "en": "Kana and their sounds", "d": "Deeper: the signs built from each sign, spellings that sound alike, and pitch."}
+  {
+   "href": "katakana.html",
+   "jp": "カタカナ",
+   "en": "Katakana chart",
+   "d": "The same sounds in their angular shapes, used for loanwords and names."
+  },
+  {
+   "href": "kana-words.html",
+   "jp": "かなの言葉",
+   "en": "Kana words",
+   "d": "The words you write in hiragana rather than kanji, grouped by use."
+  },
+  {
+   "href": "katakana-words.html",
+   "jp": "カタカナの言葉",
+   "en": "Katakana words",
+   "d": "The other syllabary, used for loanwords, by topic."
+  },
+  {
+   "href": "kana-sounds.html",
+   "jp": "かなの音",
+   "en": "Kana and their sounds",
+   "d": "Deeper: the signs built from each sign, spellings that sound alike, and pitch."
+  }
  ]
 }

@@ -11959,1127 +11959,1164 @@
    ]
   ]
  },
-{
- "id": "L3-384",
- "topic": "t11",
- "n": "毎日{まいにち} 野菜{やさい} を 食{た}べる ように して います",
- "en": "I make a point of eating vegetables every day",
- "why": "",
- "jr": [
-  [
-   "T",
-   "毎日"
-  ],
-  [
-   "O",
-   "野菜を"
-  ],
-  [
-   "V",
-   "食べるようにしています"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I make a point of eating"
-  ],
-  [
-   "O",
-   "vegetables"
-  ],
-  [
-   "T",
-   "every day"
-  ]
- ]
-},
-{
- "id": "L3-385",
- "topic": "t10",
- "n": "日本語{にほんご} の 新聞{しんぶん} が 読{よ}める ように なりました",
- "en": "I've got to the point where I can read Japanese newspapers",
- "why": "",
- "jr": [
-  [
-   "O",
-   "日本語の新聞が"
-  ],
-  [
-   "V",
-   "読めるようになりました"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I've got to the point where I can read"
-  ],
-  [
-   "O",
-   "Japanese newspapers"
-  ]
- ]
-},
-{
- "id": "L3-386",
- "topic": "t10",
- "n": "忘{わす}れない ように メモ します",
- "en": "I'll write it down so I don't forget",
- "why": "",
- "jr": [
-  [
-   "H",
-   "忘れないように"
-  ],
-  [
-   "V",
-   "メモします"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I'll write it down"
-  ],
-  [
-   "H",
-   "so I don't forget"
-  ]
- ]
-},
-{
- "id": "L3-387",
- "topic": "t10",
- "n": "日本{にほん} で 働{はたら}く ために 勉強{べんきょう} して います",
- "en": "I'm studying in order to work in Japan",
- "why": "",
- "jr": [
-  [
-   "H",
-   "日本で働くために"
-  ],
-  [
-   "V",
-   "勉強しています"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I'm studying"
-  ],
-  [
-   "H",
-   "in order to work in Japan"
-  ]
- ]
-},
-{
- "id": "L3-388",
- "topic": "t10",
- "n": "来年{らいねん} 留学{りゅうがく} する ことに しました",
- "en": "I've decided to study abroad next year",
- "why": "",
- "jr": [
-  [
-   "T",
-   "来年"
-  ],
-  [
-   "V",
-   "留学することにしました"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I've decided to study abroad"
-  ],
-  [
-   "T",
-   "next year"
-  ]
- ]
-},
-{
- "id": "L3-389",
- "topic": "t4",
- "n": "日本{にほん} に 来{き}た ばかり です",
- "en": "I've only just come to Japan",
- "why": "",
- "jr": [
-  [
-   "P",
-   "日本に"
-  ],
-  [
-   "V",
-   "来たばかりです"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I've only just come"
-  ],
-  [
-   "P",
-   "to Japan"
-  ]
- ]
-},
-{
- "id": "L3-390",
- "topic": "t11",
- "n": "今{いま} 出{で}かける ところ です",
- "en": "I'm about to go out now",
- "why": "",
- "jr": [
-  [
-   "T",
-   "今"
-  ],
-  [
-   "V",
-   "出かけるところです"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I'm about to go out"
-  ],
-  [
-   "T",
-   "now"
-  ]
- ]
-},
-{
- "id": "L3-391",
- "topic": "t2",
- "n": "温{あたた}かい うちに 食{た}べて ください",
- "en": "Eat it while it's hot",
- "why": "",
- "jr": [
-  [
-   "H",
-   "温かいうちに"
-  ],
-  [
-   "V",
-   "食べてください"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "Eat it"
-  ],
-  [
-   "H",
-   "while it's hot"
-  ]
- ]
-},
-{
- "id": "L3-392",
- "topic": "t12",
- "n": "この 歌{うた} を 聞{き}く たびに 学生{がくせい} の ころ を 思{おも}い出{だ}します",
- "en": "Every time I hear this song, I remember my student days",
- "why": "",
- "jr": [
-  [
-   "T",
-   "この歌を聞くたびに"
-  ],
-  [
-   "O",
-   "学生のころを"
-  ],
-  [
-   "V",
-   "思い出します"
-  ]
- ],
- "er": [
-  [
-   "T",
-   "Every time I hear this song"
-  ],
-  [
-   "V",
-   "I remember"
-  ],
-  [
-   "O",
-   "my student days"
-  ]
- ]
-},
-{
- "id": "L3-393",
- "topic": "t11",
- "n": "窓{まど} を 開{あ}けた まま 寝{ね}て しまいました",
- "en": "I fell asleep with the window open",
- "why": "",
- "jr": [
-  [
-   "H",
-   "窓を開けたまま"
-  ],
-  [
-   "V",
-   "寝てしまいました"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I fell asleep"
-  ],
-  [
-   "H",
-   "with the window open"
-  ]
- ]
-},
-{
- "id": "L3-394",
- "topic": "t9",
- "n": "約束{やくそく} した のに、 彼{かれ} は 来{き}ません でした",
- "en": "He didn't come, even though he promised",
- "why": "",
- "jr": [
-  [
-   "H",
-   "約束したのに、"
-  ],
-  [
-   "W",
-   "彼は"
-  ],
-  [
-   "V",
-   "来ませんでした"
-  ]
- ],
- "er": [
-  [
-   "W",
-   "He"
-  ],
-  [
-   "V",
-   "didn't come"
-  ],
-  [
-   "H",
-   "even though he promised"
-  ]
- ]
-},
-{
- "id": "L3-395",
- "topic": "t9",
- "n": "雨{あめ} が 降{ふ}っても 行{い}きます",
- "en": "I'll go even if it rains",
- "why": "",
- "jr": [
-  [
-   "H",
-   "雨が降っても"
-  ],
-  [
-   "V",
-   "行きます"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I'll go"
-  ],
-  [
-   "H",
-   "even if it rains"
-  ]
- ]
-},
-{
- "id": "L3-396",
- "topic": "t6",
- "n": "熱{ねつ} が ある ので、 今日{きょう} は 休{やす}みます",
- "en": "I have a fever, so I'll take today off",
- "why": "",
- "jr": [
-  [
-   "H",
-   "熱があるので、"
-  ],
-  [
-   "T",
-   "今日は"
-  ],
-  [
-   "V",
-   "休みます"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "I have a fever, so"
-  ],
-  [
-   "V",
-   "I'll take"
-  ],
-  [
-   "T",
-   "today"
-  ],
-  [
-   "V",
-   "off"
-  ]
- ]
-},
-{
- "id": "L3-397",
- "topic": "t10",
- "n": "先生{せんせい} の おかげで 合格{ごうかく} しました",
- "en": "I passed thanks to my teacher",
- "why": "",
- "jr": [
-  [
-   "H",
-   "先生のおかげで"
-  ],
-  [
-   "V",
-   "合格しました"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I passed"
-  ],
-  [
-   "H",
-   "thanks to my teacher"
-  ]
- ]
-},
-{
- "id": "L3-398",
- "topic": "t7",
- "n": "十年{じゅうねん} も 住{す}んで いた の です か。 日本語{にほんご} が 上手{じょうず} な わけ です ね",
- "en": "You lived there ten years? No wonder your Japanese is good",
- "why": "",
- "jr": [
-  [
-   "H",
-   "十年も住んでいたのですか。"
-  ],
-  [
-   "W",
-   "日本語が"
-  ],
-  [
-   "V",
-   "上手なわけですね"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "You lived there ten years?"
-  ],
-  [
-   "V",
-   "No wonder"
-  ],
-  [
-   "W",
-   "your Japanese"
-  ],
-  [
-   "V",
-   "is good"
-  ]
- ]
-},
-{
- "id": "L3-399",
- "topic": "t2",
- "n": "肉{にく} が 嫌{きら}い な わけでは ありません",
- "en": "It's not that I dislike meat",
- "why": "",
- "jr": [
-  [
-   "O",
-   "肉が"
-  ],
-  [
-   "V",
-   "嫌いなわけではありません"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "It's not that I dislike"
-  ],
-  [
-   "O",
-   "meat"
-  ]
- ]
-},
-{
- "id": "L3-400",
- "topic": "t10",
- "n": "会議{かいぎ} は 三時{さんじ} に 終{お}わる はず です",
- "en": "The meeting should finish at three",
- "why": "",
- "jr": [
-  [
-   "W",
-   "会議は"
-  ],
-  [
-   "T",
-   "三時に"
-  ],
-  [
-   "V",
-   "終わるはずです"
-  ]
- ],
- "er": [
-  [
-   "W",
-   "The meeting"
-  ],
-  [
-   "V",
-   "should finish"
-  ],
-  [
-   "T",
-   "at three"
-  ]
- ]
-},
-{
- "id": "L3-401",
- "topic": "t12",
- "n": "約束{やくそく} は 守{まも}る べき です",
- "en": "You ought to keep your promises",
- "why": "",
- "jr": [
-  [
-   "O",
-   "約束は"
-  ],
-  [
-   "V",
-   "守るべきです"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "You ought to keep"
-  ],
-  [
-   "O",
-   "your promises"
-  ]
- ]
-},
-{
- "id": "L3-402",
- "topic": "t13",
- "n": "誰{だれ} も いない ようです",
- "en": "It seems nobody's here",
- "why": "",
- "jr": [
-  [
-   "W",
-   "誰も"
-  ],
-  [
-   "V",
-   "いないようです"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "It seems"
-  ],
-  [
-   "W",
-   "nobody"
-  ],
-  [
-   "V",
-   "'s here"
-  ]
- ]
-},
-{
- "id": "L3-403",
- "topic": "t12",
- "n": "今日{きょう} は 春{はる} らしい 天気{てんき} です",
- "en": "Today is real spring weather",
- "why": "",
- "jr": [
-  [
-   "T",
-   "今日は"
-  ],
-  [
-   "V",
-   "春らしい天気です"
-  ]
- ],
- "er": [
-  [
-   "T",
-   "Today"
-  ],
-  [
-   "V",
-   "is real spring weather"
-  ]
- ]
-},
-{
- "id": "L3-404",
- "topic": "t10",
- "n": "先生{せんせい} に 褒{ほ}められました",
- "en": "I was praised by the teacher",
- "why": "",
- "jr": [
-  [
-   "W",
-   "先生に"
-  ],
-  [
-   "V",
-   "褒められました"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I was praised"
-  ],
-  [
-   "W",
-   "by the teacher"
-  ]
- ]
-},
-{
- "id": "L3-405",
- "topic": "t11",
- "n": "母{はは} は 弟{おとうと} に 野菜{やさい} を 食{た}べさせました",
- "en": "Mother made my brother eat his vegetables",
- "why": "",
- "jr": [
-  [
-   "W",
-   "母は"
-  ],
-  [
-   "O",
-   "弟に"
-  ],
-  [
-   "O",
-   "野菜を"
-  ],
-  [
-   "V",
-   "食べさせました"
-  ]
- ],
- "er": [
-  [
-   "W",
-   "Mother"
-  ],
-  [
-   "V",
-   "made"
-  ],
-  [
-   "O",
-   "my brother"
-  ],
-  [
-   "V",
-   "eat"
-  ],
-  [
-   "O",
-   "his vegetables"
-  ]
- ]
-},
-{
- "id": "L3-406",
- "topic": "t11",
- "n": "子供{こども} の とき、 ピアノ を 習{なら}わされました",
- "en": "As a child I was made to take piano lessons",
- "why": "",
- "jr": [
-  [
-   "T",
-   "子供のとき、"
-  ],
-  [
-   "O",
-   "ピアノを"
-  ],
-  [
-   "V",
-   "習わされました"
-  ]
- ],
- "er": [
-  [
-   "T",
-   "As a child"
-  ],
-  [
-   "V",
-   "I was made to take"
-  ],
-  [
-   "O",
-   "piano"
-  ],
-  [
-   "V",
-   "lessons"
-  ]
- ]
-},
-{
- "id": "L3-407",
- "topic": "t8",
- "n": "もっと ゆっくり 話{はな}して ほしい です",
- "en": "I'd like you to speak more slowly",
- "why": "",
- "jr": [
-  [
-   "H",
-   "もっとゆっくり"
-  ],
-  [
-   "V",
-   "話してほしいです"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I'd like you to speak"
-  ],
-  [
-   "H",
-   "more slowly"
-  ]
- ]
-},
-{
- "id": "L3-408",
- "topic": "t4",
- "n": "写真{しゃしん} を 撮{と}って いただけませんか",
- "en": "Could you possibly take a photo for us?",
- "why": "",
- "jr": [
-  [
-   "O",
-   "写真を"
-  ],
-  [
-   "V",
-   "撮っていただけませんか"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "Could you possibly take"
-  ],
-  [
-   "O",
-   "a photo"
-  ],
-  [
-   "V",
-   "for us"
-  ]
- ]
-},
-{
- "id": "L3-409",
- "topic": "t10",
- "n": "社長{しゃちょう} は いらっしゃいますか",
- "en": "Is the company president in?",
- "why": "",
- "jr": [
-  [
-   "W",
-   "社長は"
-  ],
-  [
-   "V",
-   "いらっしゃいますか"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "Is"
-  ],
-  [
-   "W",
-   "the company president"
-  ],
-  [
-   "V",
-   "in"
-  ]
- ]
-},
-{
- "id": "L3-410",
- "topic": "t13",
- "n": "こちら で お待{ま}ち ください",
- "en": "Please wait here",
- "why": "",
- "jr": [
-  [
-   "P",
-   "こちらで"
-  ],
-  [
-   "V",
-   "お待ちください"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "Please wait"
-  ],
-  [
-   "P",
-   "here"
-  ]
- ]
-},
-{
- "id": "L3-411",
- "topic": "t10",
- "n": "日本{にほん} の 歴史{れきし} に ついて 調{しら}べて います",
- "en": "I'm researching Japanese history",
- "why": "",
- "jr": [
-  [
-   "O",
-   "日本の歴史について"
-  ],
-  [
-   "V",
-   "調べています"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I'm researching"
-  ],
-  [
-   "O",
-   "Japanese history"
-  ]
- ]
-},
-{
- "id": "L3-412",
- "topic": "t12",
- "n": "人{ひと} に よって 考{かんが}え方{かた} が 違{ちが}います",
- "en": "The way people think differs from person to person",
- "why": "",
- "jr": [
-  [
-   "H",
-   "人によって"
-  ],
-  [
-   "W",
-   "考え方が"
-  ],
-  [
-   "V",
-   "違います"
-  ]
- ],
- "er": [
-  [
-   "W",
-   "The way people think"
-  ],
-  [
-   "V",
-   "differs"
-  ],
-  [
-   "H",
-   "from person to person"
-  ]
- ]
-},
-{
- "id": "L3-413",
- "topic": "t10",
- "n": "通訳{つうやく} として 働{はたら}いて います",
- "en": "I work as an interpreter",
- "why": "",
- "jr": [
-  [
-   "H",
-   "通訳として"
-  ],
-  [
-   "V",
-   "働いています"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I work"
-  ],
-  [
-   "H",
-   "as an interpreter"
-  ]
- ]
-},
-{
- "id": "L3-414",
- "topic": "t11",
- "n": "説明書{せつめいしょ} の とおり に 作{つく}って ください",
- "en": "Please make it as the instructions say",
- "why": "",
- "jr": [
-  [
-   "H",
-   "説明書のとおりに"
-  ],
-  [
-   "V",
-   "作ってください"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "Please make it"
-  ],
-  [
-   "H",
-   "as the instructions say"
-  ]
- ]
-},
-{
- "id": "L3-415",
- "topic": "t10",
- "n": "練習{れんしゅう} すれば する ほど 上手{じょうず} に なります",
- "en": "The more you practise, the better you get",
- "why": "",
- "jr": [
-  [
-   "H",
-   "練習すればするほど"
-  ],
-  [
-   "V",
-   "上手になります"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "The more you practise"
-  ],
-  [
-   "V",
-   "the better you get"
-  ]
- ]
-},
-{
- "id": "L3-416",
- "topic": "t11",
- "n": "朝{あさ}ご飯{はん} を 食{た}べずに 家{いえ} を 出{で}ました",
- "en": "I left home without eating breakfast",
- "why": "",
- "jr": [
-  [
-   "H",
-   "朝ご飯を食べずに"
-  ],
-  [
-   "O",
-   "家を"
-  ],
-  [
-   "V",
-   "出ました"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I left"
-  ],
-  [
-   "O",
-   "home"
-  ],
-  [
-   "H",
-   "without eating breakfast"
-  ]
- ]
-},
-{
- "id": "L3-417",
- "topic": "t12",
- "n": "最近{さいきん} 忘{わす}れっぽく なりました",
- "en": "I've become forgetful lately",
- "why": "",
- "jr": [
-  [
-   "T",
-   "最近"
-  ],
-  [
-   "V",
-   "忘れっぽくなりました"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I've become forgetful"
-  ],
-  [
-   "T",
-   "lately"
-  ]
- ]
-},
-{
- "id": "L3-418",
- "topic": "t6",
- "n": "冬{ふゆ} は 風邪{かぜ} を ひき がち です",
- "en": "I tend to catch colds in winter",
- "why": "",
- "jr": [
-  [
-   "T",
-   "冬は"
-  ],
-  [
-   "O",
-   "風邪を"
-  ],
-  [
-   "V",
-   "ひきがちです"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I tend to catch"
-  ],
-  [
-   "O",
-   "colds"
-  ],
-  [
-   "T",
-   "in winter"
-  ]
- ]
-},
-{
- "id": "L3-419",
- "topic": "t9",
- "n": "明日{あした} 行{い}ける か どうか 分{わ}かりません",
- "en": "I don't know whether I can go tomorrow",
- "why": "",
- "jr": [
-  [
-   "O",
-   "明日行けるかどうか"
-  ],
-  [
-   "V",
-   "分かりません"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I don't know"
-  ],
-  [
-   "O",
-   "whether I can go tomorrow"
-  ]
- ]
-},
-{
- "id": "L3-420",
- "topic": "t3",
- "n": "「さくら」 と いう 店{みせ} を 知{し}って いますか",
- "en": "Do you know a shop called Sakura?",
- "why": "",
- "jr": [
-  [
-   "O",
-   "「さくら」という店を"
-  ],
-  [
-   "V",
-   "知っていますか"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "Do you know"
-  ],
-  [
-   "O",
-   "a shop called Sakura"
-  ]
- ]
-}
+ {
+  "id": "L3-384",
+  "topic": "t11",
+  "n": "毎日{まいにち} 野菜{やさい} を 食{た}べる ように して います",
+  "en": "I make a point of eating vegetables every day",
+  "why": "～ようにする means \"make a point of …, try to\". Dictionary or ない-form + ようにする. A habit you work at. ～ように して います = I'm making a point of it.",
+  "jr": [
+   [
+    "T",
+    "毎日"
+   ],
+   [
+    "O",
+    "野菜を"
+   ],
+   [
+    "V",
+    "食べるようにしています"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I make a point of eating"
+   ],
+   [
+    "O",
+    "vegetables"
+   ],
+   [
+    "T",
+    "every day"
+   ]
+  ],
+  "gram": "youni-suru"
+ },
+ {
+  "id": "L3-385",
+  "topic": "t10",
+  "n": "日本語{にほんご} の 新聞{しんぶん} が 読{よ}める ように なりました",
+  "en": "I've got to the point where I can read Japanese newspapers",
+  "why": "～ようになる means \"come to (be able to), start to\". Dictionary or potential form + ようになる. A change that happens over time.",
+  "jr": [
+   [
+    "O",
+    "日本語の新聞が"
+   ],
+   [
+    "V",
+    "読めるようになりました"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I've got to the point where I can read"
+   ],
+   [
+    "O",
+    "Japanese newspapers"
+   ]
+  ],
+  "gram": "youni-naru"
+ },
+ {
+  "id": "L3-386",
+  "topic": "t10",
+  "n": "忘{わす}れない ように メモ します",
+  "en": "I'll write it down so I don't forget",
+  "why": "～ように means \"so that\". Dictionary, potential or ない-form + ように. Used when the result isn't fully in your control; for direct purpose use ～ために.",
+  "jr": [
+   [
+    "H",
+    "忘れないように"
+   ],
+   [
+    "V",
+    "メモします"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I'll write it down"
+   ],
+   [
+    "H",
+    "so I don't forget"
+   ]
+  ],
+  "gram": "youni"
+ },
+ {
+  "id": "L3-387",
+  "topic": "t10",
+  "n": "日本{にほん} で 働{はたら}く ために 勉強{べんきょう} して います",
+  "en": "I'm studying in order to work in Japan",
+  "why": "～ために means \"in order to; because of\". Dictionary form or noun + の + ために. With a verb you control it means \"in order to\"; after a noun or a past event it means \"because of\".",
+  "jr": [
+   [
+    "H",
+    "日本で働くために"
+   ],
+   [
+    "V",
+    "勉強しています"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I'm studying"
+   ],
+   [
+    "H",
+    "in order to work in Japan"
+   ]
+  ],
+  "gram": "tameni"
+ },
+ {
+  "id": "L3-388",
+  "topic": "t10",
+  "n": "来年{らいねん} 留学{りゅうがく} する ことに しました",
+  "en": "I've decided to study abroad next year",
+  "why": "～ことにする / ～ことになる means \"decide to / it's been decided that\". Dictionary or ない-form + ことにする (your decision) / ことになる (decided for you). ～ことに して います means it's now your rule.",
+  "jr": [
+   [
+    "T",
+    "来年"
+   ],
+   [
+    "V",
+    "留学することにしました"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I've decided to study abroad"
+   ],
+   [
+    "T",
+    "next year"
+   ]
+  ],
+  "gram": "koto-ni-suru"
+ },
+ {
+  "id": "L3-389",
+  "topic": "t4",
+  "n": "日本{にほん} に 来{き}た ばかり です",
+  "en": "I've only just come to Japan",
+  "why": "～たばかり means \"have just …\". た-form + ばかり. Feels more recent than it may actually be: 先月{せんげつ} 来{き}た ばかり can mean a month ago.",
+  "jr": [
+   [
+    "P",
+    "日本に"
+   ],
+   [
+    "V",
+    "来たばかりです"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I've only just come"
+   ],
+   [
+    "P",
+    "to Japan"
+   ]
+  ],
+  "gram": "tabakari"
+ },
+ {
+  "id": "L3-390",
+  "topic": "t11",
+  "n": "今{いま} 出{で}かける ところ です",
+  "en": "I'm about to go out now",
+  "why": "～ところ means \"about to / in the middle of / just did\". Dictionary form + ところ (about to); ～ているところ (in the middle of); た-form + ところ (just did). The verb form before ところ tells you which moment.",
+  "jr": [
+   [
+    "T",
+    "今"
+   ],
+   [
+    "V",
+    "出かけるところです"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I'm about to go out"
+   ],
+   [
+    "T",
+    "now"
+   ]
+  ],
+  "gram": "tokoro"
+ },
+ {
+  "id": "L3-391",
+  "topic": "t2",
+  "n": "温{あたた}かい うちに 食{た}べて ください",
+  "en": "Eat it while it's hot",
+  "why": "～うちに means \"while (still), before it changes\". Dictionary, ない or い-form, or noun + の + うちに. Do it while the chance lasts.",
+  "jr": [
+   [
+    "H",
+    "温かいうちに"
+   ],
+   [
+    "V",
+    "食べてください"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "Eat it"
+   ],
+   [
+    "H",
+    "while it's hot"
+   ]
+  ],
+  "gram": "uchini"
+ },
+ {
+  "id": "L3-392",
+  "topic": "t12",
+  "n": "この 歌{うた} を 聞{き}く たびに 学生{がくせい} の ころ を 思{おも}い出{だ}します",
+  "en": "Every time I hear this song, I remember my student days",
+  "why": "～たびに means \"every time\". Dictionary form or noun + の + たびに.",
+  "jr": [
+   [
+    "T",
+    "この歌を聞くたびに"
+   ],
+   [
+    "O",
+    "学生のころを"
+   ],
+   [
+    "V",
+    "思い出します"
+   ]
+  ],
+  "er": [
+   [
+    "T",
+    "Every time I hear this song"
+   ],
+   [
+    "V",
+    "I remember"
+   ],
+   [
+    "O",
+    "my student days"
+   ]
+  ],
+  "gram": "tabini"
+ },
+ {
+  "id": "L3-393",
+  "topic": "t11",
+  "n": "窓{まど} を 開{あ}けた まま 寝{ね}て しまいました",
+  "en": "I fell asleep with the window open",
+  "why": "～まま means \"leaving it as it is\". た-form, ない-form, adjective or noun + の + まま. Something stays in a state it shouldn't.",
+  "jr": [
+   [
+    "H",
+    "窓を開けたまま"
+   ],
+   [
+    "V",
+    "寝てしまいました"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I fell asleep"
+   ],
+   [
+    "H",
+    "with the window open"
+   ]
+  ],
+  "gram": "mama"
+ },
+ {
+  "id": "L3-394",
+  "topic": "t9",
+  "n": "約束{やくそく} した のに、 彼{かれ} は 来{き}ません でした",
+  "en": "He didn't come, even though he promised",
+  "why": "～のに means \"even though (with surprise or regret)\". Plain form + のに; な-adjective and noun + なのに. Shows disappointment that the result didn't follow.",
+  "jr": [
+   [
+    "H",
+    "約束したのに、"
+   ],
+   [
+    "W",
+    "彼は"
+   ],
+   [
+    "V",
+    "来ませんでした"
+   ]
+  ],
+  "er": [
+   [
+    "W",
+    "He"
+   ],
+   [
+    "V",
+    "didn't come"
+   ],
+   [
+    "H",
+    "even though he promised"
+   ]
+  ],
+  "gram": "nonini"
+ },
+ {
+  "id": "L3-395",
+  "topic": "t9",
+  "n": "雨{あめ} が 降{ふ}っても 行{い}きます",
+  "en": "I'll go even if it rains",
+  "why": "～ても means \"even if\". て-form + も. The result happens regardless.",
+  "jr": [
+   [
+    "H",
+    "雨が降っても"
+   ],
+   [
+    "V",
+    "行きます"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I'll go"
+   ],
+   [
+    "H",
+    "even if it rains"
+   ]
+  ],
+  "gram": "temo"
+ },
+ {
+  "id": "L3-396",
+  "topic": "t6",
+  "n": "熱{ねつ} が ある ので、 今日{きょう} は 休{やす}みます",
+  "en": "I have a fever, so I'll take today off",
+  "why": "～ので means \"because (softer than から)\". Plain form + ので; な-adjective and noun + なので. Sounds more polite and objective than から, so it's good for excuses.",
+  "jr": [
+   [
+    "H",
+    "熱があるので、"
+   ],
+   [
+    "T",
+    "今日は"
+   ],
+   [
+    "V",
+    "休みます"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "I have a fever, so"
+   ],
+   [
+    "V",
+    "I'll take"
+   ],
+   [
+    "T",
+    "today"
+   ],
+   [
+    "V",
+    "off"
+   ]
+  ],
+  "gram": "node"
+ },
+ {
+  "id": "L3-397",
+  "topic": "t10",
+  "n": "先生{せんせい} の おかげで 合格{ごうかく} しました",
+  "en": "I passed thanks to my teacher",
+  "why": "～おかげで / ～せいで means \"thanks to / because of (blame)\". Plain form or noun + の + おかげで / せいで. おかげで for good results, せいで for bad ones.",
+  "jr": [
+   [
+    "H",
+    "先生のおかげで"
+   ],
+   [
+    "V",
+    "合格しました"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I passed"
+   ],
+   [
+    "H",
+    "thanks to my teacher"
+   ]
+  ],
+  "gram": "okage"
+ },
+ {
+  "id": "L3-398",
+  "topic": "t7",
+  "n": "十年{じゅうねん} も 住{す}んで いた の です か。 日本語{にほんご} が 上手{じょうず} な わけ です ね",
+  "en": "You lived there ten years? No wonder your Japanese is good",
+  "why": "～わけだ means \"no wonder, that's why\". Plain form + わけだ. You've just understood the reason.",
+  "jr": [
+   [
+    "H",
+    "十年も住んでいたのですか。"
+   ],
+   [
+    "W",
+    "日本語が"
+   ],
+   [
+    "V",
+    "上手なわけですね"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "You lived there ten years?"
+   ],
+   [
+    "V",
+    "No wonder"
+   ],
+   [
+    "W",
+    "your Japanese"
+   ],
+   [
+    "V",
+    "is good"
+   ]
+  ],
+  "gram": "wake"
+ },
+ {
+  "id": "L3-399",
+  "topic": "t2",
+  "n": "肉{にく} が 嫌{きら}い な わけでは ありません",
+  "en": "It's not that I dislike meat",
+  "why": "～わけではない means \"it doesn't mean that\". Plain form + わけではない. Softens or partly denies a statement.",
+  "jr": [
+   [
+    "O",
+    "肉が"
+   ],
+   [
+    "V",
+    "嫌いなわけではありません"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "It's not that I dislike"
+   ],
+   [
+    "O",
+    "meat"
+   ]
+  ],
+  "gram": "wakedewanai"
+ },
+ {
+  "id": "L3-400",
+  "topic": "t10",
+  "n": "会議{かいぎ} は 三時{さんじ} に 終{お}わる はず です",
+  "en": "The meeting should finish at three",
+  "why": "～はず / ～はずがない means \"should be / can't possibly\". Plain form + はずです; はずがない for the negative. Your expectation based on facts.",
+  "jr": [
+   [
+    "W",
+    "会議は"
+   ],
+   [
+    "T",
+    "三時に"
+   ],
+   [
+    "V",
+    "終わるはずです"
+   ]
+  ],
+  "er": [
+   [
+    "W",
+    "The meeting"
+   ],
+   [
+    "V",
+    "should finish"
+   ],
+   [
+    "T",
+    "at three"
+   ]
+  ],
+  "gram": "hazu"
+ },
+ {
+  "id": "L3-401",
+  "topic": "t12",
+  "n": "約束{やくそく} は 守{まも}る べき です",
+  "en": "You ought to keep your promises",
+  "why": "～べき means \"should, ought to\". Dictionary form + べきだ; する → す(る)べき. A strong moral \"should\". Negative: ～べきでは ない.",
+  "jr": [
+   [
+    "O",
+    "約束は"
+   ],
+   [
+    "V",
+    "守るべきです"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "You ought to keep"
+   ],
+   [
+    "O",
+    "your promises"
+   ]
+  ],
+  "gram": "beki"
+ },
+ {
+  "id": "L3-402",
+  "topic": "t13",
+  "n": "誰{だれ} も いない ようです",
+  "en": "It seems nobody's here",
+  "why": "～ようだ means \"it seems, it looks as if\". Plain form + ようだ; noun + のようだ. Your own judgement from what you see; more formal than みたい.",
+  "jr": [
+   [
+    "W",
+    "誰も"
+   ],
+   [
+    "V",
+    "いないようです"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "It seems"
+   ],
+   [
+    "W",
+    "nobody"
+   ],
+   [
+    "V",
+    "'s here"
+   ]
+  ],
+  "gram": "youda"
+ },
+ {
+  "id": "L3-403",
+  "topic": "t12",
+  "n": "今日{きょう} は 春{はる} らしい 天気{てんき} です",
+  "en": "Today is real spring weather",
+  "why": "～らしい (typical) means \"typical of, like a proper …\". Noun + らしい. Different from らしい meaning \"apparently\": 学生{がくせい}らしい 服{ふく} means clothes that look studenty.",
+  "jr": [
+   [
+    "T",
+    "今日は"
+   ],
+   [
+    "V",
+    "春らしい天気です"
+   ]
+  ],
+  "er": [
+   [
+    "T",
+    "Today"
+   ],
+   [
+    "V",
+    "is real spring weather"
+   ]
+  ],
+  "gram": "rashii"
+ },
+ {
+  "id": "L3-404",
+  "topic": "t10",
+  "n": "先生{せんせい} に 褒{ほ}められました",
+  "en": "I was praised by the teacher",
+  "why": "～られる (passive) means \"be done to\". る-verbs: 食べる → 食べられる. う-verbs: 書く → 書かれる. する → される. The person who did it takes に. Japanese also uses the passive for things done to you that you didn't like.",
+  "jr": [
+   [
+    "W",
+    "先生に"
+   ],
+   [
+    "V",
+    "褒められました"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I was praised"
+   ],
+   [
+    "W",
+    "by the teacher"
+   ]
+  ],
+  "gram": "passive"
+ },
+ {
+  "id": "L3-405",
+  "topic": "t11",
+  "n": "母{はは} は 弟{おとうと} に 野菜{やさい} を 食{た}べさせました",
+  "en": "Mother made my brother eat his vegetables",
+  "why": "～させる (causative) means \"make or let someone do\". る-verbs: 食べる → 食べさせる. う-verbs: 行く → 行かせる. する → させる. Whether it's \"make\" or \"let\" comes from context. ～させて ください means \"please let me\".",
+  "jr": [
+   [
+    "W",
+    "母は"
+   ],
+   [
+    "O",
+    "弟に"
+   ],
+   [
+    "O",
+    "野菜を"
+   ],
+   [
+    "V",
+    "食べさせました"
+   ]
+  ],
+  "er": [
+   [
+    "W",
+    "Mother"
+   ],
+   [
+    "V",
+    "made"
+   ],
+   [
+    "O",
+    "my brother"
+   ],
+   [
+    "V",
+    "eat"
+   ],
+   [
+    "O",
+    "his vegetables"
+   ]
+  ],
+  "gram": "causative"
+ },
+ {
+  "id": "L3-406",
+  "topic": "t11",
+  "n": "子供{こども} の とき、 ピアノ を 習{なら}わされました",
+  "en": "As a child I was made to take piano lessons",
+  "why": "～させられる means \"be made to do\". る-verbs: 食べさせられる. う-verbs: 行かされる. Something you were made to do against your will.",
+  "jr": [
+   [
+    "T",
+    "子供のとき、"
+   ],
+   [
+    "O",
+    "ピアノを"
+   ],
+   [
+    "V",
+    "習わされました"
+   ]
+  ],
+  "er": [
+   [
+    "T",
+    "As a child"
+   ],
+   [
+    "V",
+    "I was made to take"
+   ],
+   [
+    "O",
+    "piano"
+   ],
+   [
+    "V",
+    "lessons"
+   ]
+  ],
+  "gram": "causative-passive"
+ },
+ {
+  "id": "L3-407",
+  "topic": "t8",
+  "n": "もっと ゆっくり 話{はな}して ほしい です",
+  "en": "I'd like you to speak more slowly",
+  "why": "～てほしい means \"want someone to …\". て-form + ほしい. The person you want it from takes に.",
+  "jr": [
+   [
+    "H",
+    "もっとゆっくり"
+   ],
+   [
+    "V",
+    "話してほしいです"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I'd like you to speak"
+   ],
+   [
+    "H",
+    "more slowly"
+   ]
+  ],
+  "gram": "tehoshii"
+ },
+ {
+  "id": "L3-408",
+  "topic": "t4",
+  "n": "写真{しゃしん} を 撮{と}って いただけませんか",
+  "en": "Could you possibly take a photo for us?",
+  "why": "～ていただけませんか means \"could you possibly …\". て-form + いただけませんか. Very polite; ～て もらえませんか is the everyday version.",
+  "jr": [
+   [
+    "O",
+    "写真を"
+   ],
+   [
+    "V",
+    "撮っていただけませんか"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "Could you possibly take"
+   ],
+   [
+    "O",
+    "a photo"
+   ],
+   [
+    "V",
+    "for us"
+   ]
+  ],
+  "gram": "teitadakemasenka"
+ },
+ {
+  "id": "L3-409",
+  "topic": "t10",
+  "n": "社長{しゃちょう} は いらっしゃいますか",
+  "en": "Is the company president in?",
+  "why": "Honorific and humble verbs means \"respect language (keigo)\". Honorific raises the other person: いらっしゃる (be, come, go), 召し上がる (eat), おっしゃる (say). Humble lowers you: 参る (go, come), いただく (eat, receive), 申す (say). Shop staff use these constantly; you mainly need to recognise them.",
+  "jr": [
+   [
+    "W",
+    "社長は"
+   ],
+   [
+    "V",
+    "いらっしゃいますか"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "Is"
+   ],
+   [
+    "W",
+    "the company president"
+   ],
+   [
+    "V",
+    "in"
+   ]
+  ],
+  "gram": "keigo"
+ },
+ {
+  "id": "L3-410",
+  "topic": "t13",
+  "n": "こちら で お待{ま}ち ください",
+  "en": "Please wait here",
+  "why": "お～になる / お～する means \"honorific / humble pattern\". お + verb stem + になる (they do); お + verb stem + する (I do for you). The same verb can go either way: お待{ま}ちに なる (they wait), お待{ま}ちします (I'll wait).",
+  "jr": [
+   [
+    "P",
+    "こちらで"
+   ],
+   [
+    "V",
+    "お待ちください"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "Please wait"
+   ],
+   [
+    "P",
+    "here"
+   ]
+  ],
+  "gram": "o-ninaru"
+ },
+ {
+  "id": "L3-411",
+  "topic": "t10",
+  "n": "日本{にほん} の 歴史{れきし} に ついて 調{しら}べて います",
+  "en": "I'm researching Japanese history",
+  "why": "～について means \"about, concerning\". Noun + について. Before a noun it becomes ～に ついての.",
+  "jr": [
+   [
+    "O",
+    "日本の歴史について"
+   ],
+   [
+    "V",
+    "調べています"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I'm researching"
+   ],
+   [
+    "O",
+    "Japanese history"
+   ]
+  ],
+  "gram": "nitsuite"
+ },
+ {
+  "id": "L3-412",
+  "topic": "t12",
+  "n": "人{ひと} に よって 考{かんが}え方{かた} が 違{ちが}います",
+  "en": "The way people think differs from person to person",
+  "why": "～によって means \"by, depending on\". Noun + によって. Marks who did something in the passive, or what something varies with.",
+  "jr": [
+   [
+    "H",
+    "人によって"
+   ],
+   [
+    "W",
+    "考え方が"
+   ],
+   [
+    "V",
+    "違います"
+   ]
+  ],
+  "er": [
+   [
+    "W",
+    "The way people think"
+   ],
+   [
+    "V",
+    "differs"
+   ],
+   [
+    "H",
+    "from person to person"
+   ]
+  ],
+  "gram": "niyotte"
+ },
+ {
+  "id": "L3-413",
+  "topic": "t10",
+  "n": "通訳{つうやく} として 働{はたら}いて います",
+  "en": "I work as an interpreter",
+  "why": "～として means \"as (in the role of)\". Noun + として.",
+  "jr": [
+   [
+    "H",
+    "通訳として"
+   ],
+   [
+    "V",
+    "働いています"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I work"
+   ],
+   [
+    "H",
+    "as an interpreter"
+   ]
+  ],
+  "gram": "toshite"
+ },
+ {
+  "id": "L3-414",
+  "topic": "t11",
+  "n": "説明書{せつめいしょ} の とおり に 作{つく}って ください",
+  "en": "Please make it as the instructions say",
+  "why": "～とおり means \"just as, in the way that\". Dictionary or た-form + とおり; noun + のとおり or noun + どおり.",
+  "jr": [
+   [
+    "H",
+    "説明書のとおりに"
+   ],
+   [
+    "V",
+    "作ってください"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "Please make it"
+   ],
+   [
+    "H",
+    "as the instructions say"
+   ]
+  ],
+  "gram": "toori"
+ },
+ {
+  "id": "L3-415",
+  "topic": "t10",
+  "n": "練習{れんしゅう} すれば する ほど 上手{じょうず} に なります",
+  "en": "The more you practise, the better you get",
+  "why": "～ば～ほど means \"the more …, the more …\". ば-form + dictionary form of the same word + ほど.",
+  "jr": [
+   [
+    "H",
+    "練習すればするほど"
+   ],
+   [
+    "V",
+    "上手になります"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "The more you practise"
+   ],
+   [
+    "V",
+    "the better you get"
+   ]
+  ],
+  "gram": "hodo"
+ },
+ {
+  "id": "L3-416",
+  "topic": "t11",
+  "n": "朝{あさ}ご飯{はん} を 食{た}べずに 家{いえ} を 出{で}ました",
+  "en": "I left home without eating breakfast",
+  "why": "～ずに means \"without …ing\". ない-form minus ない + ずに; する → せずに. A written, slightly formal version of ～ないで.",
+  "jr": [
+   [
+    "H",
+    "朝ご飯を食べずに"
+   ],
+   [
+    "O",
+    "家を"
+   ],
+   [
+    "V",
+    "出ました"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I left"
+   ],
+   [
+    "O",
+    "home"
+   ],
+   [
+    "H",
+    "without eating breakfast"
+   ]
+  ],
+  "gram": "zuni"
+ },
+ {
+  "id": "L3-417",
+  "topic": "t12",
+  "n": "最近{さいきん} 忘{わす}れっぽく なりました",
+  "en": "I've become forgetful lately",
+  "why": "～っぽい means \"-ish, tends to\". Noun or verb stem + っぽい. Casual. 忘{わす}れっぽい means forgetful.",
+  "jr": [
+   [
+    "T",
+    "最近"
+   ],
+   [
+    "V",
+    "忘れっぽくなりました"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I've become forgetful"
+   ],
+   [
+    "T",
+    "lately"
+   ]
+  ],
+  "gram": "ppoi"
+ },
+ {
+  "id": "L3-418",
+  "topic": "t6",
+  "n": "冬{ふゆ} は 風邪{かぜ} を ひき がち です",
+  "en": "I tend to catch colds in winter",
+  "why": "～がち means \"tend to (something bad)\". Verb stem or noun + がち.",
+  "jr": [
+   [
+    "T",
+    "冬は"
+   ],
+   [
+    "O",
+    "風邪を"
+   ],
+   [
+    "V",
+    "ひきがちです"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I tend to catch"
+   ],
+   [
+    "O",
+    "colds"
+   ],
+   [
+    "T",
+    "in winter"
+   ]
+  ],
+  "gram": "gachi"
+ },
+ {
+  "id": "L3-419",
+  "topic": "t9",
+  "n": "明日{あした} 行{い}ける か どうか 分{わ}かりません",
+  "en": "I don't know whether I can go tomorrow",
+  "why": "～かどうか means \"whether or not\". Plain form + かどうか. For yes/no questions inside a sentence; question-word questions just take か.",
+  "jr": [
+   [
+    "O",
+    "明日行けるかどうか"
+   ],
+   [
+    "V",
+    "分かりません"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I don't know"
+   ],
+   [
+    "O",
+    "whether I can go tomorrow"
+   ]
+  ],
+  "gram": "kadouka"
+ },
+ {
+  "id": "L3-420",
+  "topic": "t3",
+  "n": "「さくら」 と いう 店{みせ} を 知{し}って いますか",
+  "en": "Do you know a shop called Sakura?",
+  "why": "～という means \"called, the fact that\". Name + という + noun; plain form + ということ.",
+  "jr": [
+   [
+    "O",
+    "「さくら」という店を"
+   ],
+   [
+    "V",
+    "知っていますか"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "Do you know"
+   ],
+   [
+    "O",
+    "a shop called Sakura"
+   ]
+  ],
+  "gram": "toiu"
+ }
 ]

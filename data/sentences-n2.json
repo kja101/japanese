@@ -16074,1113 +16074,1148 @@
    ]
   ]
  },
-{
- "id": "L2-513",
- "topic": "t10",
- "n": "大事{だいじ} な 会議{かいぎ} なので、 休{やす}む わけには いきません",
- "en": "It's an important meeting, so I can't very well take the day off",
- "why": "",
- "jr": [
-  [
-   "H",
-   "大事な会議なので、"
-  ],
-  [
-   "V",
-   "休むわけにはいきません"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "It's an important meeting, so"
-  ],
-  [
-   "V",
-   "I can't very well take the day off"
-  ]
- ]
-},
-{
- "id": "L2-514",
- "topic": "t9",
- "n": "雨{あめ} が ひどい ので、 中止{ちゅうし} せざるを 得{え}ません",
- "en": "The rain is so heavy we have no choice but to cancel",
- "why": "",
- "jr": [
-  [
-   "H",
-   "雨がひどいので、"
-  ],
-  [
-   "V",
-   "中止せざるを得ません"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "The rain is so heavy"
-  ],
-  [
-   "V",
-   "we have no choice but to cancel"
-  ]
- ]
-},
-{
- "id": "L2-515",
- "topic": "t11",
- "n": "電気{でんき} が ついて いる から、 家{いえ} に いる に 違{ちが}いない",
- "en": "The lights are on, so they must be at home",
- "why": "",
- "jr": [
-  [
-   "H",
-   "電気がついているから、"
-  ],
-  [
-   "P",
-   "家に"
-  ],
-  [
-   "V",
-   "いるに違いない"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "The lights are on, so"
-  ],
-  [
-   "V",
-   "they must be"
-  ],
-  [
-   "P",
-   "at home"
-  ]
- ]
-},
-{
- "id": "L2-516",
- "topic": "t12",
- "n": "それ は うわさ に 過{す}ぎません",
- "en": "That's nothing more than a rumour",
- "why": "",
- "jr": [
-  [
-   "W",
-   "それは"
-  ],
-  [
-   "O",
-   "うわさに"
-  ],
-  [
-   "V",
-   "過ぎません"
-  ]
- ],
- "er": [
-  [
-   "W",
-   "That"
-  ],
-  [
-   "V",
-   "'s nothing more than"
-  ],
-  [
-   "O",
-   "a rumour"
-  ]
- ]
-},
-{
- "id": "L2-517",
- "topic": "t6",
- "n": "そんな に 飲{の}んだら、 病気{びょうき} に なり かねません",
- "en": "Drink like that and you could well get ill",
- "why": "",
- "jr": [
-  [
-   "H",
-   "そんなに飲んだら、"
-  ],
-  [
-   "V",
-   "病気になりかねません"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "Drink like that"
-  ],
-  [
-   "V",
-   "and you could well get ill"
-  ]
- ]
-},
-{
- "id": "L2-518",
- "topic": "t10",
- "n": "その 質問{しつもん} に は お答{こた}えし かねます",
- "en": "I'm afraid I can't answer that question",
- "why": "",
- "jr": [
-  [
-   "O",
-   "その質問には"
-  ],
-  [
-   "V",
-   "お答えしかねます"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I'm afraid I can't answer"
-  ],
-  [
-   "O",
-   "that question"
-  ]
- ]
-},
-{
- "id": "L2-519",
- "topic": "t12",
- "n": "彼{かれ} の 話{はなし} は 信{しん}じ がたい です",
- "en": "His story is hard to believe",
- "why": "",
- "jr": [
-  [
-   "W",
-   "彼の話は"
-  ],
-  [
-   "V",
-   "信じがたいです"
-  ]
- ],
- "er": [
-  [
-   "W",
-   "His story"
-  ],
-  [
-   "V",
-   "is hard to believe"
-  ]
- ]
-},
-{
- "id": "L2-520",
- "topic": "t8",
- "n": "連絡先{れんらくさき} が 分{わ}からない ので、 連絡{れんらく}し ようが ありません",
- "en": "I don't know their contact details, so there's no way to reach them",
- "why": "",
- "jr": [
-  [
-   "H",
-   "連絡先が分からないので、"
-  ],
-  [
-   "V",
-   "連絡しようがありません"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "I don't know their contact details, so"
-  ],
-  [
-   "V",
-   "there's no way to reach them"
-  ]
- ]
-},
-{
- "id": "L2-521",
- "topic": "t3",
- "n": "高{たか}い 物{もの} が いい とは 限{かぎ}りません",
- "en": "Expensive things aren't necessarily good",
- "why": "",
- "jr": [
-  [
-   "W",
-   "高い物が"
-  ],
-  [
-   "V",
-   "いいとは限りません"
-  ]
- ],
- "er": [
-  [
-   "W",
-   "Expensive things"
-  ],
-  [
-   "V",
-   "aren't necessarily good"
-  ]
- ]
-},
-{
- "id": "L2-522",
- "topic": "t10",
- "n": "お客様{きゃくさま} に 対{たい}して 失礼{しつれい} です",
- "en": "That's rude to a customer",
- "why": "",
- "jr": [
-  [
-   "O",
-   "お客様に対して"
-  ],
-  [
-   "V",
-   "失礼です"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "That's rude"
-  ],
-  [
-   "O",
-   "to a customer"
-  ]
- ]
-},
-{
- "id": "L2-523",
- "topic": "t10",
- "n": "この 件{けん} に 関{かん}して 質問{しつもん} が あります",
- "en": "I have a question regarding this matter",
- "why": "",
- "jr": [
-  [
-   "O",
-   "この件に関して"
-  ],
-  [
-   "W",
-   "質問が"
-  ],
-  [
-   "V",
-   "あります"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I have"
-  ],
-  [
-   "W",
-   "a question"
-  ],
-  [
-   "O",
-   "regarding this matter"
-  ]
- ]
-},
-{
- "id": "L2-524",
- "topic": "t12",
- "n": "私{わたし} に とって 家族{かぞく} が 一番{いちばん} 大切{たいせつ} です",
- "en": "For me, family matters most",
- "why": "",
- "jr": [
-  [
-   "H",
-   "私にとって"
-  ],
-  [
-   "W",
-   "家族が"
-  ],
-  [
-   "V",
-   "一番大切です"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "For me"
-  ],
-  [
-   "W",
-   "family"
-  ],
-  [
-   "V",
-   "matters most"
-  ]
- ]
-},
-{
- "id": "L2-525",
- "topic": "t12",
- "n": "去年{きょねん} に 比{くら}べて 今年{ことし} は 暑{あつ}い です",
- "en": "This year is hot compared with last year",
- "why": "",
- "jr": [
-  [
-   "H",
-   "去年に比べて"
-  ],
-  [
-   "T",
-   "今年は"
-  ],
-  [
-   "V",
-   "暑いです"
-  ]
- ],
- "er": [
-  [
-   "T",
-   "This year"
-  ],
-  [
-   "V",
-   "is hot"
-  ],
-  [
-   "H",
-   "compared with last year"
-  ]
- ]
-},
-{
- "id": "L2-526",
- "topic": "t10",
- "n": "データ に 基{もと}づいて 計画{けいかく} を 立{た}てました",
- "en": "We made the plan based on the data",
- "why": "",
- "jr": [
-  [
-   "H",
-   "データに基づいて"
-  ],
-  [
-   "O",
-   "計画を"
-  ],
-  [
-   "V",
-   "立てました"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "We made"
-  ],
-  [
-   "O",
-   "the plan"
-  ],
-  [
-   "H",
-   "based on the data"
-  ]
- ]
-},
-{
- "id": "L2-527",
- "topic": "t9",
- "n": "雨{あめ} にも かかわらず、 大勢{おおぜい} の 人{ひと} が 来{き}ました",
- "en": "Despite the rain, lots of people came",
- "why": "",
- "jr": [
-  [
-   "H",
-   "雨にもかかわらず、"
-  ],
-  [
-   "W",
-   "大勢の人が"
-  ],
-  [
-   "V",
-   "来ました"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "Despite the rain"
-  ],
-  [
-   "W",
-   "lots of people"
-  ],
-  [
-   "V",
-   "came"
-  ]
- ]
-},
-{
- "id": "L2-528",
- "topic": "t3",
- "n": "買{か}った ものの、まだ 一度{いちど} も 使{つか}って いません",
- "en": "I bought it, but I haven't used it once",
- "why": "",
- "jr": [
-  [
-   "H",
-   "買ったものの、"
-  ],
-  [
-   "H",
-   "まだ一度も"
-  ],
-  [
-   "V",
-   "使っていません"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "I bought it, but"
-  ],
-  [
-   "V",
-   "I haven't used it"
-  ],
-  [
-   "H",
-   "once"
-  ]
- ]
-},
-{
- "id": "L2-529",
- "topic": "t7",
- "n": "知{し}って いる くせに、 教{おし}えて くれません",
- "en": "He knows, but he won't tell me",
- "why": "",
- "jr": [
-  [
-   "H",
-   "知っているくせに、"
-  ],
-  [
-   "V",
-   "教えてくれません"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "He knows, but"
-  ],
-  [
-   "V",
-   "he won't tell me"
-  ]
- ]
-},
-{
- "id": "L2-530",
- "topic": "t12",
- "n": "好{す}き だ から こそ、厳{きび}しく 言{い}う の です",
- "en": "It's precisely because I care that I'm strict",
- "why": "",
- "jr": [
-  [
-   "H",
-   "好きだからこそ、"
-  ],
-  [
-   "H",
-   "厳しく"
-  ],
-  [
-   "V",
-   "言うのです"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "It's precisely because I care"
-  ],
-  [
-   "V",
-   "that I'm"
-  ],
-  [
-   "H",
-   "strict"
-  ]
- ]
-},
-{
- "id": "L2-531",
- "topic": "t12",
- "n": "約束{やくそく} した から には、 守{まも}ります",
- "en": "Now that I've promised, I'll keep it",
- "why": "",
- "jr": [
-  [
-   "H",
-   "約束したからには、"
-  ],
-  [
-   "V",
-   "守ります"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "Now that I've promised"
-  ],
-  [
-   "V",
-   "I'll keep it"
-  ]
- ]
-},
-{
- "id": "L2-532",
- "topic": "t10",
- "n": "よく 考{かんが}えた 上{うえ} で 決{き}めます",
- "en": "I'll decide after thinking it over carefully",
- "why": "",
- "jr": [
-  [
-   "H",
-   "よく考えた上で"
-  ],
-  [
-   "V",
-   "決めます"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I'll decide"
-  ],
-  [
-   "H",
-   "after thinking it over carefully"
-  ]
- ]
-},
-{
- "id": "L2-533",
- "topic": "t4",
- "n": "準備{じゅんび} が でき 次第{しだい}、 出発{しゅっぱつ} します",
- "en": "We'll set off as soon as we're ready",
- "why": "",
- "jr": [
-  [
-   "H",
-   "準備ができ次第、"
-  ],
-  [
-   "V",
-   "出発します"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "We'll set off"
-  ],
-  [
-   "H",
-   "as soon as we're ready"
-  ]
- ]
-},
-{
- "id": "L2-534",
- "topic": "t6",
- "n": "立{た}ち上{あ}がった とたん、 めまい が しました",
- "en": "The moment I stood up, I felt dizzy",
- "why": "",
- "jr": [
-  [
-   "T",
-   "立ち上がったとたん、"
-  ],
-  [
-   "W",
-   "めまいが"
-  ],
-  [
-   "V",
-   "しました"
-  ]
- ],
- "er": [
-  [
-   "T",
-   "The moment I stood up"
-  ],
-  [
-   "V",
-   "I felt"
-  ],
-  [
-   "W",
-   "dizzy"
-  ]
- ]
-},
-{
- "id": "L2-535",
- "topic": "t13",
- "n": "物価{ぶっか} は 上{あ}がる 一方{いっぽう} です",
- "en": "Prices just keep going up",
- "why": "",
- "jr": [
-  [
-   "W",
-   "物価は"
-  ],
-  [
-   "V",
-   "上がる一方です"
-  ]
- ],
- "er": [
-  [
-   "W",
-   "Prices"
-  ],
-  [
-   "V",
-   "just keep going up"
-  ]
- ]
-},
-{
- "id": "L2-536",
- "topic": "t13",
- "n": "町{まち} の 様子{ようす} は 変{か}わり つつ あります",
- "en": "The town is in the middle of changing",
- "why": "",
- "jr": [
-  [
-   "W",
-   "町の様子は"
-  ],
-  [
-   "V",
-   "変わりつつあります"
-  ]
- ],
- "er": [
-  [
-   "W",
-   "The town"
-  ],
-  [
-   "V",
-   "is in the middle of changing"
-  ]
- ]
-},
-{
- "id": "L2-537",
- "topic": "t12",
- "n": "心配{しんぱい} する ことは ありません",
- "en": "There's no need to worry",
- "why": "",
- "jr": [
-  [
-   "V",
-   "心配することはありません"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "There's no need to worry"
-  ]
- ]
-},
-{
- "id": "L2-538",
- "topic": "t11",
- "n": "子供{こども} の ころ、 よく この 川{かわ} で 遊{あそ}んだ もの です",
- "en": "As a child I often used to play in this river",
- "why": "",
- "jr": [
-  [
-   "T",
-   "子供のころ、"
-  ],
-  [
-   "H",
-   "よく"
-  ],
-  [
-   "P",
-   "この川で"
-  ],
-  [
-   "V",
-   "遊んだものです"
-  ]
- ],
- "er": [
-  [
-   "T",
-   "As a child"
-  ],
-  [
-   "V",
-   "I"
-  ],
-  [
-   "H",
-   "often"
-  ],
-  [
-   "V",
-   "used to play"
-  ],
-  [
-   "P",
-   "in this river"
-  ]
- ]
-},
-{
- "id": "L2-539",
- "topic": "t10",
- "n": "彼{かれ} は 英語{えいご} ばかりか 中国語{ちゅうごくご} も 話{はな}せます",
- "en": "Not only does he speak English, he speaks Chinese too",
- "why": "",
- "jr": [
-  [
-   "W",
-   "彼は"
-  ],
-  [
-   "O",
-   "英語ばかりか中国語も"
-  ],
-  [
-   "V",
-   "話せます"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "Not only does"
-  ],
-  [
-   "W",
-   "he"
-  ],
-  [
-   "V",
-   "speak"
-  ],
-  [
-   "O",
-   "English"
-  ],
-  [
-   "V",
-   "he speaks"
-  ],
-  [
-   "O",
-   "Chinese too"
-  ]
- ]
-},
-{
- "id": "L2-540",
- "topic": "t10",
- "n": "休{やす}む どころか、 寝{ね}る 時間{じかん} も ありません",
- "en": "Far from resting, I don't even have time to sleep",
- "why": "",
- "jr": [
-  [
-   "H",
-   "休むどころか、"
-  ],
-  [
-   "W",
-   "寝る時間も"
-  ],
-  [
-   "V",
-   "ありません"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "Far from resting"
-  ],
-  [
-   "V",
-   "I don't even have"
-  ],
-  [
-   "W",
-   "time to sleep"
-  ]
- ]
-},
-{
- "id": "L2-541",
- "topic": "t6",
- "n": "疲{つか}れた とき は 寝{ね}る に 限{かぎ}ります",
- "en": "When you're tired, sleep is the best thing",
- "why": "",
- "jr": [
-  [
-   "T",
-   "疲れたときは"
-  ],
-  [
-   "V",
-   "寝るに限ります"
-  ]
- ],
- "er": [
-  [
-   "T",
-   "When you're tired"
-  ],
-  [
-   "V",
-   "sleep is the best thing"
-  ]
- ]
-},
-{
- "id": "L2-542",
- "topic": "t2",
- "n": "この 店{みせ} は 値段{ねだん} の わりに おいしい です",
- "en": "This place is good for the price",
- "why": "",
- "jr": [
-  [
-   "W",
-   "この店は"
-  ],
-  [
-   "H",
-   "値段のわりに"
-  ],
-  [
-   "V",
-   "おいしいです"
-  ]
- ],
- "er": [
-  [
-   "W",
-   "This place"
-  ],
-  [
-   "V",
-   "is good"
-  ],
-  [
-   "H",
-   "for the price"
-  ]
- ]
-},
-{
- "id": "L2-543",
- "topic": "t3",
- "n": "買{か}い物{もの} の ついでに 銀行{ぎんこう} に 寄{よ}りました",
- "en": "I dropped in at the bank while I was out shopping",
- "why": "",
- "jr": [
-  [
-   "H",
-   "買い物のついでに"
-  ],
-  [
-   "P",
-   "銀行に"
-  ],
-  [
-   "V",
-   "寄りました"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "I dropped in"
-  ],
-  [
-   "P",
-   "at the bank"
-  ],
-  [
-   "H",
-   "while I was out shopping"
-  ]
- ]
-},
-{
- "id": "L2-544",
- "topic": "t4",
- "n": "時間{じかん} さえ あれば、 旅行{りょこう} に 行{い}けます",
- "en": "If only I had the time, I could go travelling",
- "why": "",
- "jr": [
-  [
-   "H",
-   "時間さえあれば、"
-  ],
-  [
-   "P",
-   "旅行に"
-  ],
-  [
-   "V",
-   "行けます"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "If only I had the time"
-  ],
-  [
-   "V",
-   "I could go"
-  ],
-  [
-   "P",
-   "travelling"
-  ]
- ]
-},
-{
- "id": "L2-545",
- "topic": "t10",
- "n": "そんな 難{むずか}しい 問題{もんだい}、 分{わ}かりっこない よ",
- "en": "There's no way I can work out a problem that hard",
- "why": "",
- "jr": [
-  [
-   "O",
-   "そんな難しい問題、"
-  ],
-  [
-   "V",
-   "分かりっこないよ"
-  ]
- ],
- "er": [
-  [
-   "V",
-   "There's no way I can work out"
-  ],
-  [
-   "O",
-   "a problem that hard"
-  ]
- ]
-},
-{
- "id": "L2-546",
- "topic": "t13",
- "n": "東京{とうきょう} を はじめ、 大{おお}きな 町{まち} は 物価{ぶっか} が 高{たか}い です",
- "en": "Big cities, starting with Tokyo, are expensive",
- "why": "",
- "jr": [
-  [
-   "H",
-   "東京をはじめ、"
-  ],
-  [
-   "W",
-   "大きな町は"
-  ],
-  [
-   "V",
-   "物価が高いです"
-  ]
- ],
- "er": [
-  [
-   "W",
-   "Big cities"
-  ],
-  [
-   "H",
-   "starting with Tokyo"
-  ],
-  [
-   "V",
-   "are expensive"
-  ]
- ]
-},
-{
- "id": "L2-547",
- "topic": "t8",
- "n": "冗談{じょうだん} 抜{ぬ}き で、本当{ほんとう} に 困{こま}って います",
- "en": "Joking aside, I'm really in trouble",
- "why": "",
- "jr": [
-  [
-   "H",
-   "冗談抜きで、"
-  ],
-  [
-   "H",
-   "本当に"
-  ],
-  [
-   "V",
-   "困っています"
-  ]
- ],
- "er": [
-  [
-   "H",
-   "Joking aside"
-  ],
-  [
-   "V",
-   "I'm"
-  ],
-  [
-   "H",
-   "really"
-  ],
-  [
-   "V",
-   "in trouble"
-  ]
- ]
-}
+ {
+  "id": "L2-513",
+  "topic": "t10",
+  "n": "大事{だいじ} な 会議{かいぎ} なので、 休{やす}む わけには いきません",
+  "en": "It's an important meeting, so I can't very well take the day off",
+  "why": "～わけにはいかない means \"can't very well, mustn't\". Dictionary form + わけにはいかない; ない-form + わけにはいかない = have to. Social or moral reasons stop you, not ability.",
+  "jr": [
+   [
+    "H",
+    "大事な会議なので、"
+   ],
+   [
+    "V",
+    "休むわけにはいきません"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "It's an important meeting, so"
+   ],
+   [
+    "V",
+    "I can't very well take the day off"
+   ]
+  ],
+  "gram": "wakeniwaikanai"
+ },
+ {
+  "id": "L2-514",
+  "topic": "t9",
+  "n": "雨{あめ} が ひどい ので、 中止{ちゅうし} せざるを 得{え}ません",
+  "en": "The rain is so heavy we have no choice but to cancel",
+  "why": "～ざるを得ない means \"have no choice but to\". ない-form minus ない + ざるを得ない; する → せざるを得ない. Formal.",
+  "jr": [
+   [
+    "H",
+    "雨がひどいので、"
+   ],
+   [
+    "V",
+    "中止せざるを得ません"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "The rain is so heavy"
+   ],
+   [
+    "V",
+    "we have no choice but to cancel"
+   ]
+  ],
+  "gram": "zaruwoenai"
+ },
+ {
+  "id": "L2-515",
+  "topic": "t11",
+  "n": "電気{でんき} が ついて いる から、 家{いえ} に いる に 違{ちが}いない",
+  "en": "The lights are on, so they must be at home",
+  "why": "～に違いない means \"must be, I'm sure\". Plain form or noun + に違いない. Strong conviction from evidence.",
+  "jr": [
+   [
+    "H",
+    "電気がついているから、"
+   ],
+   [
+    "P",
+    "家に"
+   ],
+   [
+    "V",
+    "いるに違いない"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "The lights are on, so"
+   ],
+   [
+    "V",
+    "they must be"
+   ],
+   [
+    "P",
+    "at home"
+   ]
+  ],
+  "gram": "nichigainai"
+ },
+ {
+  "id": "L2-516",
+  "topic": "t12",
+  "n": "それ は うわさ に 過{す}ぎません",
+  "en": "That's nothing more than a rumour",
+  "why": "～に過ぎない means \"merely, nothing more than\". Plain form or noun + に過ぎない.",
+  "jr": [
+   [
+    "W",
+    "それは"
+   ],
+   [
+    "O",
+    "うわさに"
+   ],
+   [
+    "V",
+    "過ぎません"
+   ]
+  ],
+  "er": [
+   [
+    "W",
+    "That"
+   ],
+   [
+    "V",
+    "'s nothing more than"
+   ],
+   [
+    "O",
+    "a rumour"
+   ]
+  ],
+  "gram": "nisuginai"
+ },
+ {
+  "id": "L2-517",
+  "topic": "t6",
+  "n": "そんな に 飲{の}んだら、 病気{びょうき} に なり かねません",
+  "en": "Drink like that and you could well get ill",
+  "why": "～かねない means \"could well, might (bad result)\". Verb stem + かねない. A warning.",
+  "jr": [
+   [
+    "H",
+    "そんなに飲んだら、"
+   ],
+   [
+    "V",
+    "病気になりかねません"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "Drink like that"
+   ],
+   [
+    "V",
+    "and you could well get ill"
+   ]
+  ],
+  "gram": "kanenai"
+ },
+ {
+  "id": "L2-518",
+  "topic": "t10",
+  "n": "その 質問{しつもん} に は お答{こた}えし かねます",
+  "en": "I'm afraid I can't answer that question",
+  "why": "～かねる means \"can't (politely refusing)\". Verb stem + かねる. Business Japanese for \"we are unable to\".",
+  "jr": [
+   [
+    "O",
+    "その質問には"
+   ],
+   [
+    "V",
+    "お答えしかねます"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I'm afraid I can't answer"
+   ],
+   [
+    "O",
+    "that question"
+   ]
+  ],
+  "gram": "kaneru"
+ },
+ {
+  "id": "L2-519",
+  "topic": "t12",
+  "n": "彼{かれ} の 話{はなし} は 信{しん}じ がたい です",
+  "en": "His story is hard to believe",
+  "why": "～がたい means \"hard to (emotionally)\". Verb stem + がたい. Used with believing, forgiving, forgetting.",
+  "jr": [
+   [
+    "W",
+    "彼の話は"
+   ],
+   [
+    "V",
+    "信じがたいです"
+   ]
+  ],
+  "er": [
+   [
+    "W",
+    "His story"
+   ],
+   [
+    "V",
+    "is hard to believe"
+   ]
+  ],
+  "gram": "gatai"
+ },
+ {
+  "id": "L2-520",
+  "topic": "t8",
+  "n": "連絡先{れんらくさき} が 分{わ}からない ので、 連絡{れんらく}し ようが ありません",
+  "en": "I don't know their contact details, so there's no way to reach them",
+  "why": "～ようがない means \"no way to\". Verb stem + ようがない.",
+  "jr": [
+   [
+    "H",
+    "連絡先が分からないので、"
+   ],
+   [
+    "V",
+    "連絡しようがありません"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "I don't know their contact details, so"
+   ],
+   [
+    "V",
+    "there's no way to reach them"
+   ]
+  ],
+  "gram": "youganai"
+ },
+ {
+  "id": "L2-521",
+  "topic": "t3",
+  "n": "高{たか}い 物{もの} が いい とは 限{かぎ}りません",
+  "en": "Expensive things aren't necessarily good",
+  "why": "～とは限らない means \"not necessarily\". Plain form + とは限らない. Often with 必{かなら}ずしも.",
+  "jr": [
+   [
+    "W",
+    "高い物が"
+   ],
+   [
+    "V",
+    "いいとは限りません"
+   ]
+  ],
+  "er": [
+   [
+    "W",
+    "Expensive things"
+   ],
+   [
+    "V",
+    "aren't necessarily good"
+   ]
+  ],
+  "gram": "tokagiranai"
+ },
+ {
+  "id": "L2-522",
+  "topic": "t10",
+  "n": "お客様{きゃくさま} に 対{たい}して 失礼{しつれい} です",
+  "en": "That's rude to a customer",
+  "why": "～に対して means \"towards; in contrast to\". Noun + に対して.",
+  "jr": [
+   [
+    "O",
+    "お客様に対して"
+   ],
+   [
+    "V",
+    "失礼です"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "That's rude"
+   ],
+   [
+    "O",
+    "to a customer"
+   ]
+  ],
+  "gram": "nitaishite"
+ },
+ {
+  "id": "L2-523",
+  "topic": "t10",
+  "n": "この 件{けん} に 関{かん}して 質問{しつもん} が あります",
+  "en": "I have a question regarding this matter",
+  "why": "～に関して means \"regarding\". Noun + に関して. A more formal ～に ついて.",
+  "jr": [
+   [
+    "O",
+    "この件に関して"
+   ],
+   [
+    "W",
+    "質問が"
+   ],
+   [
+    "V",
+    "あります"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I have"
+   ],
+   [
+    "W",
+    "a question"
+   ],
+   [
+    "O",
+    "regarding this matter"
+   ]
+  ],
+  "gram": "nikanshite"
+ },
+ {
+  "id": "L2-524",
+  "topic": "t12",
+  "n": "私{わたし} に とって 家族{かぞく} が 一番{いちばん} 大切{たいせつ} です",
+  "en": "For me, family matters most",
+  "why": "～にとって means \"for, from the point of view of\". Noun + にとって.",
+  "jr": [
+   [
+    "H",
+    "私にとって"
+   ],
+   [
+    "W",
+    "家族が"
+   ],
+   [
+    "V",
+    "一番大切です"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "For me"
+   ],
+   [
+    "W",
+    "family"
+   ],
+   [
+    "V",
+    "matters most"
+   ]
+  ],
+  "gram": "nitotte"
+ },
+ {
+  "id": "L2-525",
+  "topic": "t12",
+  "n": "去年{きょねん} に 比{くら}べて 今年{ことし} は 暑{あつ}い です",
+  "en": "This year is hot compared with last year",
+  "why": "～に比べて means \"compared with\". Noun + に比べて.",
+  "jr": [
+   [
+    "H",
+    "去年に比べて"
+   ],
+   [
+    "T",
+    "今年は"
+   ],
+   [
+    "V",
+    "暑いです"
+   ]
+  ],
+  "er": [
+   [
+    "T",
+    "This year"
+   ],
+   [
+    "V",
+    "is hot"
+   ],
+   [
+    "H",
+    "compared with last year"
+   ]
+  ],
+  "gram": "nikurabete"
+ },
+ {
+  "id": "L2-526",
+  "topic": "t10",
+  "n": "データ に 基{もと}づいて 計画{けいかく} を 立{た}てました",
+  "en": "We made the plan based on the data",
+  "why": "～に基づいて means \"based on\". Noun + に基づいて.",
+  "jr": [
+   [
+    "H",
+    "データに基づいて"
+   ],
+   [
+    "O",
+    "計画を"
+   ],
+   [
+    "V",
+    "立てました"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "We made"
+   ],
+   [
+    "O",
+    "the plan"
+   ],
+   [
+    "H",
+    "based on the data"
+   ]
+  ],
+  "gram": "nimotozuite"
+ },
+ {
+  "id": "L2-527",
+  "topic": "t9",
+  "n": "雨{あめ} にも かかわらず、 大勢{おおぜい} の 人{ひと} が 来{き}ました",
+  "en": "Despite the rain, lots of people came",
+  "why": "～にもかかわらず means \"despite\". Plain form or noun + にもかかわらず. Formal ～のに without the emotion.",
+  "jr": [
+   [
+    "H",
+    "雨にもかかわらず、"
+   ],
+   [
+    "W",
+    "大勢の人が"
+   ],
+   [
+    "V",
+    "来ました"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "Despite the rain"
+   ],
+   [
+    "W",
+    "lots of people"
+   ],
+   [
+    "V",
+    "came"
+   ]
+  ],
+  "gram": "nimokakawarazu"
+ },
+ {
+  "id": "L2-528",
+  "topic": "t3",
+  "n": "買{か}った ものの、まだ 一度{いちど} も 使{つか}って いません",
+  "en": "I bought it, but I haven't used it once",
+  "why": "～ものの means \"although\". Plain form + ものの. The result falls short of what the first part promised.",
+  "jr": [
+   [
+    "H",
+    "買ったものの、"
+   ],
+   [
+    "H",
+    "まだ一度も"
+   ],
+   [
+    "V",
+    "使っていません"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "I bought it, but"
+   ],
+   [
+    "V",
+    "I haven't used it"
+   ],
+   [
+    "H",
+    "once"
+   ]
+  ],
+  "gram": "monono"
+ },
+ {
+  "id": "L2-529",
+  "topic": "t7",
+  "n": "知{し}って いる くせに、 教{おし}えて くれません",
+  "en": "He knows, but he won't tell me",
+  "why": "～くせに means \"even though (critical)\". Plain form or noun + の + くせに. Critical of someone else; not for yourself.",
+  "jr": [
+   [
+    "H",
+    "知っているくせに、"
+   ],
+   [
+    "V",
+    "教えてくれません"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "He knows, but"
+   ],
+   [
+    "V",
+    "he won't tell me"
+   ]
+  ],
+  "gram": "kuseni"
+ },
+ {
+  "id": "L2-530",
+  "topic": "t12",
+  "n": "好{す}き だ から こそ、厳{きび}しく 言{い}う の です",
+  "en": "It's precisely because I care that I'm strict",
+  "why": "～からこそ means \"precisely because\". Plain form + からこそ. Stresses that this is the real reason.",
+  "jr": [
+   [
+    "H",
+    "好きだからこそ、"
+   ],
+   [
+    "H",
+    "厳しく"
+   ],
+   [
+    "V",
+    "言うのです"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "It's precisely because I care"
+   ],
+   [
+    "V",
+    "that I'm"
+   ],
+   [
+    "H",
+    "strict"
+   ]
+  ],
+  "gram": "karakoso"
+ },
+ {
+  "id": "L2-531",
+  "topic": "t12",
+  "n": "約束{やくそく} した から には、 守{まも}ります",
+  "en": "Now that I've promised, I'll keep it",
+  "why": "～からには / ～以上 means \"now that, since\". Plain form + からには / 以上 (は). Followed by a duty or a resolve.",
+  "jr": [
+   [
+    "H",
+    "約束したからには、"
+   ],
+   [
+    "V",
+    "守ります"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "Now that I've promised"
+   ],
+   [
+    "V",
+    "I'll keep it"
+   ]
+  ],
+  "gram": "karaniwa"
+ },
+ {
+  "id": "L2-532",
+  "topic": "t10",
+  "n": "よく 考{かんが}えた 上{うえ} で 決{き}めます",
+  "en": "I'll decide after thinking it over carefully",
+  "why": "～上で means \"after; in doing\". た-form + 上で (after); dictionary form + 上で (in the process of).",
+  "jr": [
+   [
+    "H",
+    "よく考えた上で"
+   ],
+   [
+    "V",
+    "決めます"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I'll decide"
+   ],
+   [
+    "H",
+    "after thinking it over carefully"
+   ]
+  ],
+  "gram": "uede"
+ },
+ {
+  "id": "L2-533",
+  "topic": "t4",
+  "n": "準備{じゅんび} が でき 次第{しだい}、 出発{しゅっぱつ} します",
+  "en": "We'll set off as soon as we're ready",
+  "why": "～次第 means \"as soon as; depending on\". Verb stem + 次第 (as soon as); noun + 次第 (depends on).",
+  "jr": [
+   [
+    "H",
+    "準備ができ次第、"
+   ],
+   [
+    "V",
+    "出発します"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "We'll set off"
+   ],
+   [
+    "H",
+    "as soon as we're ready"
+   ]
+  ],
+  "gram": "shidai"
+ },
+ {
+  "id": "L2-534",
+  "topic": "t6",
+  "n": "立{た}ち上{あ}がった とたん、 めまい が しました",
+  "en": "The moment I stood up, I felt dizzy",
+  "why": "～たとたん means \"the moment, just as\". た-form + とたん (に). Something unexpected happened straight away.",
+  "jr": [
+   [
+    "T",
+    "立ち上がったとたん、"
+   ],
+   [
+    "W",
+    "めまいが"
+   ],
+   [
+    "V",
+    "しました"
+   ]
+  ],
+  "er": [
+   [
+    "T",
+    "The moment I stood up"
+   ],
+   [
+    "V",
+    "I felt"
+   ],
+   [
+    "W",
+    "dizzy"
+   ]
+  ],
+  "gram": "totan"
+ },
+ {
+  "id": "L2-535",
+  "topic": "t13",
+  "n": "物価{ぶっか} は 上{あ}がる 一方{いっぽう} です",
+  "en": "Prices just keep going up",
+  "why": "～一方だ means \"keeps on …ing (getting worse or better)\". Dictionary form + 一方だ. A trend in one direction.",
+  "jr": [
+   [
+    "W",
+    "物価は"
+   ],
+   [
+    "V",
+    "上がる一方です"
+   ]
+  ],
+  "er": [
+   [
+    "W",
+    "Prices"
+   ],
+   [
+    "V",
+    "just keep going up"
+   ]
+  ],
+  "gram": "ippouda"
+ },
+ {
+  "id": "L2-536",
+  "topic": "t13",
+  "n": "町{まち} の 様子{ようす} は 変{か}わり つつ あります",
+  "en": "The town is in the middle of changing",
+  "why": "～つつある means \"in the process of\". Verb stem + つつある. Formal.",
+  "jr": [
+   [
+    "W",
+    "町の様子は"
+   ],
+   [
+    "V",
+    "変わりつつあります"
+   ]
+  ],
+  "er": [
+   [
+    "W",
+    "The town"
+   ],
+   [
+    "V",
+    "is in the middle of changing"
+   ]
+  ],
+  "gram": "tsutsuaru"
+ },
+ {
+  "id": "L2-537",
+  "topic": "t12",
+  "n": "心配{しんぱい} する ことは ありません",
+  "en": "There's no need to worry",
+  "why": "～ことはない means \"there's no need to\". Dictionary form + ことはない. Reassuring.",
+  "jr": [
+   [
+    "V",
+    "心配することはありません"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "There's no need to worry"
+   ]
+  ],
+  "gram": "kotowanai"
+ },
+ {
+  "id": "L2-538",
+  "topic": "t11",
+  "n": "子供{こども} の ころ、 よく この 川{かわ} で 遊{あそ}んだ もの です",
+  "en": "As a child I often used to play in this river",
+  "why": "～ものだ means \"should (naturally); used to\". Dictionary form + ものだ (general truth or advice); た-form + ものだ (used to, nostalgic).",
+  "jr": [
+   [
+    "T",
+    "子供のころ、"
+   ],
+   [
+    "H",
+    "よく"
+   ],
+   [
+    "P",
+    "この川で"
+   ],
+   [
+    "V",
+    "遊んだものです"
+   ]
+  ],
+  "er": [
+   [
+    "T",
+    "As a child"
+   ],
+   [
+    "V",
+    "I"
+   ],
+   [
+    "H",
+    "often"
+   ],
+   [
+    "V",
+    "used to play"
+   ],
+   [
+    "P",
+    "in this river"
+   ]
+  ],
+  "gram": "monoda"
+ },
+ {
+  "id": "L2-539",
+  "topic": "t10",
+  "n": "彼{かれ} は 英語{えいご} ばかりか 中国語{ちゅうごくご} も 話{はな}せます",
+  "en": "Not only does he speak English, he speaks Chinese too",
+  "why": "～ばかりか / ～ばかりでなく means \"not only … but also\". Plain form or noun + ばかりか.",
+  "jr": [
+   [
+    "W",
+    "彼は"
+   ],
+   [
+    "O",
+    "英語ばかりか中国語も"
+   ],
+   [
+    "V",
+    "話せます"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "Not only does"
+   ],
+   [
+    "W",
+    "he"
+   ],
+   [
+    "V",
+    "speak"
+   ],
+   [
+    "O",
+    "English"
+   ],
+   [
+    "V",
+    "he speaks"
+   ],
+   [
+    "O",
+    "Chinese too"
+   ]
+  ],
+  "gram": "bakarika"
+ },
+ {
+  "id": "L2-540",
+  "topic": "t10",
+  "n": "休{やす}む どころか、 寝{ね}る 時間{じかん} も ありません",
+  "en": "Far from resting, I don't even have time to sleep",
+  "why": "～どころか means \"far from, let alone\". Plain form or noun + どころか. The reality is the opposite, or much worse.",
+  "jr": [
+   [
+    "H",
+    "休むどころか、"
+   ],
+   [
+    "W",
+    "寝る時間も"
+   ],
+   [
+    "V",
+    "ありません"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "Far from resting"
+   ],
+   [
+    "V",
+    "I don't even have"
+   ],
+   [
+    "W",
+    "time to sleep"
+   ]
+  ],
+  "gram": "dokoroka"
+ },
+ {
+  "id": "L2-541",
+  "topic": "t6",
+  "n": "疲{つか}れた とき は 寝{ね}る に 限{かぎ}ります",
+  "en": "When you're tired, sleep is the best thing",
+  "why": "～に限る means \"it's best to\". Dictionary form or noun + に限る.",
+  "jr": [
+   [
+    "T",
+    "疲れたときは"
+   ],
+   [
+    "V",
+    "寝るに限ります"
+   ]
+  ],
+  "er": [
+   [
+    "T",
+    "When you're tired"
+   ],
+   [
+    "V",
+    "sleep is the best thing"
+   ]
+  ],
+  "gram": "nikagiru"
+ },
+ {
+  "id": "L2-542",
+  "topic": "t2",
+  "n": "この 店{みせ} は 値段{ねだん} の わりに おいしい です",
+  "en": "This place is good for the price",
+  "why": "～わりに means \"considering, for\". Plain form or noun + の + わりに. The result is out of line with what you'd expect.",
+  "jr": [
+   [
+    "W",
+    "この店は"
+   ],
+   [
+    "H",
+    "値段のわりに"
+   ],
+   [
+    "V",
+    "おいしいです"
+   ]
+  ],
+  "er": [
+   [
+    "W",
+    "This place"
+   ],
+   [
+    "V",
+    "is good"
+   ],
+   [
+    "H",
+    "for the price"
+   ]
+  ],
+  "gram": "warini"
+ },
+ {
+  "id": "L2-543",
+  "topic": "t3",
+  "n": "買{か}い物{もの} の ついでに 銀行{ぎんこう} に 寄{よ}りました",
+  "en": "I dropped in at the bank while I was out shopping",
+  "why": "～ついでに means \"while you're at it\". Dictionary or た-form, or noun + の + ついでに.",
+  "jr": [
+   [
+    "H",
+    "買い物のついでに"
+   ],
+   [
+    "P",
+    "銀行に"
+   ],
+   [
+    "V",
+    "寄りました"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "I dropped in"
+   ],
+   [
+    "P",
+    "at the bank"
+   ],
+   [
+    "H",
+    "while I was out shopping"
+   ]
+  ],
+  "gram": "tsuideni"
+ },
+ {
+  "id": "L2-544",
+  "topic": "t4",
+  "n": "時間{じかん} さえ あれば、 旅行{りょこう} に 行{い}けます",
+  "en": "If only I had the time, I could go travelling",
+  "why": "～さえ～ば means \"if only\". Noun + さえ + ば-form. The one condition that's needed.",
+  "jr": [
+   [
+    "H",
+    "時間さえあれば、"
+   ],
+   [
+    "P",
+    "旅行に"
+   ],
+   [
+    "V",
+    "行けます"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "If only I had the time"
+   ],
+   [
+    "V",
+    "I could go"
+   ],
+   [
+    "P",
+    "travelling"
+   ]
+  ],
+  "gram": "saeba"
+ },
+ {
+  "id": "L2-545",
+  "topic": "t10",
+  "n": "そんな 難{むずか}しい 問題{もんだい}、 分{わ}かりっこない よ",
+  "en": "There's no way I can work out a problem that hard",
+  "why": "～っこない means \"no way, there's no chance\". Verb stem + っこない. Casual.",
+  "jr": [
+   [
+    "O",
+    "そんな難しい問題、"
+   ],
+   [
+    "V",
+    "分かりっこないよ"
+   ]
+  ],
+  "er": [
+   [
+    "V",
+    "There's no way I can work out"
+   ],
+   [
+    "O",
+    "a problem that hard"
+   ]
+  ],
+  "gram": "kkonai"
+ },
+ {
+  "id": "L2-546",
+  "topic": "t13",
+  "n": "東京{とうきょう} を はじめ、 大{おお}きな 町{まち} は 物価{ぶっか} が 高{たか}い です",
+  "en": "Big cities, starting with Tokyo, are expensive",
+  "why": "～をはじめ means \"starting with, including\". Noun + をはじめ (として). Names the main example of a group.",
+  "jr": [
+   [
+    "H",
+    "東京をはじめ、"
+   ],
+   [
+    "W",
+    "大きな町は"
+   ],
+   [
+    "V",
+    "物価が高いです"
+   ]
+  ],
+  "er": [
+   [
+    "W",
+    "Big cities"
+   ],
+   [
+    "H",
+    "starting with Tokyo"
+   ],
+   [
+    "V",
+    "are expensive"
+   ]
+  ],
+  "gram": "wohajime"
+ },
+ {
+  "id": "L2-547",
+  "topic": "t8",
+  "n": "冗談{じょうだん} 抜{ぬ}き で、本当{ほんとう} に 困{こま}って います",
+  "en": "Joking aside, I'm really in trouble",
+  "why": "～抜きで means \"without, leaving out\". Noun + 抜きで / 抜きの.",
+  "jr": [
+   [
+    "H",
+    "冗談抜きで、"
+   ],
+   [
+    "H",
+    "本当に"
+   ],
+   [
+    "V",
+    "困っています"
+   ]
+  ],
+  "er": [
+   [
+    "H",
+    "Joking aside"
+   ],
+   [
+    "V",
+    "I'm"
+   ],
+   [
+    "H",
+    "really"
+   ],
+   [
+    "V",
+    "in trouble"
+   ]
+  ],
+  "gram": "nuki"
+ }
 ]

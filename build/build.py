@@ -269,6 +269,16 @@ def mark(s):
     s.pop("jr", None); s.pop("er", None)
     return s
 
+_JP_CH = r"[\u3040-\u30ff\u4e00-\u9fff々ヶ～〜]"
+
+def jp_tidy(s):
+    """Strip the furigana and close up the spaces that separate Japanese tokens, for text
+    shown as prose or on a chip rather than as a marked-up sentence."""
+    s = NOTE_RE.sub(r"\1", s)
+    for _ in range(3):
+        s = re.sub(f"({_JP_CH}) +({_JP_CH})", r"\1\2", s)
+    return s.strip()
+
 def check_furigana(where, n):
     """A reading must hang off the kanji it reads, so 冷{つめ}たい and never 冷たい{つめたい},
     and no kanji may go bare. Otherwise NOTE_RE cannot strip it: the braces reach the page
@@ -748,6 +758,8 @@ def builder_sections():
             topics[tid]["sents"].append(s)
     for s in extra:                                           # everything else, in the same topics
         r = mark({k: v for k, v in s.items() if k in ("id", "n", "en", "why", "jr", "er")})
+        if s.get("gram"):
+            r["gram"] = s["gram"]                             # promoted off the grammar page: link back to the pattern
         r["lv"] = level(NOTE.sub(r"\1", s["n"]))
         r["pat"] = sentence_pattern(NOTE.sub(r"\1", s["n"]))
         extra_topic = {"love": ("Dating and romance", "恋愛", "Chatting someone up, asking them out, dates and relationships.")}.get(s["topic"], ("More sentences", "", ""))
@@ -791,7 +803,9 @@ _sent_n4 = sum(1 for s in _flat if s["lv"] >= 4)
 _sjs = "// Every marked sentence, for the practice pages.\nconst JP_SENTENCES=" + dump(_flat) + ";\n"
 write("assets/sentences.js", _sjs)
 SENTENCES_VERSION = hashlib.sha1(_sjs.encode("utf-8")).hexdigest()[:10]
-write("words/sentence-builder.html", fill("sentence-builder.html", PAT=dump({f["id"]: f["jp"] for f in _patterns["frames"]}), KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS, DATA=dump(_sections),
+write("words/sentence-builder.html", fill("sentence-builder.html", PAT=dump({f["id"]: f["jp"] for f in _patterns["frames"]}),
+                                          GRAM=dump({g["id"]: jp_tidy(g["pat"]) for g in load("grammar.json")}),
+                                          KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS, DATA=dump(_sections),
       SB_TOTAL=f"{_sent_total:,}", SB_N5=f"{_sent_n5:,}", SB_N4=f"{_sent_n4:,}"))
 
 # ---------------------------------------------------------------- study plan

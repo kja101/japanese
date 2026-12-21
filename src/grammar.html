@@ -240,6 +240,10 @@ initReturnLinks("gr-return",".gx li","data-id","iflash");
   if(L){ const b=document.createElement("button"); b.className="backbtn"; b.textContent=L; document.body.appendChild(b);
     b.onclick=()=>{ if(history.length>1) history.back(); else location.href="../index.html"; }; }
   const m=location.hash.match(/^#p-(.+)$/); if(!m) return;
+  // a link in from a sentence can name an N3 or N2 pattern while the page sits at N4,
+  // where that row is not drawn at all; raise the level so the link always lands
+  const want=D.find(g=>g.id===m[1]);
+  if(want && +state.tier > want.l){ state.tier=String(want.l); save(); render(); }
   const go=()=>{ const el=document.getElementById("p-"+m[1]); if(!el) return; const c=document.querySelector(".controls");
     window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-(c?c.offsetHeight:0)-12); el.classList.remove("iflash"); void el.offsetWidth; el.classList.add("iflash"); };
   setTimeout(go,50); setTimeout(go,300);

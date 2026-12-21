@@ -261,6 +261,7 @@ body{background:var(--bg);color:var(--ink)}
 const KSET=new Set(__KANJI_SET__);
 const D=__DATA__;
 const PAT=__PAT__;   // frame id → its name on the patterns page
+const GRAM=__GRAM__; // grammar id → the pattern, for sentences promoted off the grammar page
 const esc=jpEsc;
 const linkK=html=>html.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,text)=>tag?tag:text.replace(/[\u4e00-\u9fff]/g,c=>KSET.has(c)?`<a class="kl" href="../kanji/master-kanji-shapes.html?from=sb#k-${encodeURIComponent(c)}" title="Open ${c} in the kanji deck">${c}</a>`:c));
 const KANA_WORDS=__KANA_WORDS__;
@@ -299,6 +300,7 @@ function sentHtml(s,n){
     ${orderHtml(s)}
     ${s.why?`<p class="why lay-why"><span class="wl">Why</span>${esc(s.why)}</p>`:""}
     ${s.pat&&PAT[s.pat]?`<a class="patchip" href="patterns.html?from=sb#f-${s.pat}" title="See this pattern explained">${esc(PAT[s.pat])}</a>`:""}
+    ${s.gram&&GRAM[s.gram]?`<a class="patchip" href="grammar.html?from=sb#p-${s.gram}" title="See this grammar point explained">${esc(GRAM[s.gram])}</a>`:""}
   </div></div>`;
 }
 const jpRomajiLineOf=s=>s.n?s.n.split(" ").map(t=>jpRomajiToken(jpKanaOf(t))).join(" "):"";
