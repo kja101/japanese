@@ -49,6 +49,8 @@ kbd{font-family:var(--en);font-size:.7rem;border:1px solid currentColor;border-r
 .bar div{position:absolute;left:0;top:0;bottom:0;background:var(--indigo-wash);border-right:1px solid var(--indigo)}
 .bar div.k{background:var(--indigo);border:0}
 .barlab{color:var(--muted);font-size:.9rem;margin:0 0 1rem}
+.nudge{border:1px solid var(--rule);border-left:3px solid var(--seal);border-radius:6px;padding:.7rem .9rem;margin:0 0 1rem}
+.nudge p{margin:0 0 .6rem}
 .set{display:flex;flex-wrap:wrap;gap:.6rem 1.2rem;align-items:center}
 .set label{display:flex;gap:.5rem;align-items:center}
 select{font:inherit;padding:.4rem .5rem;border:1px solid var(--rule);border-radius:6px;background:var(--sheet);color:var(--ink)}
@@ -165,8 +167,8 @@ body:not(.no-rdcol) .rd.kana{color:var(--rc)}
 </head>
 <body>
 <header class="top">
-  <h1>漢字 学習</h1>
-  <p class="sub">Learn the kanji from N5 up to N2 (1,104 in all), and their words, the way the best teachers and the memory research agree on: building blocks first, one vivid story per kanji, one real word for the readings, and spaced-repetition flashcards that schedule every review for you.</p>
+  <h1 lang="ja">漢字 学習</h1>
+  <p class="sub">Learn the kanji from N5 up to N2 (__KANJI_TOTAL__ in all), and their words, the way the best teachers and the memory research agree on: building blocks first, one vivid story per kanji, one real word for the readings, and spaced-repetition flashcards that schedule every review for you.</p>
 </header>
 <nav class="tabs" role="tablist">
   <button role="tab" data-tab="today" aria-selected="true">Today</button>
@@ -200,7 +202,7 @@ body:not(.no-rdcol) .rd.kana{color:var(--rc)}
 <ol>
 <li><b>Reviews first</b> (10 to 20 minutes). Open Study and clear everything due. Grade honestly: <b>Again</b> if you didn't get it, <b>Hard</b> if it took a real struggle, <b>Good</b> if you got it, <b>Easy</b> only if it was instant.</li>
 <li><b>New kanji</b> (10 to 15 minutes). The same session then brings in today's new cards in order. For each one, read the parts and story slowly, picture the scene, and check the look-alikes. Those are what cost marks.</li>
-<li><b>Use them</b> (5 minutes, optional but powerful). Read a few sentences in the sentence builder or the phrase guide and spot today's kanji. Seeing a kanji in real text is what turns "I recognise it" into "I can read it".</li>
+<li><b>Use them</b> (5 minutes, optional but powerful). Read a few sentences in the sentence builder or the phrasebook and spot today's kanji. Seeing a kanji in real text is what turns "I recognise it" into "I can read it".</li>
 </ol>
 
 <h2>The timeline at 10 new kanji a day</h2>
@@ -218,7 +220,7 @@ body:not(.no-rdcol) .rd.kana{color:var(--rc)}
 <p><b>Handwriting.</b> Writing kanji by hand helps some people remember detail, but it's slow, and the JLPT only tests recognition. For the shortest route, trace a new kanji once with your finger to notice its parts, then move on. <b>Stroke order</b> can wait until you want to write. <b>Every reading of every kanji</b>: learn the one or two in the word card, and pick up the rest as you meet new words.</p>
 
 <h2>How the other files fit in</h2>
-<p>This file is the engine: the order, the stories and the scheduler. The others are for looking things up and for practice. Use the <b>Heisig deck</b> to read a whole family at once, the <b>kanji by shape, sound and topic</b> file to see patterns such as sound parts (寺 gives ジ in 時 and 持), the <b>kana sounds</b> file for the reading traps, and the <b>sentence builder</b> and <b>phrase guide</b> to see your kanji in real sentences.</p>
+<p>This file is the engine: the order, the stories and the scheduler. The others are for looking things up and for practice. Use the <b>master kanji deck</b> to read a whole family at once, the <b>kanji by situation</b> page to see patterns such as sound parts (寺 gives ジ in 時 and 持), the <b>kana sounds</b> page for the reading traps, and the <b>sentence builder</b> and <b>phrasebook</b> to see your kanji in real sentences.</p>
 
 <h2>A note on the evidence</h2>
 <p>Spacing, retrieval practice and keyword mnemonics are among the most reliable findings in the psychology of learning. The specific schedule here (1 and 10 minute learning steps, then intervals that grow by about 2.5 times each success) follows Anki's widely used version of the SM-2 algorithm, simplified. The time estimates are typical, not guaranteed. Your pace depends on your honesty with the grading buttons and on not skipping days.</p>
@@ -443,6 +445,7 @@ function renderToday(){
    </div>
    <div class="bar"><div style="width:${intro/all*100}%"></div><div class="k" style="width:${known/all*100}%"></div></div>
    <p class="barlab">${known} kanji past the learning stage, ${mature} with intervals of three weeks or more.${intro<all?` At ${S.settings.perDay} a day, the last new kanji arrives in ${daysLeft} day${daysLeft===1?"":"s"}.`:" Every kanji has been introduced."}</p>
+   ${known>0&&+(S.settings.vPerDay||0)===0&&(S.settings.prod||"off")==="off"&&!S.settings.nudgeOff?`<div class="nudge"><p><b>Your first kanji have graduated.</b> Two switches widen the course from here: word cards bring in the vocabulary built on the kanji you know, and production cards make you produce the Japanese, which is the practice that carries over into speaking.</p><div class="set"><button class="btn" id="nudgeWords">Word cards: 5 a day</button><button class="btn" id="nudgeProd">Production cards: words</button><button class="btn" id="nudgeNo">Not now</button></div></div>`:""}
    <button class="btn primary wide" data-go="study">${due+nw?`Start: ${due} due, ${nw} new`:"Nothing due. Open Study"}</button>
    ${nextK.length?`<h3>${leftToday?"Today's new kanji":"Tomorrow's new kanji"} ${S.day.newDone&&leftToday?`<span class="muted">(${S.day.newDone} already started)</span>`:""}</h3><div class="tiles">${nextK.map(k=>tile(k)).join("")}</div>`:""}
    <h3>Settings</h3>
@@ -450,14 +453,19 @@ function renderToday(){
      <label>Also ask the other way <select id="prod">${[["off","no"],["words","words only"],["both","words and kanji"]].map(([v,t])=>`<option value="${v}" ${(S.settings.prod||"off")===v?"selected":""}>${t}</option>`).join("")}</select></label>
      <label>Those a day <select id="pPerDay">${[5,10,20].map(n=>`<option value="${n}" ${n===+(S.settings.pPerDay||10)?"selected":""}>${n}</option>`).join("")}</select></label>
      <label>New words a day <select id="vPerDay">${[0,5,10,20].map(n=>`<option value="${n}" ${n===+(S.settings.vPerDay||0)?"selected":""}>${n===0?"none":n}</option>`).join("")}</select></label>
-     <label>Go up to <select id="upto">${[[4,"N4 (284 kanji)"],[3,"N3 (673 kanji)"],[2,"N2 (1,104 kanji)"]].map(([v,t])=>`<option value="${v}" ${upto()===v?"selected":""}>${t}</option>`).join("")}</select></label>
-     <label>Order <select id="ord"><option value="shape" ${S.settings.order==="shape"?"selected":""}>Shape families (recommended)</option><option value="n5" ${S.settings.order==="n5"?"selected":""}>N5 first, then the rest level by level</option></select></label></div>
+     <label>Go up to <select id="upto">${[[4,"N4"],[3,"N3"],[2,"N2"]].map(([v,t])=>`<option value="${v}" ${upto()===v?"selected":""}>${t} (${DATA.CUM[v]} kanji)</option>`).join("")}</select></label>
+     <label>Order <select id="ord"><option value="shape" ${S.settings.order==="shape"?"selected":""}>Shape families (recommended)</option><option value="n5" ${S.settings.order==="n5"?"selected":""}>Useful first, parts before compounds</option></select></label></div>
    <p class="muted small"><b>Also ask the other way</b> adds production cards: the English is shown and you produce the Japanese out loud (or write the kanji) before checking. They only appear once you already recognise that word or kanji, and they are the practice that carries over into speaking.</p>
    <p class="muted small">10 a day is the sweet spot for most people. N5 and N4 come first; raising the level adds N3 and then N2 after them, still in shape families with every kanji's parts before it. Changing the order or level only affects kanji you haven't started.</p>
    <h3>Your progress file</h3>
+   ${(()=>{ const nCards=Object.keys(S.cards).length; let last=0; try{ last=+localStorage.getItem("srs-exported-at")||0; }catch(e){}
+     return nCards>=50&&Date.now()-last>30*864e5?`<p class="muted small"><b>Backup:</b> you have ${nCards} cards and no export in the last month. Export the file below and keep it somewhere safe: it is the only copy of your progress.</p>`:""; })()}
    <p class="muted small">Progress is saved in this browser on this device. To move it to another device or keep a backup, export it and import it there.</p>
    <div class="set"><button class="btn" id="exp">Export progress</button><label class="btn">Import progress<input type="file" id="imp" accept=".json,application/json" hidden></label><button class="btn danger" id="rst">Reset everything</button></div>`;
   document.getElementById("perDay").onchange=e=>{S.settings.perDay=+e.target.value;save();renderToday();};
+  const nudgeW=document.getElementById("nudgeWords"); if(nudgeW) nudgeW.onclick=()=>{ S.settings.vPerDay=5; save(); renderToday(); };
+  const nudgeP=document.getElementById("nudgeProd"); if(nudgeP) nudgeP.onclick=()=>{ S.settings.prod="words"; save(); renderToday(); };
+  const nudgeN=document.getElementById("nudgeNo"); if(nudgeN) nudgeN.onclick=()=>{ S.settings.nudgeOff=1; save(); renderToday(); };
   document.getElementById("ord").onchange=e=>{S.settings.order=e.target.value;save();renderToday();};
   document.getElementById("upto").onchange=e=>{S.settings.upto=+e.target.value;save();renderToday();};
   document.getElementById("vPerDay").onchange=e=>{S.settings.vPerDay=+e.target.value;save();renderToday();};
@@ -465,6 +473,7 @@ function renderToday(){
   document.getElementById("pPerDay").onchange=e=>{S.settings.pPerDay=+e.target.value;save();renderToday();};
   // export: on a phone this opens the share sheet, so you can put the file in iCloud Drive and pick it up on the other device
   document.getElementById("exp").onclick=async()=>{
+    try{ localStorage.setItem("srs-exported-at", String(Date.now())); }catch(e){}
     const name="japanese-progress-"+dayKey()+".json", text=JSON.stringify(S);
     try{
       const file=new File([text],name,{type:"application/json"});
