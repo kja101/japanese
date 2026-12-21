@@ -45,6 +45,10 @@ section.grp{margin:1.2rem 0 0;scroll-margin-top:150px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.6rem;margin-top:.6rem}
 .wc{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:.7rem .9rem}
 .wh{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.acc{font-family:var(--jp);font-size:1rem;line-height:1.5}
+.acc .am{padding:0 .04em}
+.acc .am.hi{border-top:.14em solid var(--seal)}
+.acc .am.drop{border-right:.14em solid var(--seal)}
 .ww{font-family:var(--jp);font-size:1.6rem;line-height:1.25}
 .rj{font-style:italic;color:var(--muted);font-size:.9rem}
 .no-romaji .rj{display:none}
@@ -78,7 +82,7 @@ footer{max-width:1000px;margin:0 auto;padding:0 1.25rem 3rem;color:var(--muted);
 </head>
 <body class="jb-page">
 <header class="top">
-  <h1>__H1__</h1>
+  <h1 lang="ja">__H1__</h1>
   <p class="sub">__INTRO__</p>
 </header>
 <div class="controls">
@@ -130,10 +134,10 @@ function render(){
     const blocks=gs.map(([id,jp,en,blurb])=>{
       const ws=D.words.filter(w=>w.g===id&&w.l>=t).sort((a,b)=>b.l-a.l);
       if(!ws.length) return "";
-      return `<section class="grp" id="g-${id}"><div class="ghead"><h3><span class="jp">${esc(jp)}</span>${esc(en)} <small>${ws.length} words</small></h3>${blurb?`<p>${esc(blurb)}</p>`:""}${id==="point"?KOSO:""}</div>
+      return `<section class="grp" id="g-${id}"><div class="ghead"><h3><span class="jp" lang="ja">${esc(jp)}</span>${esc(en)} <small>${ws.length} words</small></h3>${blurb?`<p>${esc(blurb)}</p>`:""}${id==="point"?KOSO:""}</div>
         <div class="cards">${ws.map(w=>`<article class="wc" id="w-${esc(w.w)}" data-w="${esc(w.w)}" data-s="${esc(jpSearchKey(jpSearchable(w.w,krRomaji(w.w.replace(/[～〜]/g,"")),w.en,w.note,
   w.ex?(w.ex.n?jpPlainOf(w.ex.n)+" "+jpKanaOf(w.ex.n)+" "+jpBlocksRomText(w.ex):(w.ex.kj||[]).join("")+" "+(w.ex.kn||[]).join("")+" "+(w.ex.rj||[]).join(" ")):"",
-  w.ex?w.ex.en:"")))}"><div class="wh"><span class="ww">${esc(w.w)}</span>${sayBtn(w.w.replace(/[～〜]/g,""))}<span class="rj">${esc(krRomaji(w.w))}</span><span class="lvb">N${w.l}</span></div><div class="we">${esc(w.en)}</div>${w.note?`<div class="wn">${esc(w.note)}</div>`:""}${exHtml(w)}</article>`).join("")}</div></section>`;
+  w.ex?w.ex.en:"")))}"><div class="wh"><span class="ww">${esc(w.w)}</span>${sayBtn(w.w.replace(/[～〜]/g,""))}<span class="rj">${esc(krRomaji(w.w))}</span>${w.acc!=null?accentHtml(w.w.replace(/[～〜]/g,""),w.acc):""}<span class="lvb">N${w.l}</span></div><div class="we">${esc(w.en)}</div>${w.note?`<div class="wn">${esc(w.note)}</div>`:""}${exHtml(w)}</article>`).join("")}</div></section>`;
     }).join("");
     if(blocks) h+=`<h2 class="part">${title}</h2>`+blocks;
   });
