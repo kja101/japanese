@@ -123,8 +123,8 @@ a.kl:hover,a.kl:active{background:rgba(127,127,127,.18);border-radius:2px}
 </head>
 <body class="jb-page">
 <header class="top">
-  <h1>助詞ドリル</h1>
-  <p class="sub">One particle is missing from a real sentence. Choose it. Every sentence here comes from the <a href="sentence-builder.html">sentence builder</a>, so you are drilling on language you will meet again, and the answer screen shows the whole sentence in colour with the slot it belongs to. The <a href="patterns.html#g-map">particle map</a> is the reference behind this.</p>
+  <h1 lang="ja">助詞ドリル</h1>
+  <p class="sub">One particle is missing from a real sentence. Choose it. Every sentence here comes from the <a href="sentence-builder.html">sentence builder</a>, so you are drilling on language you will meet again, and the answer screen shows the whole sentence in colour with the slot it belongs to. The <a href="patterns.html#g-map">particle map</a> is the reference behind this. The levels here are vocabulary levels: an N3 sentence uses N3 words, whatever grammar it happens to use. Your results are kept, and the drill opens on your weakest particle set; the <a href="weakness.html">weakness page</a> shows the full picture.</p>
 </header>
 <div class="controls">
   <div class="controls-inner">
@@ -150,6 +150,18 @@ const SET={all:["は","が","を","に","で","へ","と","も","から","まで
 let state={tier:"4",set:"all",romaji:"off",english:"off"};
 try{Object.assign(state,JSON.parse(localStorage.getItem("drill")||"{}"));}catch(e){}
 const save=()=>{try{localStorage.setItem("drill",JSON.stringify(state));}catch(e){}};
+// Until you pick a set yourself, the drill opens on your weakest one, worked out from the
+// practice record the drill itself keeps. Picking a set above turns this off for good.
+let weakestNote="";
+if(state.auto!==false){
+  try{
+    const P=practiceLoad(); let best=null;
+    for(const k of Object.keys(SET)){ if(k==="all") continue;
+      let seen=0,right=0; for(const p of SET[k]){ const r=P.p[p]; if(r){ seen+=r.seen; right+=r.right; } }
+      if(seen>=3){ const acc=right/seen; if(!best||acc<best.acc) best={k,acc}; } }
+    if(best){ state.set=best.k; weakestNote=`Drilling your weakest set: ${SET[best.k].join("・")} (${Math.round(best.acc*100)}% right so far). Pick any set to override.`; }
+  }catch(e){}
+}
 let stats={seen:0,right:0,streak:0,best:0}, queue=[], cur=null, answered=false, chosen=null;
 // keep the question you are on, so coming back from the map or a kanji card puts you where you were
 const SKEY="drill-session";
@@ -211,6 +223,7 @@ function check(choice,again){
   const el=document.getElementById("blank"); if(el){ el.textContent=answer; el.classList.add("done"); }
   if(!again){
     stats.seen++;
+    practiceDrill(answer, choice===answer);
     if(choice===answer){ stats.right++; stats.streak++; stats.best=Math.max(stats.best,stats.streak); }
     else { stats.streak=0; queue.push(cur); }
   }
@@ -228,14 +241,14 @@ function check(choice,again){
 }
 function nextQ(){ answered=false; chosen=null; cur=null; render(); }
 function drawScore(){
-  document.getElementById("score").innerHTML=`<span><b>${stats.right}</b> / ${stats.seen} right</span><span>streak <b>${stats.streak}</b></span><span>best <b>${stats.best}</b></span>`;
+  document.getElementById("score").innerHTML=`<span><b>${stats.right}</b> / ${stats.seen} right</span><span>streak <b>${stats.streak}</b></span><span>best <b>${stats.best}</b></span>${weakestNote?`<span>${esc(weakestNote)}</span>`:""}`;
 }
 document.querySelectorAll("[data-romaji],[data-english]").forEach(b=>b.onclick=()=>{
   const k=b.dataset.romaji?"romaji":"english"; state[k]=b.dataset[k]; save();
   document.querySelectorAll(`[data-${k}]`).forEach(x=>x.setAttribute("aria-pressed",x.dataset[k]===state[k]));
   const keep=cur, was=answered; cur=keep; render(); if(was) check(null,true); });
 document.querySelectorAll("[data-tier],[data-set]").forEach(b=>b.onclick=()=>{
-  const k=b.dataset.tier?"tier":"set"; state[k]=b.dataset[k]; save();
+  const k=b.dataset.tier?"tier":"set"; state[k]=b.dataset[k]; if(k==="set"){ state.auto=false; weakestNote=""; } save();
   document.querySelectorAll(`[data-${k}]`).forEach(x=>x.setAttribute("aria-pressed",x.dataset[k]===state[k]));
   queue=[]; nextQ(); });
 document.querySelectorAll("[data-tier]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tier===state.tier));

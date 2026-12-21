@@ -8,21 +8,22 @@ Open `index.html` locally or visit the site: <https://kja101.github.io/japanese/
 
 | Page | What it is |
 |---|---|
-| `kanji/master-kanji-shapes.html` | **Look up and explore.** Every kanji from N5 to N2 (1,104), with a cumulative level switch. Each card: parts and story, look-alikes, and every word grouped by on and kun reading, linked to the other kanji in it. Four views: Course (shape families), Flashcards, Sound index (parts that give the sound, shared readings) and By topic. Your own stories. |
-| `kanji/learn.html` | **Learn day by day.** Daily study plan: how to learn kanji fastest, plus spaced-repetition flashcards from N5 up to N2, with optional word cards from the 4,280-word list and production cards (English → Japanese). Shares progress and your own stories with the master deck. |
-| `kanji/kanji-by-situation.html` | **See them in use.** 200 N4 kanji in 13 real-life situations, with 1,465 example sentences, where you meet each kanji, and N5–N2 word lists. |
-| `words/phrasebook.html` | Interactive phrasebook: 474 phrases in 14 situations, each linked to its sentences in the sentence builder, with swap-in words, grammar-block colouring and a starred personal list. |
-| `words/vocabulary.html` | **Every word.** 4,280 N5–N2 words (the kanji words plus the kana lists) by type or kana order, with examples, audio and links to the kanji deck. |
+| `kanji/master-kanji-shapes.html` | **Look up and explore.** Every kanji from N5 to N2 (<span data-cnt="kanji">1,108</span>), with a cumulative level switch. Each card: parts and story, look-alikes, and every word grouped by on and kun reading, linked to the other kanji in it. Four views: Course (shape families), Flashcards, Sound index (parts that give the sound, shared readings) and By topic. Your own stories. |
+| `kanji/learn.html` | **Learn day by day.** Daily study plan: how to learn kanji fastest, plus spaced-repetition flashcards from N5 up to N2, with optional word cards from the <span data-cnt="vocab">4,289</span>-word list and production cards (English → Japanese). Shares progress and your own stories with the master deck. |
+| `kanji/kanji-by-situation.html` | **See them in use.** 200 N4 kanji in 13 real-life situations, with <span data-cnt="sentences">1,562</span> example sentences, where you meet each kanji, and N5–N2 word lists. |
+| `words/phrasebook.html` | Interactive phrasebook: <span data-cnt="phrases">507</span> phrases in <span data-cnt="situations">14</span> situations, each linked to its sentences in the sentence builder, with swap-in words, grammar-block colouring and a starred personal list. |
+| `words/vocabulary.html` | **Every word.** <span data-cnt="vocab">4,289</span> N5–N2 words (the kanji words plus the kana lists) by type or kana order, with examples, audio and links to the kanji deck. |
 | `words/weakness.html` | **What keeps tripping you up.** Your worst cards from the study plan, with advice and links. |
 | `words/drill.html` | **Particle drill.** A particle blanked from a real sentence, four options, with the slot it marks revealed and the sentence spoken. |
 | `words/listening.html` | **Listening practice.** Sentences played with the text hidden; reveal to check; misses come round again. |
-| `words/patterns.html` | **Particle map and sentence frames.** The markers each slot can take, then 55 patterns by grammar type: particle slots, tense tables, question forms, with links to the grammar page and the builder. |
-| `words/grammar.html` | 112 grammar patterns from N5 to N2, with a cumulative level switch: meaning, how to form each, usage notes, and examples with audio. |
-| `words/sentence-builder.html` | **The grammar behind it.** 1,465 sentences in 13 situations, in colour-coded blocks with a level switch, the English order beside the Japanese, and all N5/N4 verbs and adjectives with their forms. |
-| `words/phrase-guide.html` | Earlier phrase guide, now included in the phrasebook. Kept so old links still work; not part of the build. |
+| `words/patterns.html` | **Particle map and sentence frames.** The markers each slot can take, then <span data-cnt="patterns">55</span> patterns by grammar type: particle slots, tense tables, question forms, with links to the grammar page and the builder. |
+| `words/grammar.html` | <span data-cnt="grammar">112</span> grammar patterns from N5 to N2, with a cumulative level switch: meaning, how to form each, usage notes, and examples with audio. |
+| `words/sentence-builder.html` | **The grammar behind it.** <span data-cnt="sentences">1,562</span> sentences in 13 situations, in colour-coded blocks with a level switch, the English order beside the Japanese, and all N5/N4 verbs and adjectives with their forms. |
+| `words/phrase-guide.html` | Earlier phrase guide, now included in the phrasebook. The build replaces it with a “Moved” stub pointing at the phrasebook, so old links still work. |
 | `kana/hiragana.html` | **The hiragana chart.** All 46 signs, the dakuten and handakuten rows, the small や ゆ よ combinations, small っ and long vowels, the signs that break their row, and the look-alike pairs. Tap any sign to hear it. |
-| `kana/kana-words.html` | 454 N5–N2 words written in kana, grouped by use (greetings, question and pointing words, linking words, adverbs, sound words, verbs, nouns by topic), with example sentences. |
-| `kana/katakana-words.html` | 353 N5–N2 loanwords by topic, with notes on false friends and non-English origins, and example sentences. |
+| `kana/katakana.html` | **The katakana chart.** The same 46 sounds in their angular shapes: the long-vowel dash, small ッ, the signs that break their row, and the look-alike pairs (シ/ツ, ソ/ン). Tap any sign to hear it; a self-test hides the signs. |
+| `kana/kana-words.html` | <span data-cnt="kanawords">474</span> N5–N2 words written in kana, grouped by use (greetings, question and pointing words, linking words, adverbs, sound words, verbs, nouns by topic), with example sentences. |
+| `kana/katakana-words.html` | <span data-cnt="katawords">384</span> N5–N2 loanwords by topic, with notes on false friends and non-English origins, and example sentences. |
 | `kana/kana-sounds.html` | Kana by sign family, by sound, and same-sound words with pitch patterns. |
 
 Sentences on the phrasebook, sentence builder, grammar, situation, word and kana pages are coloured by grammar block (who, time, place, how, what, verb, question), with one on/off setting shared by every page. Every page can read the Japanese aloud with the browser's built-in Japanese voice (the ▶ buttons). All pages share one colour code for readings: **indigo** for on readings (from Chinese), **green** for kun readings (native Japanese), **red dotted** for special whole-word readings.
@@ -103,7 +104,7 @@ so it could not check, or still saving pages for offline use.
 | The other example sentences | `data/sentences-extra.json` |
 | Phrasebook sections and swap-in words | `data/phrasebook.json` |
 | Situation topics, kanji rows and notes | `data/situation.json` |
-| The hiragana chart | `data/hiragana.json`, rendered by `src/hiragana.html` |
+| The kana charts | `data/hiragana.json` and `data/katakana.json`, both rendered by `src/hiragana.html` |
 | Kana words and their groups | `data/kana-words.json` (hiragana), `data/katakana-words.json` (katakana); both pages share `src/kana-words.html` |
 | Grammar patterns and examples | `data/grammar.json` |
 | Offline caching | `src/sw.js` (the build writes `sw.js` with the file list and a version) |

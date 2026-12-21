@@ -98,6 +98,9 @@ footer{max-width:1000px;margin:0 auto;padding:0 1.25rem 3rem;color:var(--muted);
 
 .card{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:1.1rem 1.1rem 1.2rem;max-width:1000px;margin:1rem auto 0}
 .scorebar{max-width:1000px;margin:.8rem auto 0;padding:0 1.25rem;display:flex;gap:1.2rem;font-size:.9rem;color:var(--muted)}
+.nextsteps{max-width:1000px;margin:0 auto;padding:0 1.25rem 3rem}
+.nextsteps h2{font-size:1.05rem;margin:1.6rem 0 0}
+.nextsteps .nextrow{margin-top:.6rem}
 .scorebar b{color:var(--ink);font-size:1.05rem}
 .qjp{font-family:var(--jp);font-size:1.6rem;line-height:2.4;margin:.2rem 0 .4rem}
 .qen{color:var(--muted);margin:.2rem 0 0}
@@ -120,8 +123,8 @@ footer{max-width:1000px;margin:0 auto;padding:0 1.25rem 3rem;color:var(--muted);
 </head>
 <body class="jb-page">
 <header class="top">
-  <h1>聞き取り</h1>
-  <p class="sub">Listen first, then check. The sentence is played with nothing on screen: work out what you heard, then reveal the Japanese, the rōmaji and the English. Anything you miss comes round again later in the session. The voice is your device\'s Japanese voice, so download an enhanced one in Settings → Accessibility → Spoken Content → Voices for the best sound.</p>
+  <h1 lang="ja">聞き取り</h1>
+  <p class="sub">Listen first, then check. The sentence is played with nothing on screen: work out what you heard, then reveal the Japanese, the rōmaji and the English. Anything you miss comes round again later in the session. The levels here are vocabulary levels: an N3 sentence uses N3 words, whatever grammar it happens to use. What you hear and what you miss are kept, and the sentences you miss most are listed on the <a href="weakness.html">weakness page</a>. The voice is your device\'s Japanese voice, so download an enhanced one in Settings → Accessibility → Spoken Content → Voices for the best sound.</p>
 </header>
 <div class="controls">
   <div class="controls-inner">
@@ -136,6 +139,14 @@ footer{max-width:1000px;margin:0 auto;padding:0 1.25rem 3rem;color:var(--muted);
 </div>
 <div class="scorebar" id="score"></div>
 <main id="main"></main>
+<section class="nextsteps">
+  <h2>Where to go next</h2>
+  <div class="nextrow">
+    <a href="sentence-builder.html?from=li">Read what you missed, in the sentence builder →</a>
+    <a href="drill.html?from=li">Drill the particles you keep missing →</a>
+    <a href="weakness.html?from=li">See what to fix, on the weakness page →</a>
+  </div>
+</section>
 <script src="../assets/sentences.js"></script>
 <script src="../assets/common.js"></script>
 <script>
@@ -167,8 +178,8 @@ function render(){
   document.getElementById("play").onclick=()=>{ touched=true; say(); };
   document.getElementById("slow").onclick=()=>speak(S.say,0.55);
   if(shown){
-    document.getElementById("got").onclick=()=>{ stats.heard++; stats.got++; next(true); };
-    document.getElementById("missed").onclick=()=>{ stats.heard++; queue.push(cur); next(true); };
+    document.getElementById("got").onclick=()=>{ stats.heard++; stats.got++; practiceListen(cur.id, true); next(true); };
+    document.getElementById("missed").onclick=()=>{ stats.heard++; practiceListen(cur.id, false); queue.push(cur); next(true); };
     linkKanaWords(document.querySelectorAll(".qjp"),KANA_WORDS,"../kana/","li");
   } else {
     document.getElementById("reveal").onclick=()=>{ shown=true; render(); };

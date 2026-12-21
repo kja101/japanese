@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hiragana: the full chart</title>
+<title>__TITLE__</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
@@ -44,6 +44,9 @@ section.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius
 .sheet h2 .en{font-size:1.05rem;color:var(--muted);font-weight:400}
 .intro{margin:.5rem 0 0;color:var(--muted);font-size:.95rem;max-width:64ch}
 .no-romaji .rj{visibility:hidden}
+.test-on .cell .hg,.test-on .cell .fn{visibility:hidden}
+.test-on .cell.revealed .hg,.test-on .cell.revealed .fn{visibility:visible}
+.test-on .cell{border-style:dashed}
 
 /* the charts */
 .chart{margin-top:1.1rem;display:grid;gap:.3rem;grid-template-columns:1.6rem repeat(5,1fr)}
@@ -120,7 +123,7 @@ section.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius
 </head>
 <body>
 <header>
-  <h1>ひらがな</h1>
+  <h1 lang="ja">__H1__</h1>
   <p class="sub">__LEDE__</p>
 </header>
 <div class="controls">
@@ -129,7 +132,11 @@ section.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius
       <button data-romaji="on" aria-pressed="true">Rōmaji on</button>
       <button data-romaji="off" aria-pressed="false">Off</button>
     </div>
-    <span style="color:var(--muted);font-size:.85rem">Tap any sign to hear it</span>
+    <div class="seg" role="group" aria-label="Self-test">
+      <button data-test="off" aria-pressed="true">Self-test off</button>
+      <button data-test="on" aria-pressed="false">Test me</button>
+    </div>
+    <span style="color:var(--muted);font-size:.85rem" id="tapHint">Tap any sign to hear it</span>
   </div>
   <nav class="jump" id="jump"></nav>
 </div>
@@ -159,7 +166,7 @@ function chart(sec, cols, wide){
 }
 
 function sheet(id, title, jp, intro, body){
-  return `<section class="sheet" id="${id}"><h2><span class="jp">${esc(jp)}</span><span class="en">${esc(title)}</span></h2>`
+  return `<section class="sheet" id="${id}"><h2><span class="jp" lang="ja">${esc(jp)}</span><span class="en">${esc(title)}</span></h2>`
        + (intro ? `<p class="intro">${esc(intro)}</p>` : "") + body + `</section>`;
 }
 
@@ -206,7 +213,7 @@ const parts = [
   ["notes",      sheet("notes", D.notes.title, D.notes.jp, "", notes(D.notes))],
   ["lookalikes", sheet("lookalikes", D.lookalikes.title, D.lookalikes.jp, D.lookalikes.intro, lookalikes(D.lookalikes))],
   ["next",       sheet("next", "Where to go next", "つぎは", "", `<div class="next">` + D.next.map(n =>
-                   `<a class="nx" href="${esc(n.href)}"><span class="jp">${esc(n.jp)}</span><b>${esc(n.en)}</b><span class="d">${esc(n.d)}</span></a>`).join("") + `</div>`)]
+                   `<a class="nx" href="${esc(n.href)}"><span class="jp" lang="ja">${esc(n.jp)}</span><b>${esc(n.en)}</b><span class="d">${esc(n.d)}</span></a>`).join("") + `</div>`)]
 ];
 document.getElementById("main").innerHTML = parts.map(p => p[1]).join("");
 document.getElementById("jump").innerHTML = parts.map(([id]) => {
@@ -217,15 +224,41 @@ document.getElementById("jump").innerHTML = parts.map(([id]) => {
 // rōmaji on or off, remembered for next time
 (function(){
   let v = "on";
-  try{ v = localStorage.getItem("hiragana") || "on"; }catch(e){}
+  try{ v = localStorage.getItem("__STORE__") || "on"; }catch(e){}
   const set = x => {
     v = x;
     document.body.classList.toggle("no-romaji", v === "off");
     document.querySelectorAll("[data-romaji]").forEach(b => b.setAttribute("aria-pressed", b.dataset.romaji === v));
-    try{ localStorage.setItem("hiragana", v); }catch(e){}
+    try{ localStorage.setItem("__STORE__", v); }catch(e){}
   };
   document.querySelectorAll("[data-romaji]").forEach(b => b.addEventListener("click", () => set(b.dataset.romaji)));
   set(v);
+})();
+
+// self-test: the signs hide, and tapping a square reveals the one you tapped (and only that one).
+// While testing, the tap-to-hear attribute comes off the cells, so the sound cannot give the answer away.
+(function(){
+  let on = false;
+  try{ on = localStorage.getItem("__STORE__-test") === "on"; }catch(e){}
+  const hint = document.getElementById("tapHint");
+  const set = x => {
+    on = x;
+    document.body.classList.toggle("test-on", on);
+    document.querySelectorAll("[data-test]").forEach(b => b.setAttribute("aria-pressed", (b.dataset.test === "on") === on));
+    document.querySelectorAll(".cell").forEach(c => {
+      if(on){ if(c.dataset.say) c.dataset.sayBak = c.dataset.say; c.removeAttribute("data-say"); c.classList.remove("revealed"); }
+      else { if(c.dataset.sayBak) c.setAttribute("data-say", c.dataset.sayBak); c.classList.remove("revealed"); }
+    });
+    if(hint) hint.textContent = on ? "Self-test: say each sign, then tap to check" : "Tap any sign to hear it";
+    try{ localStorage.setItem("__STORE__-test", on ? "on" : "off"); }catch(e){}
+  };
+  document.querySelectorAll("[data-test]").forEach(b => b.addEventListener("click", () => set(b.dataset.test === "on")));
+  document.getElementById("main").addEventListener("click", e => {
+    if(!on) return;
+    const c = e.target.closest(".cell");
+    if(c) c.classList.toggle("revealed");
+  });
+  set(on);
 })();
 </script>
 </body>

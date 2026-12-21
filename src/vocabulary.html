@@ -45,6 +45,10 @@ section.grp{margin:1.2rem 0 0;scroll-margin-top:150px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:.6rem;margin-top:.6rem}
 .wc{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;padding:.7rem .9rem}
 .wh{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.acc{font-family:var(--jp);font-size:1rem;line-height:1.5}
+.acc .am{padding:0 .04em}
+.acc .am.hi{border-top:.14em solid var(--seal)}
+.acc .am.drop{border-right:.14em solid var(--seal)}
 .ww{font-family:var(--jp);font-size:1.6rem;line-height:1.25}
 .rj{font-style:italic;color:var(--muted);font-size:.9rem}
 .no-romaji .rj{display:none}
@@ -98,7 +102,7 @@ details.forms tr.fhi th{color:var(--ink);font-weight:600}
 </head>
 <body class="jb-page">
 <header class="top">
-  <h1>言葉</h1>
+  <h1 lang="ja">言葉</h1>
   <p class="sub">Every word the site knows, in one list: __COUNT__ words from N5 to N2, with their readings, meanings and an example sentence where there is one. Sort them by type or in kana order, and tap any kanji to open its card in the <a href="../kanji/master-kanji-shapes.html">kanji deck</a>. Words written only in kana also have their own pages: <a href="../kana/kana-words.html">kana words</a> and <a href="../kana/katakana-words.html">katakana words</a>.</p>
 </header>
 <div class="controls">
@@ -146,7 +150,7 @@ function exHtml(v){
 function card(v){
   const kana=v.kana?`<a class="kw" href="../kana/${v.kana==="kt"?"katakana-words":"kana-words"}.html?from=vo#w-${encodeURIComponent(v.w)}" title="Open ${v.w} in the kana word list">kana word</a>`:"";
   return `<article class="wc" data-l="${v.l}" id="w-${esc(v.w)}" data-s="${esc(jpSearchKey(jpSearchable(v.w,v.r,krRomaji(v.r),v.en,v.ex?(v.ex.n?jpPlainOf(v.ex.n):(v.ex.kj||[]).join("")):"",v.ex?v.ex.en:"")))}" data-k="${esc(v.w)}">
-    <div class="wh">${wordHtml(v)}${sayBtn(v.r)}<span class="rj">${esc(krRomaji(v.r))}</span><span class="lv">N${v.l}</span></div>
+    <div class="wh">${wordHtml(v)}${sayBtn(v.r)}<span class="rj">${esc(krRomaji(v.r))}</span>${v.acc!=null?accentHtml(v.r,v.acc):""}<span class="lv">N${v.l}</span></div>
     <div class="we">${esc(v.en)}${kana?" · "+kana:""}</div>${exHtml(v)}
     ${v.c?`<details class="forms" data-w="${esc(v.w)}"><summary>Forms</summary><div class="ftab"></div></details>`:""}</article>`;
 }
@@ -184,7 +188,7 @@ function render(){
     ? POS.map(([id,jp,en])=>({id,jp,en,items:list.filter(v=>v.pos===id)}))
     : ROWS.map(([id,jp])=>({id,jp,en:"",items:list.filter(v=>v.row===id)}))).filter(g=>g.items.length);
   document.getElementById("main").innerHTML=GROUPS.map((g,i)=>
-    `<section class="vgrp" id="g-${g.id}"><div class="ghead"><h3><span class="jp">${esc(g.jp)}</span>${esc(g.en)} <small class="gcount">${g.items.length} words</small></h3></div>
+    `<section class="vgrp" id="g-${g.id}"><div class="ghead"><h3><span class="jp" lang="ja">${esc(g.jp)}</span>${esc(g.en)} <small class="gcount">${g.items.length} words</small></h3></div>
      <div class="cards" data-g="${i}" style="min-height:${Math.ceil(g.items.length/ (window.innerWidth>700?3:1))*190}px"></div></section>`).join("")
     +`<div class="noresult${q&&!GROUPS.length?" show":""}" id="noresult">Nothing matches that.</div>`;
   document.getElementById("nav").innerHTML=GROUPS.map(g=>`<a href="#g-${g.id}"><span class="j">${esc(g.jp)}</span>${esc(g.en)}</a>`).join("");

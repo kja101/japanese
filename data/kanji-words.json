@@ -243,7 +243,7 @@
    [
     "一日",
     "ついたち",
-    "one day",
+    "the first day of the month",
     5
    ],
    [
@@ -2146,7 +2146,7 @@
      [
       "今日",
       "こんにち",
-      "today, this day",
+      "today, this day (formal)",
       3
      ],
      [
@@ -2466,7 +2466,7 @@
    [
     "一日",
     "ついたち",
-    "one day",
+    "the first day of the month",
     5
    ],
    [
@@ -3100,7 +3100,7 @@
      [
       "今日",
       "こんにち",
-      "today, this day",
+      "today, this day (formal)",
       3
      ],
      [

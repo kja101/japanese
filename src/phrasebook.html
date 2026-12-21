@@ -149,13 +149,16 @@ body:not(.no-rdcol) .rd.kana{color:var(--rc)}
 .tosb{max-width:1000px;margin:.8rem auto 0;padding:0 1.25rem}
 #main .tosb{padding:0;margin:.9rem 0 0}
 .tosb a{display:inline-block;color:var(--indigo);font-weight:600;text-decoration:none;border:1px solid var(--rule);border-radius:8px;padding:.5rem .8rem;background:var(--sheet)}
+.tosb button{font:inherit;display:inline-block;color:var(--indigo);font-weight:600;border:1px solid var(--rule);border-radius:8px;padding:.5rem .8rem;background:var(--sheet);cursor:pointer}
+.rvnav{display:flex;gap:.6rem;flex-wrap:wrap;margin:.9rem 0 0}
+.rvnav button{font:inherit;font-weight:600;border:1px solid var(--rule);border-radius:10px;padding:.55rem 1rem;background:var(--sheet);color:inherit;cursor:pointer}
 .tosb:empty{display:none}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>旅の会話帳</h1>
-  <p class="sub">An interactive phrasebook: __PHRASES__ phrases in 14 situations, each linked to its sentences in the sentence builder, from greetings to emergencies. Colours show each part's job, as in the key. Tap a grey particle to see what it does, or a kanji to open it in the kanji deck (Back brings you straight back here). Phrases with a slot take a word: tap one of the words under them. Star anything you want to keep.</p>
+  <h1 lang="ja">旅の会話帳</h1>
+  <p class="sub">An interactive phrasebook: __PHRASES__ phrases in __SITUATIONS__ situations, each linked to its sentences in the sentence builder, from greetings to emergencies. Colours show each part's job, as in the key. Tap a grey particle to see what it does, or a kanji to open it in the kanji deck (Back brings you straight back here). Phrases with a slot take a word: tap one of the words under them. Star anything you want to keep.</p>
 </header>
 <div class="controls">
   <div class="controls-inner">
@@ -285,7 +288,7 @@ function phraseBlock(sec){
   const words=(sec.words||"").trim().split("\n").filter(Boolean).map(l=>{ const [w,en]=l.split("|"); return {w,en}; });
   const hasSlot=items.some(p=>p.jp.split(" ").includes("___"));
   const pi=picked[sec.id], word=pi!=null?words[pi].w:null, wordEn=pi!=null?words[pi].en.replace(/\s*\(.*?\)/g,""):null;
-  return `<div class="blk" data-sec="${sec.id}"><h3><span class="jp">${form(sec.jp,state.script)}</span>${esc(sec.en)} <small>${items.length} phrases</small></h3>${sec.note?`<p class="note">${esc(sec.note)}</p>`:""}
+  return `<div class="blk" data-sec="${sec.id}"><h3><span class="jp" lang="ja">${form(sec.jp,state.script)}</span>${esc(sec.en)} <small>${items.length} phrases</small></h3>${sec.note?`<p class="note">${esc(sec.note)}</p>`:""}
     ${items.map((p,i)=>phraseItem(sec.id,i,p,word,wordEn)).join("")}
     ${words.length?`<div class="words"><h4>${hasSlot?`Swap-in words <span>tap one to fill the slots</span>`:"Useful words"}</h4><div class="chips">${words.map((w,i)=>`<button class="chip${hasSlot?"":" static"}" ${hasSlot?`data-sec="${sec.id}" data-i="${i}" aria-pressed="${pi===i}"`:"tabindex=\"-1\""}><span class="cw">${w.w.split(" ").map(t=>form(t,state.script)).join(" ")}</span><span class="cr">${esc(kanaOf(w.w).split(" ").map(romajiToken).join(" "))}</span><span class="ce">${esc(w.en)}</span></button>`).join("")}</div></div>`:""}</div>`;
 }
@@ -295,17 +298,26 @@ function sentBlock(c){
 }
 const main=document.getElementById("main");
 function allItems(){ const out=[]; CH.forEach(c=>{ c.phr.forEach(sec=>sec.items.trim().split("\n").forEach((l,i)=>{ const [jp,en,tag=""]=l.split("|"); out.push({kind:"p",sec,i,p:{jp,en,tag},id:`p:${sec.id}:${i}`,c}); })); }); return out; }
+let review={on:false,idx:0};
 function render(){
   if(state.view==="mine"){
     const mine=allItems().filter(x=>STARS.has(x.id));
     const starredSents=[...STARS].filter(id=>!id.startsWith("p:")).length;
     const sentNote=starredSents?`<div class="tosb"><a href="${sbLink("","&starred=1")}">★ Your ${starredSents} starred sentence${starredSents>1?"s are":" is"} in the sentence builder →</a></div>`:"";
-    main.innerHTML=mine.length?CH.filter(c=>mine.some(x=>x.c===c)).map((c,i)=>`<section class="ch" id="ch-${c.id}"><div class="chead"><div class="cnum">★</div><h2><span class="jp">${esc(c.jp)}</span>${esc(c.en)}</h2><div class="cnt">${mine.filter(x=>x.c===c).length} starred</div></div><div class="blk">${mine.filter(x=>x.c===c).map(x=>x.kind==="p"?phraseItem(x.sec.id,x.i,x.p,null,null):sentItem(x.s)).join("")}</div></section>`).join("")
-      :(sentNote?"":`<div class="empty">Nothing starred yet. Tap the ★ next to any phrase here, or any sentence in the sentence builder.</div>`);
-    main.innerHTML=sentNote+main.innerHTML;
+    if(review.on&&mine.length){
+      review.idx=Math.min(review.idx,mine.length-1);
+      const x=mine[review.idx];
+      main.innerHTML=`<section class="ch"><div class="chead"><div class="cnum">★</div><h2><span class="jp" lang="ja">復習</span>Review</h2><div class="cnt">${review.idx+1} of ${mine.length}</div></div><div class="blk">${phraseItem(x.sec.id,x.i,x.p,null,null)}</div>
+        <div class="rvnav"><button type="button" data-rv="prev">← Previous</button><button type="button" data-rv="next">Next →</button><button type="button" data-rv="exit">Back to the list</button></div></section>`+sentNote;
+    } else {
+      main.innerHTML=(mine.length?`<div class="tosb"><button type="button" data-rv="start">▶ Review your ${mine.length} starred phrase${mine.length>1?"s":""}, one at a time</button></div>`:"")
+        +(mine.length?CH.filter(c=>mine.some(x=>x.c===c)).map((c,i)=>`<section class="ch" id="ch-${c.id}"><div class="chead"><div class="cnum">★</div><h2><span class="jp" lang="ja">${esc(c.jp)}</span>${esc(c.en)}</h2><div class="cnt">${mine.filter(x=>x.c===c).length} starred</div></div><div class="blk">${mine.filter(x=>x.c===c).map(x=>x.kind==="p"?phraseItem(x.sec.id,x.i,x.p,null,null):sentItem(x.s)).join("")}</div></section>`).join("")
+        :(sentNote?"":`<div class="empty">Nothing starred yet. Tap the ★ next to any phrase here, or any sentence in the sentence builder.</div>`));
+      main.innerHTML=sentNote+main.innerHTML;
+    }
   } else {
     main.innerHTML=CH.map((c,i)=>{ const n=c.phr.reduce((a,s)=>a+s.items.trim().split("\n").length,0);
-      return `<section class="ch" id="ch-${c.id}"><div class="chead"><div class="cnum">${i+1}</div><h2><span class="jp">${esc(c.jp)}</span>${esc(c.en)}</h2><div class="cnt">${n?`${n} phrases`:""}</div><p>${esc(c.blurb)}</p></div>${c.phr.map(phraseBlock).join("")}${c.sn?`<div class="tosb"><a href="sentence-builder.html?from=pb#${c.sit[0]}">${c.sn} sentences about this in the sentence builder, by level and with the grammar explained →</a></div>`:""}</section>`; }).join("");
+      return `<section class="ch" id="ch-${c.id}"><div class="chead"><div class="cnum">${i+1}</div><h2><span class="jp" lang="ja">${esc(c.jp)}</span>${esc(c.en)}</h2><div class="cnt">${n?`${n} phrases`:""}</div><p>${esc(c.blurb)}</p></div>${c.phr.map(phraseBlock).join("")}${c.sn?`<div class="tosb"><a href="sentence-builder.html?from=pb#${c.sit[0]}">${c.sn} sentences about this in the sentence builder, by level and with the grammar explained →</a></div>`:""}</section>`; }).join("");
   }
   document.getElementById("nav").innerHTML=CH.map(c=>`<a href="#ch-${c.id}"><span class="j">${esc(c.jp)}</span>${esc(c.en)}</a>`).join("");
   apply(); doSearch(); linkKana(main);
@@ -329,9 +341,13 @@ function doSearch(){
   document.querySelectorAll("section.ch").forEach(s=>s.style.display=!q||[...s.querySelectorAll(".it")].some(x=>x.style.display!=="none")?"":"none");
 }
 document.getElementById("search").addEventListener("input",doSearch);
-["view","script","blocks"].forEach(k=>document.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>{ state[k]=b.dataset[k]; save(); if(k==="blocks") setBlocks(state.blocks==="on"); const y=window.scrollY; render(); if(k!=="view") window.scrollTo(0,y); else window.scrollTo(0,0); }));
+["view","script","blocks"].forEach(k=>document.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>{ state[k]=b.dataset[k]; if(k==="view") review.on=false; save(); if(k==="blocks") setBlocks(state.blocks==="on"); const y=window.scrollY; render(); if(k!=="view") window.scrollTo(0,y); else window.scrollTo(0,0); }));
 ["romaji","hide"].forEach(k=>document.querySelectorAll(`[data-${k}]`).forEach(b=>b.onclick=()=>{ state[k]=b.dataset[k]; save(); apply(); }));
 main.addEventListener("click",e=>{
+  const rv=e.target.closest("[data-rv]"); if(rv){ const a=rv.dataset.rv, n=allItems().filter(x=>STARS.has(x.id)).length;
+    if(a==="start"){ review.on=true; review.idx=0; } else if(a==="exit"){ review.on=false; }
+    else if(n){ review.idx=(review.idx+(a==="next"?1:-1)+n)%n; }
+    render(); window.scrollTo(0,0); return; }
   const ms=e.target.closest("[data-moresents]"); if(ms){ const blk=ms.closest(".blk"); const on=blk.classList.toggle("all"); ms.textContent=on?"Show fewer":`Show all ${blk.querySelectorAll(".it").length} sentences`; return; }
   const st=e.target.closest("[data-star]"); if(st){ const id=st.dataset.star; STARS.has(id)?STARS.delete(id):STARS.add(id); save(); document.querySelectorAll(`[data-star="${CSS.escape(id)}"]`).forEach(b=>b.setAttribute("aria-pressed",STARS.has(id))); if(state.view==="mine") render(); return; }
   const chip=e.target.closest(".chip[data-sec]"); if(chip){ const id=chip.dataset.sec, i=+chip.dataset.i; picked[id]=picked[id]===i?null:i;

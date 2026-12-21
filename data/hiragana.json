@@ -106,6 +106,7 @@
   ]
  },
  "next": [
+  {"href": "katakana.html", "jp": "カタカナ", "en": "Katakana chart", "d": "The same sounds in their angular shapes, used for loanwords and names."},
   {"href": "kana-words.html", "jp": "かなの言葉", "en": "Kana words", "d": "The words you write in hiragana rather than kanji, grouped by use."},
   {"href": "katakana-words.html", "jp": "カタカナの言葉", "en": "Katakana words", "d": "The other syllabary, used for loanwords, by topic."},
   {"href": "kana-sounds.html", "jp": "かなの音", "en": "Kana and their sounds", "d": "Deeper: the signs built from each sign, spellings that sound alike, and pitch."}
