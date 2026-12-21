@@ -228,7 +228,7 @@ function check(choice,again){
     else { stats.streak=0; queue.push(cur); }
   }
   document.querySelectorAll("#qrj .blank").forEach(el=>{ el.textContent=jpRomajiToken(jpKanaOf(answer)); el.classList.add("done"); });
-  const slot={W:"who or topic",T:"time",P:"place",O:"what",H:"how or with",V:"what it is or does",Q:"question"}[role]||"";
+  const slot={W:"who or topic",T:"time",P:"place",O:"what the action is done to",H:"how or with",V:"what it is or does",Q:"question"}[role]||"";
   document.getElementById("after").innerHTML=`<div class="after">
     <p class="qjp" style="font-size:1.35rem">${S.jp}${sayBtn(S.say)}</p>
     <p class="rj">${S.rom}</p><p class="qen">${S.en}</p>
