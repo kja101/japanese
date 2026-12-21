@@ -137,7 +137,7 @@ a.kl:hover{background:rgba(127,127,127,.15);border-radius:2px}
 </head>
 <body>
 <header>
-  <h1>かなの音</h1>
+  <h1 lang="ja">かなの音</h1>
   <p class="sub">The kana and the sounds they make. See them three ways: each primary sign with the signs built from it, the signs and spellings that sound the same, and the words that sound the same, grouped by topic.</p>
 </header>
 <div class="controls">
@@ -169,9 +169,10 @@ a.kl:hover{background:rgba(127,127,127,.15);border-radius:2px}
 <p id="noresult" style="display:none;text-align:center;color:var(--muted);padding:2rem">Nothing matches that. Try kana, a kanji, rōmaji or an English word.</p>
 <footer>
   <p>Romaji uses Hepburn with long vowels written out. Pitch patterns are standard Tokyo Japanese: a line above a kana means a high note, a line below means low, and the faded が shows what happens to a particle after the word. Regional accents differ.</p>
+  <p>Where to go next: the signs in words, on the <a href="kana-words.html">kana words</a> and <a href="katakana-words.html">katakana words</a> pages, or back to the charts (<a href="hiragana.html">hiragana</a>, <a href="katakana.html">katakana</a>) to test yourself.</p>
 </footer>
-<script src="../assets/search-index.js?v=ba0f0ee682"></script>
-<script src="../assets/common.js?v=c7b1cad390"></script>
+<script src="../assets/search-index.js?v=896ac7d4e1"></script>
+<script src="../assets/common.js?v=54d42a536f"></script>
 <script>
 
 
@@ -238,7 +239,7 @@ function signView(){
       </div>`;
     }).join("");
     const extra = r.voiced ? `Two small strokes (dakuten) voice the sound, turning ${r.en[0]} into ${r.voiced[1]}${r.half?`. A small circle (handakuten) turns it into ${r.half[1]}`:""}.` : "";
-    return `<section class="sheet" id="row-${r.h}"><h2><span class="jp">${r.h}行</span><span class="en">${r.en}</span></h2>
+    return `<section class="sheet" id="row-${r.h}"><h2><span class="jp" lang="ja">${r.h}行</span><span class="en">${r.en}</span></h2>
       ${extra?`<p class="intro">${extra.trim()}</p>`:""}<div class="fams">${cards}</div></section>`;
   }).join("");
 }
@@ -317,13 +318,13 @@ function romajiPhrase(p){
   return p.split(" ").map(t=>PARTICLE[t]||romaji(t)).join(" ");
 }
 function soundView(){
-  let h = `<section class="sheet" id="same-signs"><h2><span class="jp">同じ音</span><span class="en">Signs and spellings that sound the same</span></h2>`;
+  let h = `<section class="sheet" id="same-signs"><h2><span class="jp" lang="ja">同じ音</span><span class="en">Signs and spellings that sound the same</span></h2>`;
   h += SOUNDS.map(g=>`<div class="sgroup" data-s="${esc(jpSearchKey(jpSearchable(g.s,g.signs.map(x=>x[0]).join(""),g.why,g.ex)))}">
     <div><div class="sound">${esc(g.s)}</div><div class="signs">${g.signs.map(([c,l])=>`<span class="sign${l==="rare"?" rare":""}">${c}${l?`<small>${l}</small>`:""}</span>`).join("")}</div></div>
     <div><p class="why">${esc(g.why)}</p>${g.ex.trim().split("\n").map(exRow).join("")}</div>
   </div>`).join("") + `</section>`;
   const sorted = [...HOMO].sort((a,b)=>a.k.localeCompare(b.k,"ja"));
-  h += `<section class="sheet" id="same-words"><h2><span class="jp">同音語</span><span class="en">Words that sound the same, in kana order</span></h2>
+  h += `<section class="sheet" id="same-words"><h2><span class="jp" lang="ja">同音語</span><span class="en">Words that sound the same, in kana order</span></h2>
     <p class="intro">Same kana, different kanji. Context usually tells them apart, and some differ in pitch.</p><p class="pitch-key">Pitch lines: a line above means a high note, a line below means a low note.</p>
     ${sorted.map(x=>hsetHtml(x,true)).join("")}</section>`;
   return h;
@@ -373,7 +374,7 @@ function hsetHtml(x, showTopic){
 }
 function topicView(){
   return Object.entries(TOPICS).filter(([id])=>HOMO.some(x=>x.t===id)).map(([id,[jp,en]])=>
-    `<section class="sheet" id="t-${id}"><h2><span class="jp">${jp}</span><span class="en">${en}</span></h2>
+    `<section class="sheet" id="t-${id}"><h2><span class="jp" lang="ja">${jp}</span><span class="en">${en}</span></h2>
      ${HOMO.some(x=>x.t===id && x.w.some(w=>w[2]!=null))?`<p class="pitch-key">Pitch lines: a line above means a high note, a line below means a low note.</p>`:""}
      ${HOMO.filter(x=>x.t===id).map(x=>hsetHtml(x,false)).join("")}</section>`).join("");
 }
