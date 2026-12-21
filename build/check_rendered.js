@@ -35,10 +35,17 @@ async function loadAll(page) {
   await page.waitForTimeout(500);
   let last = -1;
   for (let i = 0; i < 60; i++) {
-    const h = await page.evaluate(() => {
-      window.scrollTo(0, document.body.scrollHeight);
-      return document.body.scrollHeight;
-    });
+    let h;
+    try {
+      h = await page.evaluate(() => {
+        window.scrollTo(0, document.body.scrollHeight);
+        return document.body.scrollHeight;
+      });
+    } catch (e) {                      // the page navigated under us: let it settle and carry on
+      await page.waitForLoadState('networkidle').catch(() => {});
+      await page.waitForTimeout(500);
+      continue;
+    }
     await page.waitForTimeout(250);
     if (h === last) break;
     last = h;
@@ -52,7 +59,11 @@ async function loadAll(page) {
   let bad = 0, seen = 0, pagesWithErrors = 0;
 
   for (const spec of PAGES) {
-    const page = await browser.newPage({ viewport: { width: 900, height: 1200 } });
+    // Block the service worker. Every page registers it and reloads on controllerchange,
+    // so in CI the worker activates mid-run and destroys whichever page is being scrolled.
+    // The colours do not depend on it, and without this the gate fails at random.
+    const context = await browser.newContext({ viewport: { width: 900, height: 1200 }, serviceWorkers: 'block' });
+    const page = await context.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
     await page.goto(`${BASE}/${spec.url}`, { waitUntil: 'networkidle' });
@@ -85,7 +96,7 @@ async function loadAll(page) {
     errors.slice(0, 3).forEach(e => console.log('    !', e));
     rows.bad.slice(0, 25).forEach(b =>
       console.log(`    JP ${b.jp.join('')} vs EN ${b.en.join('')}  ${b.text}`));
-    await page.close();
+    await context.close();
   }
 
   await browser.close();
