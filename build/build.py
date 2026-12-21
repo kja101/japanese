@@ -365,11 +365,25 @@ def kana_words(name="kana-words.json"):
     """Kana words plus one example sentence each, found in the site's own sentences."""
     data = load(name)
     corpus = sentence_records()
+    byplain = {}
+    for _r, _t in corpus:
+        byplain.setdefault(_t.replace(" ", ""), _r)
     allkeys = [w["w"].strip("～〜") for w in data["words"]]
     for w in data["words"]:
         key = w["w"].strip("～〜")
         if len(key) < 2:
             continue
+        want = w.get("ex")
+        if isinstance(want, str):
+            if want == "":
+                continue          # hand-checked: no sentence in the corpus shows this word properly, so none is attached
+            # a hand-checked example named in the data (by its sentence text) beats the automatic shortest match
+            chosen = byplain.get(NOTE_RE.sub(r"\1", want).replace(" ", ""))
+            if chosen is not None:
+                w["ex"] = chosen
+                if (key, key) in ACCENTS:
+                    w["acc"] = ACCENTS[(key, key)]
+                continue
         pat = word_pattern(key, w.get("g", ""))
         longer = [o for o in allkeys if len(o) > len(key) and o.startswith(key)]
         def found(text):
@@ -380,9 +394,21 @@ def kana_words(name="kana-words.json"):
         hits = [(r, t) for r, t in corpus if found(t)]
         if hits:
             w["ex"] = min(hits, key=lambda h: len(h[1].replace(" ", "")))[0]
+        if (key, key) in ACCENTS:
+            w["acc"] = ACCENTS[(key, key)]
     return data
 
 VARIANTS = {"亻": "人", "氵": "水", "扌": "手", "忄": "心", "訁": "言", "糹": "糸", "飠": "食", "釒": "金"}
+
+# Pitch accent for the classic homophone sets, keyed by (word, reading): the mora after which
+# the pitch drops, 0 when it never drops (heiban). Applied wherever a word's data is built:
+# the kana word pages and the vocabulary. はし: 橋 drops after the second mora, 箸 after the
+# first, 端 not at all — the difference between bridge, chopsticks and edge.
+ACCENTS = {("橋", "はし"): 2, ("箸", "はし"): 1, ("端", "はし"): 0, ("雨", "あめ"): 1, ("飴", "あめ"): 0,
+           ("今", "いま"): 1, ("居間", "いま"): 0, ("紙", "かみ"): 2, ("髪", "かみ"): 2, ("神", "かみ"): 1,
+           ("酒", "さけ"): 0, ("鮭", "さけ"): 1, ("花", "はな"): 2, ("鼻", "はな"): 0, ("秋", "あき"): 1,
+           ("空き", "あき"): 0, ("春", "はる"): 1, ("張る", "はる"): 0, ("帰る", "かえる"): 1, ("蛙", "かえる"): 0,
+           ("着る", "きる"): 0, ("切る", "きる"): 1, ("柿", "かき"): 0, ("牡蠣", "かき"): 1}
 
 KANA_ROWS = [("あ", "あいうえお"), ("か", "かきくけこがぎぐげご"), ("さ", "さしすせそざじずぜぞ"), ("た", "たちつてとだぢづでど"),
               ("な", "なにぬねの"), ("は", "はひふへほばびぶべぼぱぴぷぺぽ"), ("ま", "まみむめも"), ("や", "やゆよ"),
@@ -443,7 +469,12 @@ def vocabulary():
             if "～" in z["w"] or "〜" in z["w"] or len(key) < 1:
                 continue
             words.setdefault(key, {"w": key, "r": key, "en": z["en"], "l": z["l"], "kana": tag, "g": z.get("g", "")})
+            if isinstance(z.get("ex"), str):
+                words[key]["exwant"] = z["ex"]
     corpus = sentence_records()
+    byplain = {}
+    for _r, _t in corpus:
+        byplain.setdefault(_t.replace(" ", ""), _r)
     allkeys = list(words)
     # 願い, 違い, 思い: nouns made from a verb (願う), not い-adjectives
     verbish = {w for w, v in words.items() if v["en"].lower().startswith("to ")}
@@ -462,6 +493,17 @@ def vocabulary():
         hits = [(r, t) for r, t in corpus if pat.search(t)]
         if hits:
             v["ex"] = min(hits, key=lambda h: len(h[1].replace(" ", "")))[0]
+        want = v.pop("exwant", None)
+        if isinstance(want, str):
+            if want == "":
+                v.pop("ex", None)          # hand-checked: no suitable example (see the kana word data)
+            else:
+                # a hand-checked example named in the kana word data beats the automatic shortest match
+                chosen = byplain.get(NOTE_RE.sub(r"\1", want).replace(" ", ""))
+                if chosen is not None:
+                    v["ex"] = chosen
+        if (v["w"], v["r"]) in ACCENTS:
+            v["acc"] = ACCENTS[(v["w"], v["r"])]
     order = {r: i for i, (r, _) in enumerate(KANA_ROWS)}
     return sorted(words.values(), key=lambda v: (-v["l"], order.get(v["row"], 9), v["r"]))
 
@@ -516,7 +558,8 @@ def study_data():
            for i, c in enumerate(CH) for k in c["kanji"]}
     FAM = {k: (c.get("glyph", "") if c["key"] != "other" else "") for c in CH for k in c["kanji"]}
     VOC = [[v["w"], v["r"], v["en"], v["l"]] for v in vocabulary()]
-    return {"K": SK, "CHT": CHT, "FAM": FAM, "VOC": VOC, "order": extend(base["order"]), "order_n5": extend(base["order_n5"])}
+    CUM = {str(lv): f"{sum(1 for x in K.values() if x['l'] >= lv):,}" for lv in (4, 3, 2)}   # the level switch counts, from the data
+    return {"K": SK, "CHT": CHT, "FAM": FAM, "VOC": VOC, "CUM": CUM, "order": extend(base["order"]), "order_n5": extend(base["order_n5"])}
 
 
 print("Building:")
@@ -550,25 +593,34 @@ def krRomaji(kana):
             "が":"ga","ぎ":"gi","ぐ":"gu","げ":"ge","ご":"go","ざ":"za","じ":"ji","ず":"zu","ぜ":"ze","ぞ":"zo","だ":"da","ぢ":"ji","づ":"zu","で":"de","ど":"do",
             "ば":"ba","び":"bi","ぶ":"bu","べ":"be","ぼ":"bo","ぱ":"pa","ぴ":"pi","ぷ":"pu","ぺ":"pe","ぽ":"po"}
     hira = re.sub(r"[\u30a1-\u30f6]", lambda m: chr(ord(m.group()) - 0x60), kana)
-    out, prev = [], ""
-    for ch in hira:
-        if ch in "ゃゅょ" and out:
-            out[-1] = out[-1][:-1] + {"ゃ":"ya","ゅ":"yu","ょ":"yo"}[ch] if out[-1].endswith("i") else out[-1]
-        elif ch == "ー" and out and out[-1]:
-            out.append(out[-1][-1])
-        elif ch == "っ":
-            prev = "x"
-        else:
-            out.append(BASE.get(ch, ""))
-    return "".join(out)
+    def conv(s):
+        out = []
+        for i, ch in enumerate(s):
+            if ch in "ゃゅょ" and out:
+                out[-1] = out[-1][:-1] + {"ゃ":"ya","ゅ":"yu","ょ":"yo"}[ch] if out[-1].endswith("i") else out[-1]
+            elif ch == "ー" and out and out[-1]:
+                out.append(out[-1][-1])
+            elif ch == "っ":
+                # the doubled letter comes from the next syllable, exactly as krRomaji in common.js does it:
+                # がっこう is "gakkou", and before ち-row sounds it is "t" (まっちゃ is "matcha")
+                r = conv(s[i + 1:i + 3])
+                out.append("t" if r.startswith("ch") else (r[0] if r else ""))
+            else:
+                out.append(BASE.get(ch, ""))
+        return "".join(out)
+    return conv(hira)
 
 _voc = vocabulary()
 _verbs = [[v["w"], v["r"], v["c"]] for v in _voc if v.get("c")]
 _verbs.append(["お願いする", "おねがいする", "vs"])
 _tailwords = [v["w"] for v in _voc if not v.get("c") and re.search(r"[\u4e00-\u9fff]", v["w"]) and re.search(r"[\u3041-\u309f]$", v["w"]) and not v["w"].startswith(("～", "〜"))]
-_common = (SRC / "common.js").read_text(encoding="utf-8").replace("__READINGS__", dump(readings)).replace("__VERBS__", dump(_verbs)).replace("__TAILWORDS__", dump(_tailwords))
+_src_common = (SRC / "common.js").read_text(encoding="utf-8")
+for _tok in ("__READINGS__", "__VERBS__", "__TAILWORDS__"):
+    assert _src_common.count(_tok) == 1, f"src/common.js: {_tok} must appear exactly once in the source"
+_common = _src_common.replace("__READINGS__", dump(readings)).replace("__VERBS__", dump(_verbs)).replace("__TAILWORDS__", dump(_tailwords))
+assert "__READINGS__" not in _common and "__VERBS__" not in _common and "__TAILWORDS__" not in _common, \
+    "a data placeholder survived into assets/common.js"
 write("assets/common.js", _common)
-write("index.html", (ROOT / "index.html").read_text(encoding="utf-8"))   # the home page gets the theme step too
 _index = "// Where every word, kanji and pattern lives, for the cross-page search hints.\nconst JP_SEARCH_INDEX=" + dump(search_index()) + ";\n"
 write("assets/search-index.js", _index)
 INDEX_VERSION = hashlib.sha1(_index.encode("utf-8")).hexdigest()[:10]
@@ -589,7 +641,8 @@ def kanji_sentences(limit=3):
     return {k: [dict(r, lv=lvl) for lvl, _, r in sorted(v, key=lambda x: (-x[0], x[1]))[:limit]] for k, v in sorted(out.items())}
 
 write("kanji/master-kanji-shapes.html",
-      fill("master.html", KANA_WORDS=KANA_WORDS, DATA=dump({"K": kanji["K"], "CH": kanji["CH"], "LV": kanji["LV"], "W": words, "P": kanji["P"], "S": kanji_sentences()})))
+      fill("master.html", KANA_WORDS=KANA_WORDS, DATA=dump({"K": kanji["K"], "CH": kanji["CH"], "LV": kanji["LV"], "W": words, "P": kanji["P"], "S": kanji_sentences()}),
+           KANJI_TOTAL=f"{len(kanji['K']):,}", CH_COUNT=f"{len(kanji['CH']):,}"))
 
 # ---------------------------------------------------------------- kanji by situation
 sit = load("situation.json")
@@ -609,7 +662,8 @@ K = {r["k"]: r for t in topics for g in t["groups"] for r in g["rows"]}
 W = {k: words_for(k) for k in K if words_for(k)}
 write("kanji/kanji-by-situation.html",
       fill("situation.html", KANA_WORDS=KANA_WORDS, DATA=dump({"T": topics, "K": K, "W": W, "LV": kanji["LV"], "apx": sit["apx"], "lede": sit["lede"],
-                 "VK": "".join(sorted({c for v in vocabulary() for c in v["w"] if "\u4e00" <= c <= "\u9fff"}))})))
+                 "VK": "".join(sorted({c for v in vocabulary() for c in v["w"] if "\u4e00" <= c <= "\u9fff"}))}),
+           SENT_TOTAL=f"{sum(len(v) for v in SB.values()) + len(extra):,}"))
 
 # ---------------------------------------------------------------- phrasebook
 chapters = load("phrasebook.json")
@@ -670,7 +724,7 @@ def builder_sections():
     for btid, sents in SB.items():                            # the 120 core sentences, in their topic's slot
         tid = sit["sb_map"].get(btid, btid)
         for s in sents:
-            s = {k: s[k] for k in ("id", "kj", "kn", "rj", "roles", "en", "enb", "why") if k in s}
+            s = {k: s[k] for k in ("id", "kj", "kn", "rj", "roles", "en", "enb", "why", "pl") if k in s}
             s["lv"] = level("".join(s["kj"])); s["core"] = True
             s["pat"] = sentence_pattern("".join(s["kj"]))
             topics[tid]["sents"].append(s)
@@ -691,7 +745,8 @@ for c in PB_CHAPTERS:
 _sent_index = [[t["id"], s["id"], (" ".join(s["kj"]) + " " + " ".join(s["kn"]) if s.get("kj") else NOTE_RE.sub(r"\1", s["n"]) + " " + NOTE_RE.sub(r"\2", s["n"])) + " " + s["en"]]
                for t in _sections for s in t["sents"]]
 _nphr = sum(len(s["items"].strip().split("\n")) for c in PB_CHAPTERS for s in c["phr"])
-write("words/phrasebook.html", fill("phrasebook.html", DATA=dump(PB_CHAPTERS), SENTS=dump(_sent_index), KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS, PHRASES=f"{_nphr:,}"))
+write("words/phrasebook.html", fill("phrasebook.html", DATA=dump(PB_CHAPTERS), SENTS=dump(_sent_index), KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS, PHRASES=f"{_nphr:,}",
+      SITUATIONS=str(len(PB_CHAPTERS) - sum(1 for c in PB_CHAPTERS if c["id"] == "patterns"))))   # chapters minus "Useful patterns", which is not a situation
 _patterns = load("patterns.json")
 _pat_count = {}
 for _t in _sections:
@@ -712,30 +767,41 @@ for _o in _pmap["overlays"]:
 _flat = [{k: v for k, v in dict(s, sec=t["id"], sect=t["title"]).items()
           if k in ("id", "n", "kj", "kn", "rj", "roles", "en", "enb", "lv", "pat", "why", "sec", "sect")}
          for t in _sections for s in t["sents"]]
+_sent_total = len(_flat)                                    # headline sentence counts, from the data
+_sent_n5 = sum(1 for s in _flat if s["lv"] >= 5)
+_sent_n4 = sum(1 for s in _flat if s["lv"] >= 4)
 _sjs = "// Every marked sentence, for the practice pages.\nconst JP_SENTENCES=" + dump(_flat) + ";\n"
 write("assets/sentences.js", _sjs)
 SENTENCES_VERSION = hashlib.sha1(_sjs.encode("utf-8")).hexdigest()[:10]
-write("words/sentence-builder.html", fill("sentence-builder.html", PAT=dump({f["id"]: f["jp"] for f in _patterns["frames"]}), KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS, DATA=dump(_sections)))
+write("words/sentence-builder.html", fill("sentence-builder.html", PAT=dump({f["id"]: f["jp"] for f in _patterns["frames"]}), KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS, DATA=dump(_sections),
+      SB_TOTAL=f"{_sent_total:,}", SB_N5=f"{_sent_n5:,}", SB_N4=f"{_sent_n4:,}"))
 
 # ---------------------------------------------------------------- study plan
-write("kanji/learn.html", fill("study.html", DATA=dump(study_data())))
+write("kanji/learn.html", fill("study.html", DATA=dump(study_data()), KANJI_TOTAL=f"{len(kanji['K']):,}"))
 write("kanji/learn-n5-n4.html", '<!DOCTYPE html><meta charset="utf-8"><title>Moved</title>'
       '<meta http-equiv="refresh" content="0; url=learn.html">'
       '<p>The daily study plan now covers N5 to N2 and lives at <a href="learn.html">learn.html</a>.</p>')
+write("words/phrase-guide.html", '<!DOCTYPE html><meta charset="utf-8"><title>Moved</title>'
+      '<meta http-equiv="refresh" content="0; url=phrasebook.html">'
+      '<p>The phrase guide now lives in the phrasebook at <a href="phrasebook.html">phrasebook.html</a>.</p>')
 
 # ---------------------------------------------------------------- kana
 _vocab = vocabulary()
 write("words/vocabulary.html", fill("vocabulary.html", DATA=dump(_vocab), KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS,
       COUNT=f"{len(_vocab):,}"))
 _hira = load("hiragana.json")
-write("kana/hiragana.html", fill("hiragana.html", DATA=dump(_hira), LEDE=_hira["lede"]))
+write("kana/hiragana.html", fill("hiragana.html", DATA=dump(_hira), LEDE=_hira["lede"],
+      TITLE="Hiragana: the full chart", H1="ひらがな", STORE="hiragana"))
+_kata = load("katakana.json")
+write("kana/katakana.html", fill("hiragana.html", DATA=dump(_kata), LEDE=_kata["lede"],
+      TITLE="Katakana: the full chart", H1="カタカナ", STORE="katakana"))
 write("kana/kana-sounds.html", fill("kana-sounds.html", KANJI_SET=KANJI_SET))
 write("kana/kana-words.html", fill("kana-words.html", DATA=dump(kana_words("kana-words.json")), KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS,
       TITLE="Kana words: the Japanese you write without kanji", H1="かなの言葉", STORE="kana-words", FROM="kw",
-      INTRO="The words you'll write in hiragana, not kanji: greetings, question words, pointing words, the little words that link sentences, adverbs, sound words, and everyday nouns and verbs. 454 words from N5 to N2, grouped by what you use them for, each with a real example sentence where there is one. For loanwords, see <a href=\"katakana-words.html\">katakana words</a>."))
+      INTRO=f"The words you'll write in hiragana, not kanji: greetings, question words, pointing words, the little words that link sentences, adverbs, sound words, and everyday nouns and verbs. {len(load('kana-words.json')['words'])} words from N5 to N2, grouped by what you use them for, each with a real example sentence where there is one. For loanwords, see <a href=\"katakana-words.html\">katakana words</a>."))
 write("kana/katakana-words.html", fill("kana-words.html", DATA=dump(kana_words("katakana-words.json")), KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS,
       TITLE="Katakana words: loanwords by topic", H1="カタカナの言葉", STORE="katakana-words", FROM="kt",
-      INTRO="353 loanwords from N5 to N2, grouped by topic, from コーヒー to パスポート. Red notes flag the ones that don't mean what English speakers expect (マンション, コンセント, スマート) and the ones borrowed from other languages (パン, アルバイト). Each has a real example sentence where there is one. For words written in hiragana, see <a href=\"kana-words.html\">kana words</a>."))
+      INTRO=f"{len(load('katakana-words.json')['words'])} loanwords from N5 to N2, grouped by topic, from コーヒー to パスポート. Red notes flag the ones that don't mean what English speakers expect (マンション, コンセント, スマート) and the ones borrowed from other languages (パン, アルバイト). Each has a real example sentence where there is one. For words written in hiragana, see <a href=\"kana-words.html\">kana words</a>."))
 # ---------------------------------------------------------------- grammar
 ATTACH_RULES = [   # what does this pattern attach to? read off the "how to form it" line
     ("te",    r"て-form|で-form"),
@@ -778,13 +844,37 @@ write("words/patterns.html", fill("patterns.html", DATA=dump(_patterns), PMAP=du
 write("words/grammar.html", fill("grammar.html", DATA=dump(_grammar), KANJI_SET=KANJI_SET, KANA_WORDS=KANA_WORDS,
       ATT=dump({k: list(v) for k, v in ATTACH_NAMES.items()}), END=dump({k: list(v) for k, v in ENDING_NAMES.items()})))
 
+# ---------------------------------------------------------------- home page and README counts
+# Headline counts are generated from the data, never typed: the home page and the README carry
+# them in <span data-cnt="..."> spans, and this step fills the spans in. A count can only drift
+# if a page types its own number somewhere else.
+_counts = {"kanji": f"{len(kanji['K']):,}", "chapters": f"{len(kanji['CH']):,}", "vocab": f"{len(_vocab):,}",
+           "phrases": f"{_nphr:,}", "situations": str(len(PB_CHAPTERS) - sum(1 for c in PB_CHAPTERS if c["id"] == "patterns")),
+           "sentences": f"{_sent_total:,}", "sb5": f"{_sent_n5:,}", "sb4": f"{_sent_n4:,}",
+           "kanawords": f"{len(load('kana-words.json')['words']):,}", "katawords": f"{len(load('katakana-words.json')['words']):,}",
+           "grammar": f"{len(_grammar):,}", "patterns": f"{len(_patterns['frames']):,}"}
+def _apply_counts(text):
+    for _k, _v in _counts.items():
+        text = re.sub(r'(<span data-cnt="' + _k + r'">)[^<]*(</span>)',
+                      lambda m: m.group(1) + _v + m.group(2), text)
+    return text
+write("index.html", _apply_counts((ROOT / "index.html").read_text(encoding="utf-8")))   # the home page gets the theme step too
+_readme_path = ROOT / "README.md"
+_readme_new = _apply_counts(_readme_path.read_text(encoding="utf-8"))
+if _readme_new != _readme_path.read_text(encoding="utf-8"):
+    _readme_path.write_text(_readme_new, encoding="utf-8")
+    print("  README.md  (counts refreshed)")
+
 # ---------------------------------------------------------------- offline support
 import hashlib
-files = ["index.html", "manifest.webmanifest", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/icon-180.png"] + WRITTEN
+files = list(dict.fromkeys(["index.html", "manifest.webmanifest", "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/icon-180.png"] + WRITTEN))
 digest = hashlib.sha1()
 for f in files:
     digest.update((ROOT / f).read_bytes())
-sw = (SRC / "sw.js").read_text(encoding="utf-8").replace("__VERSION__", digest.hexdigest()[:10]).replace("__FILES__", dump(["./"] + ["./" + f for f in files] + ["./assets/common.js?v=" + COMMON_VERSION, "./assets/search-index.js?v=" + INDEX_VERSION, "./assets/sentences.js?v=" + SENTENCES_VERSION]))
+# Only the core is precached at install. The four megabyte-plus reference pages are cached by
+# the fetch handler the first time they are visited instead, so a first install stays small.
+LAZY = {"kanji/master-kanji-shapes.html", "words/vocabulary.html", "kanji/kanji-by-situation.html", "words/sentence-builder.html"}
+sw = (SRC / "sw.js").read_text(encoding="utf-8").replace("__VERSION__", digest.hexdigest()[:10]).replace("__FILES__", dump(["./"] + ["./" + f for f in files if f not in LAZY] + ["./assets/common.js?v=" + COMMON_VERSION, "./assets/search-index.js?v=" + INDEX_VERSION, "./assets/sentences.js?v=" + SENTENCES_VERSION]))
 (ROOT / "sw.js").write_text(sw, encoding="utf-8")
 print("  sw.js")
 # The one file the app is allowed to read past its own cache, so the home page can ask

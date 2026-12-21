@@ -151,7 +151,7 @@ a.pchip{font-family:var(--jp);font-size:1.15rem;font-weight:600;text-align:cente
 </head>
 <body class="jb-page">
 <header class="top">
-  <h1>文型</h1>
+  <h1 lang="ja">文型</h1>
   <p class="sub">The frames a Japanese sentence is built from: which slot each particle marks, how the frame changes for past, negative and polite, and how to turn it into a question. Grouped by grammar rather than by situation, so you can see one pattern in all its forms. Each frame links to its explanation on the <a href="grammar.html">grammar page</a> and to real sentences in the <a href="sentence-builder.html">sentence builder</a>.</p>
 </header>
 <div class="controls">
@@ -207,9 +207,9 @@ function frameHtml(f){
 function miniEx(e){ const S=jpSentence(e,linkK);
   return `<div class="mex"><div class="j">${S.jp}${sayBtn(S.say)}</div><div class="rj">${S.rom}</div><div class="t">${S.en}</div></div>`; }
 function mapHtml(){
-  return `<section class="grp" id="g-map"><div class="ghead"><h3><span class="jp">助詞</span>Particle map <small>start here</small></h3><p>${esc(PMAP.intro)}</p></div>
+  return `<section class="grp" id="g-map"><div class="ghead"><h3><span class="jp" lang="ja">助詞</span>Particle map <small>start here</small></h3><p>${esc(PMAP.intro)}</p></div>
   <article class="frame pmap" data-s="${esc(jpSearchKey("particle map slots "+PMAP.slots.map(s=>s.label+" "+s.jp+" "+s.markers.map(m=>m.p+" "+m.gloss).join(" ")).join(" ")))}">
-    ${PMAP.slots.map(s=>`<div class="pslot"><div class="slab" style="--c:${RCOL[s.role]}">${esc(s.label)}<span class="jp">${esc(s.jp)}</span></div>
+    ${PMAP.slots.map(s=>`<div class="pslot"><div class="slab" style="--c:${RCOL[s.role]}">${esc(s.label)}<span class="jp" lang="ja">${esc(s.jp)}</span></div>
       <ul class="marks">${s.markers.map(m=>`<li id="pm-${s.role}-${m.p}"><a class="pchip" href="#f-${m.frame}">${esc(m.p)}</a><div class="mtext"><span class="gloss">${esc(m.gloss)}</span>${miniEx(m.ex)}</div></li>`).join("")}</ul></div>`).join("")}
   </article>
   <article class="frame pmap" data-s="${esc(jpSearchKey("overlays wa mo dake shika "+PMAP.overlays.map(o=>o.p+" "+o.rule).join(" ")))}">
@@ -226,7 +226,7 @@ function render(){
   document.getElementById("main").innerHTML=mapHtml()+D.sections.map(sec=>{
     const fs=D.frames.filter(f=>f.sec===sec.id);
     if(!fs.length) return "";
-    return `<section class="grp" id="g-${sec.id}"><div class="ghead"><h3><span class="jp">${esc(sec.jp)}</span>${esc(sec.en)} <small>${fs.length} frames</small></h3><p>${esc(sec.blurb)}</p></div>
+    return `<section class="grp" id="g-${sec.id}"><div class="ghead"><h3><span class="jp" lang="ja">${esc(sec.jp)}</span>${esc(sec.en)} <small>${fs.length} frames</small></h3><p>${esc(sec.blurb)}</p></div>
       ${fs.map(frameHtml).join("")}</section>`;
   }).join("")+`<div class="noresult" id="noresult">Nothing matches that.</div>`;
   document.getElementById("nav").innerHTML=`<a href="#g-map"><span class="j">助詞</span>Particle map</a>`+D.sections.filter(s=>D.frames.some(f=>f.sec===s.id)).map(s=>`<a href="#g-${s.id}"><span class="j">${esc(s.jp)}</span>${esc(s.en)}</a>`).join("");

@@ -872,6 +872,8 @@
    "q": "と or や?",
    "a": "と lists everything there is; や lists examples and implies more.",
    "frame": "to-ya"
-  }
+  },
+  {"q": "ので or から?", "a": "Both give a reason. から is the everyday one and sounds like your own judgement; ので is softer and more polite, and presents the reason as plain fact, so it is the safer one with people above you. から can also end a sentence left hanging: 寒いから、… (because it's cold…).", "frame": "node"},
+  {"q": "まで or までに?", "a": "まで is 'until': the thing carries on up to that point (九時まで働きます, I work until nine). までに is 'by': a deadline for something that happens once (九時までに来てください, be here by nine). Swapping them turns a shift into a deadline.", "frame": "from-to"}
  ]
 }

@@ -42,18 +42,18 @@ function rdAlign(word,reading){
 const rdE=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function rdRuby(run,reading,vf){
   const s=rdSeg(run,reading,vf);
-  if(!s) return `<ruby class="rd rd-sp"><span class="rb">${rdE(run)}</span><rt>${rdE(reading)}</rt></ruby>`;
-  return s.map(x=>`<ruby class="rd rd-${x.t}"><span class="rb">${rdE(x.k)}</span><rt>${rdE(x.r)}</rt></ruby>`).join("");
+  if(!s) return `<ruby class="rd rd-sp" lang="ja"><span class="rb">${rdE(run)}</span><rt>${rdE(reading)}</rt></ruby>`;
+  return s.map(x=>`<ruby class="rd rd-${x.t}" lang="ja"><span class="rb">${rdE(x.k)}</span><rt>${rdE(x.r)}</rt></ruby>`).join("");
 }
 function rdKanji(run,reading,vf){
   const s=rdSeg(run,reading,vf);
-  if(!s) return `<span class="rd rd-sp">${rdE(run)}</span>`;
-  return s.map(x=>`<span class="rd rd-${x.t}">${rdE(x.k)}</span>`).join("");
+  if(!s) return `<span class="rd rd-sp" lang="ja">${rdE(run)}</span>`;
+  return s.map(x=>`<span class="rd rd-${x.t}" lang="ja">${rdE(x.k)}</span>`).join("");
 }
 function rdKana(run,reading,vf){
   const s=rdSeg(run,reading,vf);
-  if(!s) return `<span class="rd kana rd-sp">${rdE(reading)}</span>`;
-  return s.map(x=>`<span class="rd kana rd-${x.t}">${rdE(x.r)}</span>`).join("");
+  if(!s) return `<span class="rd kana rd-sp" lang="ja">${rdE(reading)}</span>`;
+  return s.map(x=>`<span class="rd kana rd-${x.t}" lang="ja">${rdE(x.r)}</span>`).join("");
 }
 // whole word (kanji + kana mixed) with a separate reading
 function rdWord(word,reading,mode){
@@ -64,8 +64,17 @@ function rdWord(word,reading,mode){
 
 function rdKanaU(run,reading){
   const s=rdSeg(run,reading);
-  if(!s) return `<span class="rd rd-sp">${rdE(reading)}</span>`;
-  return s.map(x=>`<span class="rd rd-${x.t}">${rdE(x.r)}</span>`).join("");
+  if(!s) return `<span class="rd rd-sp" lang="ja">${rdE(reading)}</span>`;
+  return s.map(x=>`<span class="rd rd-${x.t}" lang="ja">${rdE(x.r)}</span>`).join("");
+}
+// Tokyo pitch accent drawn over a reading: a line over the high morae and a step down after
+// the acc-th mora (acc 0 = heiban, no step; 1 = drop after the first mora). The accent number
+// comes from the ACCENTS table in build/build.py, by way of the word data.
+function accentHtml(reading,acc){
+  const morae=[]; for(const ch of String(reading)){ if("ゃゅょャュョ".includes(ch)&&morae.length) morae[morae.length-1]+=ch; else morae.push(ch); }
+  const inner=morae.map((m,i)=>{ const hi=acc===0?i>0:acc===1?i===0:(i>0&&i<acc); const drop=acc>0&&i===acc-1;
+    return `<span class="am${hi?" hi":""}${drop?" drop":""}">${jpEsc(m)}</span>`; }).join("");
+  return `<span class="acc" lang="ja" title="Pitch accent: ${acc===0?"flat, no drop":`drop after mora ${acc}`}">${inner}</span>`;
 }
 function rdWordU(word,reading){
   const a=rdAlign(word,String(reading).replace(/ /g,""));
@@ -97,10 +106,21 @@ const jpEsc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const SRS_KEY="kanji-srs-v1";
 function srsLoad(){ try{ return JSON.parse(localStorage.getItem(SRS_KEY)||"null")||{cards:{},day:{key:"",newDone:0},settings:{perDay:10,order:"shape",upto:4},log:{}}; }catch(e){ return {cards:{},day:{key:"",newDone:0},settings:{perDay:10,order:"shape",upto:4},log:{}}; } }
 function srsSave(S){ try{ localStorage.setItem(SRS_KEY,JSON.stringify(S)); }catch(e){} }
+
+// ---------- practice record: what the drill and listening pages learn about you ----------
+// Kept apart from the SRS store: {p: {particle: {seen, right}}, l: {heard, got, miss: {sentenceId: count}}}.
+// The weakness page reads it, and the drill opens on your weakest particle set.
+const PRACTICE_KEY="practice-v1";
+function practiceLoad(){ try{ const P=JSON.parse(localStorage.getItem(PRACTICE_KEY)||"null"); if(P&&P.p&&P.l) return P; }catch(e){} return {p:{},l:{heard:0,got:0,miss:{}}}; }
+function practiceSave(P){ try{ localStorage.setItem(PRACTICE_KEY,JSON.stringify(P)); }catch(e){} }
+function practiceDrill(particle,ok){ const P=practiceLoad(); const r=P.p[particle]||(P.p[particle]={seen:0,right:0}); r.seen++; if(ok) r.right++; practiceSave(P); }
+function practiceListen(id,ok){ const P=practiceLoad(); P.l.heard++; if(ok) P.l.got++; else if(id) P.l.miss[id]=(P.l.miss[id]||0)+1; practiceSave(P); }
 function srsKnown(k){ const c=srsLoad().cards["m:"+k]; return !!(c&&c.step===-1); }
 function srsKnownList(){ const S=srsLoad(); return Object.keys(S.cards).filter(id=>id.startsWith("m:")&&S.cards[id].step===-1).map(id=>id.slice(2)); }
 function srsMarkKnown(k){ const S=srsLoad(); const id="m:"+k; if(!S.cards[id]||S.cards[id].step!==-1){ S.cards[id]={step:-1,due:Date.now()+4*864e5,ivl:4,ease:2.5,reps:1,lapses:0,rivl:0}; srsSave(S); } }
-function srsUnmark(k){ const S=srsLoad(); delete S.cards["m:"+k]; delete S.cards["w:"+k]; srsSave(S); }
+function srsUnmark(k){ // the deck and the plan share one store: unmarking deletes the plan's cards too, so say so first
+  if(typeof confirm==="function"&&!confirm("Unmark "+k+" as known? The study plan made its own cards from this one, and unmarking deletes those cards as well, with any review history they have built up.")) return;
+  const S=srsLoad(); delete S.cards["m:"+k]; delete S.cards["w:"+k]; srsSave(S); }
 (function migrateKnown(){ try{ const old=JSON.parse(localStorage.getItem("heisig-known")||"null"); if(Array.isArray(old)&&old.length){ old.forEach(srsMarkKnown); } localStorage.removeItem("heisig-known"); }catch(e){} })();
 
 // ---------- shared stories: written in the kanji deck or the study plan, shown in both ----------
@@ -548,8 +568,8 @@ function jpBlocksChunks(kj,kn,roles,link){
 function jpEnHtml(s){ return s.enb&&s.enb.length?s.enb.map(([r,t])=>r?jpWrap(r,jpEsc(t)):jpEsc(t)).join(""):jpEsc(s.en); }
 // any sentence record (tokens with readings, or sentence-builder chunks) → {jp, rom, en} html
 function jpSentence(s,link){
-  if(s.kj) return {jp:jpBlocksChunks(s.kj,s.kn,s.roles,link), rom:(s.rj||[]).map((r,i)=>s.roles&&s.roles[i]?jpWrap(s.roles[i],jpEsc(r)):jpEsc(r)).join(" "), en:jpEnHtml(s), say:s.kj.join("")};
-  return {jp:jpBlocksLine(s.n,link,s.roles), rom:jpBlocksRom(s.n,s.roles), en:jpEnHtml(s), say:jpPlainOf(s.n).replace(/ /g,"")};
+  if(s.kj) return {jp:`<span lang="ja">${jpBlocksChunks(s.kj,s.kn,s.roles,link)}</span>`, rom:(s.rj||[]).map((r,i)=>s.roles&&s.roles[i]?jpWrap(s.roles[i],jpEsc(r)):jpEsc(r)).join(" "), en:jpEnHtml(s), say:s.kj.join("")};
+  return {jp:`<span lang="ja">${jpBlocksLine(s.n,link,s.roles)}</span>`, rom:jpBlocksRom(s.n,s.roles), en:jpEnHtml(s), say:jpPlainOf(s.n).replace(/ /g,"")};
 }
 function jpKeybar(){ return `<div class="keybar" aria-label="Block colours"><span style="--c:var(--rW)">WHO / TOPIC<small>は・が</small></span><span style="--c:var(--rT)">TIME<small>に</small></span><span style="--c:var(--rP)">PLACE<small>で・に・へ・から・まで</small></span><span style="--c:var(--rH)">HOW / WITH<small>と・で</small></span><span style="--c:var(--rO)">WHAT<small>を</small></span><span style="--c:var(--rV)">VERB / です</span><span style="--c:var(--rQ)">QUESTION<small>か</small></span><span class="kp">particle<small>tap one</small></span></div>`; }
 (function(){ const st=document.createElement("style"); st.textContent=`

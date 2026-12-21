@@ -121,7 +121,7 @@ h2.part .jp{font-family:var(--jp);margin-right:.5rem}
 </head>
 <body class="jb-page">
 <header class="top">
-  <h1>文法</h1>
+  <h1 lang="ja">文法</h1>
   <p class="sub">The grammar patterns from N5 to N2 you need to build your own sentences. The examples are coloured by grammar block, as in the sentence builder, so you can see which part of the Japanese does which job; tap a grey particle to see what it does. The level switch includes every easier level, so N3 shows N5, N4 and N3: what each one means, how to form it, and real examples you can listen to. For how the parts of a sentence fit together, see the <a href="../words/sentence-builder.html">sentence builder</a>; for ready-made phrases, the <a href="../words/phrasebook.html">phrasebook</a>.</p>
 </header>
 <div class="controls">
@@ -176,7 +176,7 @@ function render(){
   const names=state.view==="att"?ATT:state.view==="end"?END:null;
   const order=names?[...Object.keys(names)]:[...new Set(D.map(g=>g.group))];
   order.forEach(gr=>{ const list=D.filter(g=>g[by]===gr&&g.l>=t); if(!list.length) return;
-    const title=names?`<span class="jp">${esc(names[gr][1])}</span>${esc(names[gr][0])}`:esc(gr);
+    const title=names?`<span class="jp" lang="ja">${esc(names[gr][1])}</span>${esc(names[gr][0])}`:esc(gr);
     const id="g-"+String(gr).replace(/\W+/g,"-");
     if(state.view!=="cards"){
       h+=`<section class="grp" id="${id}"><h2 class="part">${title}</h2>

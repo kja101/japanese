@@ -184,8 +184,8 @@ a.moresents.tosb{display:inline-block;text-decoration:none;color:var(--indigo);f
 </head>
 <body class="jb-page">
 <header class="top">
-  <h1>場面の漢字</h1>
-  <p class="sub">The 200 N4 kanji sorted by where you'll actually meet them, with 1,465 example sentences across 13 situations: the restaurant, the bar, the pharmacy, the station, the office. Each situation has example sentences, then its kanji as cards with their parts, a story, where you'll see them, and every word that uses them from N5 up to N2.</p>
+  <h1 lang="ja">場面の漢字</h1>
+  <p class="sub">The 200 N4 kanji sorted by where you'll actually meet them, with __SENT_TOTAL__ example sentences across 13 situations: the restaurant, the bar, the pharmacy, the station, the office. Each situation has example sentences, then its kanji as cards with their parts, a story, where you'll see them, and every word that uses them from N5 up to N2.</p>
 </header>
 <div class="controls">
   <div class="controls-inner">
@@ -287,7 +287,7 @@ function card(x){
 }
 function topicHtml(tp,i){
   const n=tp.groups.reduce((a,g)=>a+g.rows.length,0);
-  return `<section class="topic" id="${tp.id}"><div class="thead"><div class="tnum">${i+1}</div><h2><span class="jp">${esc(tp.jp)}</span>${esc(tp.en)}</h2><div class="cnt">${n} kanji · ${tp.sents.length} sentences</div><p class="blurb">${esc(tp.blurb)}</p></div>
+  return `<section class="topic" id="${tp.id}"><div class="thead"><div class="tnum">${i+1}</div><h2><span class="jp" lang="ja">${esc(tp.jp)}</span>${esc(tp.en)}</h2><div class="cnt">${n} kanji · ${tp.sents.length} sentences</div><p class="blurb">${esc(tp.blurb)}</p></div>
     <details class="sents" open><summary>Sentences<span>${tp.sents.length}, using this situation's kanji</span></summary><ol class="sl">${tp.sents.slice(0,8).map(sentHtml).join("")}</ol>${tp.sents.length>8?`<a class="moresents tosb" href="../words/sentence-builder.html?from=st#${tp.id}">All ${tp.sents.length} sentences in the sentence builder →</a>`:""}</details>
     ${tp.groups.map(g=>`<div class="grp"><h3>${esc(g.name)} <small>${g.rows.length}</small></h3><div class="cards">${g.rows.map(card).join("")}</div></div>`).join("")}
     ${tp.foot?`<p class="tfoot">${linkify(esc(tp.foot),"","")}</p>`:""}</section>`;

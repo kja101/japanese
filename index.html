@@ -26,6 +26,13 @@ a.card.start{border-color:var(--seal);border-width:2px}
 .card b{display:block;margin:.3rem 0 .2rem}
 .card span.d{color:var(--muted);font-size:.93rem}
 .tag{display:inline-block;font-size:.72rem;color:var(--seal);border:1px solid var(--seal);border-radius:3px;padding:0 .35rem;margin-left:.3rem;vertical-align:.15em}
+.route{display:grid;gap:.8rem;margin-top:.8rem}
+.stage{border:1px solid var(--rule);border-radius:8px;padding:.9rem 1.1rem;background:var(--sheet)}
+.stage h3{margin:0 0 .4rem;font-size:1.02rem}
+.stage h3 span{color:var(--muted);font-weight:400;font-size:.85rem;margin-left:.4rem}
+.stage p{margin:.3rem 0}
+.stage .exit{color:var(--muted)}
+.stage a{color:var(--indigo)}
 footer{max-width:900px;margin:0 auto;padding:0 1.25rem 3rem;color:var(--muted);font-size:.88rem}
 footer p{max-width:70ch}
 footer a{color:var(--indigo)}
@@ -37,39 +44,62 @@ footer a{color:var(--indigo)}
 </head>
 <body>
 <main>
-  <h1>日本語</h1>
+  <h1 lang="ja">日本語</h1>
   <p class="sub">Free, open study tools for Japanese, from kana to the N2 kanji. Every page runs in the browser, saves your progress on your own device, can read the Japanese aloud (tap ▶ next to any word or sentence), works offline once you've opened it (add it to your home screen), and uses the same colours for readings: indigo for on readings (from Chinese), green for kun readings (native Japanese), red dotted for special whole-word readings.</p>
 
   <h2>Kanji</h2>
   <p class="sub">Three pages, three jobs: look a kanji up, learn them day by day, or see them in use.</p>
   <div class="grid">
-    <a class="card start" href="kanji/master-kanji-shapes.html"><span class="jp">マスター漢字</span><b>Master kanji shapes, N5 to N2 <span class="tag">Look up and explore</span></b><span class="d">The reference for every kanji, all 1,104 from N5 to N2, with a level switch. Each card has the parts and a story, look-alikes, and every word by on and kun reading, linked to the other kanji in it. Browse by shape family, by sound (including the parts that give the sound) or by topic, test yourself with flashcards, and write your own stories.</span></a>
-    <a class="card" href="kanji/learn.html"><span class="jp">学習</span><b>Daily study plan, N5 to N2 <span class="tag">Learn day by day</span></b><span class="d">How to learn kanji fastest, and spaced-repetition flashcards that decide what to review each day: N5 and N4 first, then on through N3 and N2 if you choose, parts before the kanji built from them, and optional word cards from the 4,280-word list, and production cards that show the English and ask you for the Japanese. Your progress and your own stories are shared with the master deck.</span></a>
-    <a class="card" href="kanji/kanji-by-situation.html"><span class="jp">場面</span><b>Kanji by situation <span class="tag">See them in use</span></b><span class="d">200 N4 kanji in 13 real-life situations, from the restaurant to the pharmacy, with 1,465 example sentences, where you'll see each one, and N5 to N2 words.</span></a>
+    <a class="card" href="kanji/master-kanji-shapes.html"><span class="jp" lang="ja">マスター漢字</span><b>Master kanji shapes, N5 to N2 <span class="tag">Look up and explore</span></b><span class="d">The reference for every kanji, all <span data-cnt="kanji">1,108</span> from N5 to N2, with a level switch. Each card has the parts and a story, look-alikes, and every word by on and kun reading, linked to the other kanji in it. Browse by shape family, by sound (including the parts that give the sound) or by topic, test yourself with flashcards, and write your own stories.</span></a>
+    <a class="card" href="kanji/learn.html"><span class="jp" lang="ja">学習</span><b>Daily study plan, N5 to N2 <span class="tag">Learn day by day</span></b><span class="d">How to learn kanji fastest, and spaced-repetition flashcards that decide what to review each day: N5 and N4 first, then on through N3 and N2 if you choose, parts before the kanji built from them, and optional word cards from the <span data-cnt="vocab">4,289</span>-word list, and production cards that show the English and ask you for the Japanese. Your progress and your own stories are shared with the master deck.</span></a>
+    <a class="card" href="kanji/kanji-by-situation.html"><span class="jp" lang="ja">場面</span><b>Kanji by situation <span class="tag">See them in use</span></b><span class="d">200 N4 kanji in 13 real-life situations, from the restaurant to the pharmacy, with <span data-cnt="sentences">1,562</span> example sentences, where you'll see each one, and N5 to N2 words.</span></a>
   </div>
 
   <h2>Phrases and sentences</h2>
   <div class="grid">
-    <a class="card start" href="words/phrasebook.html"><span class="jp">会話帳</span><b>Interactive phrasebook <span class="tag">Start here</span></b><span class="d">474 phrases in 14 situations, linked to 1,465 sentences in the sentence builder, from greetings to emergencies. Tap a word to drop it into every slot, switch on grammar blocks to see how each sentence is built, and star the ones you want in My phrasebook.</span></a>
-    <a class="card" href="words/vocabulary.html"><span class="jp">言葉</span><b>Words, N5 to N2</b><span class="d">The whole vocabulary in one place: 4,280 words with readings, meanings, audio and an example sentence where there is one. Sort by type or in kana order, filter by level, and tap any kanji to open its card.</span></a>
-    <a class="card" href="words/weakness.html"><span class="jp">弱点</span><b>What keeps tripping you up</b><span class="d">The kanji and words you keep getting wrong, in order, taken from your own study record: how many slips each one has, what to do about them this week, and a link to every card.</span></a>
-    <a class="card" href="words/drill.html"><span class="jp">助詞</span><b>Particle drill</b><span class="d">One particle missing from a real sentence: choose it from four. Every sentence comes from the builder, and the answer screen shows which slot the particle marks, in colour, with the sentence spoken. Pick a level and a particle set.</span></a>
-    <a class="card" href="words/listening.html"><span class="jp">聞取</span><b>Listening practice</b><span class="d">A sentence is played with nothing on screen. Work out what you heard, then reveal the Japanese, rōmaji and English. Anything you miss comes round again. Normal or slow speed, by level.</span></a>
-    <a class="card" href="words/patterns.html"><span class="jp">文型</span><b>Sentence patterns</b><span class="d">Start with the particle map: each slot of a sentence and the two or three markers that can follow it. Then 55 frames by grammar type: the same frame in every tense, how to turn it into a question, and links to the grammar page and real sentences.</span></a>
-    <a class="card" href="words/grammar.html"><span class="jp">文法</span><b>Grammar, N5 to N2</b><span class="d">112 patterns that turn words into sentences, from ～たい and ～ている to the passive, keigo, ～わけにはいかない and ～ざるを得ない, with a level switch. What each one means, how to form it, and examples you can listen to.</span></a>
-    <a class="card" href="words/sentence-builder.html"><span class="jp">文</span><b>Sentence builder</b><span class="d">The grammar lesson behind the phrasebook: 1,465 sentences in 13 situations with a level switch (245 at N5, 552 at N4, 1,465 at N2), the Japanese and English order side by side, plus every N5 and N4 verb and adjective by type with its ます, て and ない forms.</span></a>
+    <a class="card start" href="words/phrasebook.html"><span class="jp" lang="ja">会話帳</span><b>Interactive phrasebook <span class="tag">Start here</span></b><span class="d"><span data-cnt="phrases">507</span> phrases in <span data-cnt="situations">14</span> situations, linked to <span data-cnt="sentences">1,562</span> sentences in the sentence builder, from greetings to emergencies. Tap a word to drop it into every slot, switch on grammar blocks to see how each sentence is built, and star the ones you want in My phrasebook.</span></a>
+    <a class="card" href="words/vocabulary.html"><span class="jp" lang="ja">言葉</span><b>Words, N5 to N2</b><span class="d">The whole vocabulary in one place: <span data-cnt="vocab">4,289</span> words with readings, meanings, audio and an example sentence where there is one. Sort by type or in kana order, filter by level, and tap any kanji to open its card.</span></a>
+    <a class="card" href="words/weakness.html"><span class="jp" lang="ja">弱点</span><b>What keeps tripping you up</b><span class="d">The kanji and words you keep getting wrong, in order, taken from your own study record: how many slips each one has, what to do about them this week, and a link to every card.</span></a>
+    <a class="card" href="words/drill.html"><span class="jp" lang="ja">助詞</span><b>Particle drill</b><span class="d">One particle missing from a real sentence: choose it from four. Every sentence comes from the builder, and the answer screen shows which slot the particle marks, in colour, with the sentence spoken. Pick a level and a particle set.</span></a>
+    <a class="card" href="words/listening.html"><span class="jp" lang="ja">聞取</span><b>Listening practice</b><span class="d">A sentence is played with nothing on screen. Work out what you heard, then reveal the Japanese, rōmaji and English. Anything you miss comes round again. Normal or slow speed, by level.</span></a>
+    <a class="card" href="words/patterns.html"><span class="jp" lang="ja">文型</span><b>Sentence patterns</b><span class="d">Start with the particle map: each slot of a sentence and the two or three markers that can follow it. Then <span data-cnt="patterns">55</span> frames by grammar type: the same frame in every tense, how to turn it into a question, and links to the grammar page and real sentences.</span></a>
+    <a class="card" href="words/grammar.html"><span class="jp" lang="ja">文法</span><b>Grammar, N5 to N2</b><span class="d"><span data-cnt="grammar">112</span> patterns that turn words into sentences, from ～たい and ～ている to the passive, keigo, ～わけにはいかない and ～ざるを得ない, with a level switch. What each one means, how to form it, and examples you can listen to.</span></a>
+    <a class="card" href="words/sentence-builder.html"><span class="jp" lang="ja">文</span><b>Sentence builder</b><span class="d">The grammar lesson behind the phrasebook: <span data-cnt="sentences">1,562</span> sentences in 13 situations with a level switch (<span data-cnt="sb5">243</span> at N5, <span data-cnt="sb4">571</span> at N4, <span data-cnt="sentences">1,562</span> at N2), the Japanese and English order side by side, plus every N5 and N4 verb and adjective by type with its ます, て and ない forms.</span></a>
   </div>
 
   <h2>Kana</h2>
+  <p class="sub">Learn the two syllabaries in this order: the hiragana chart, then kana and their sounds, then the katakana chart, then the two word lists. About a week at ten minutes a day. The exit test is simple: open a kana word page and read it slowly without the rōmaji.</p>
   <div class="grid">
-    <a class="card" href="kana/hiragana.html"><span class="jp">ひらがな</span><b>Hiragana chart</b><span class="d">All 46 signs in one place, with the dakuten rows, the small や ゆ よ combinations, small っ and long vowels. Notes on the signs that break their row, and the look-alike pairs worth separating early. Tap any sign to hear it.</span></a>
-    <a class="card" href="kana/kana-words.html"><span class="jp">かなの言葉</span><b>Kana words</b><span class="d">454 words you write in hiragana rather than kanji, N5 to N2, grouped by use: greetings, question and pointing words, linking words, adverbs, sound words, verbs and everyday nouns, with example sentences.</span></a>
-    <a class="card" href="kana/katakana-words.html"><span class="jp">カタカナの言葉</span><b>Katakana words</b><span class="d">353 loanwords, N5 to N2, by topic: food, clothes, home, travel, work, sport and more. Notes flag the false friends (マンション, コンセント) and words from languages other than English, with example sentences.</span></a>
-    <a class="card" href="kana/kana-sounds.html"><span class="jp">かな</span><b>Kana and their sounds</b><span class="d">Every kana with the signs built from it, the signs and spellings that sound the same, and words that share a sound, with pitch patterns where they tell words apart.</span></a>
+    <a class="card" href="kana/hiragana.html"><span class="jp" lang="ja">ひらがな</span><b>Hiragana chart</b><span class="d">All 46 signs in one place, with the dakuten rows, the small や ゆ よ combinations, small っ and long vowels. Notes on the signs that break their row, and the look-alike pairs worth separating early. Tap any sign to hear it, and test yourself with the signs hidden.</span></a>
+    <a class="card" href="kana/katakana.html"><span class="jp" lang="ja">カタカナ</span><b>Katakana chart</b><span class="d">The same 46 sounds in their angular shapes, for loanwords, names and emphasis. The dash that stretches a vowel, small ッ, and the look-alike pairs (シ and ツ, ソ and ン) that cost the most time early on. Tap any sign to hear it, and test yourself with the signs hidden.</span></a>
+    <a class="card" href="kana/kana-words.html"><span class="jp" lang="ja">かなの言葉</span><b>Kana words</b><span class="d"><span data-cnt="kanawords">474</span> words you write in hiragana rather than kanji, N5 to N2, grouped by use: greetings, question and pointing words, linking words, adverbs, sound words, verbs and everyday nouns, with example sentences.</span></a>
+    <a class="card" href="kana/katakana-words.html"><span class="jp" lang="ja">カタカナの言葉</span><b>Katakana words</b><span class="d"><span data-cnt="katawords">384</span> loanwords, N5 to N2, by topic: food, clothes, home, travel, work, sport and more. Notes flag the false friends (マンション, コンセント) and words from languages other than English, with example sentences.</span></a>
+    <a class="card" href="kana/kana-sounds.html"><span class="jp" lang="ja">かな</span><b>Kana and their sounds</b><span class="d">Every kana with the signs built from it, the signs and spellings that sound the same, and words that share a sound, with pitch patterns where they tell words apart.</span></a>
   </div>
 
-  <h2>Where to begin</h2>
-  <p class="sub">New to kanji: do the daily study plan, and open any kanji in the master deck when you want more on it. Past N4 or revising: use the master deck's level switch and flashcards. For speaking and reading in context: the phrasebook and the situation page.</p>
+  <h2>Start here: the route through the site</h2>
+  <p class="sub">Four stages, in order. Each one says what to do, roughly how long it takes, and how you know you are done. The honest gaps are at the end: no website gives you everything.</p>
+  <div class="route">
+    <div class="stage"><h3>Stage 0 · Kana first <span>about a week</span></h3>
+      <p>Work through the <a href="kana/hiragana.html">hiragana chart</a>, then <a href="kana/kana-sounds.html">kana and their sounds</a>, then the <a href="kana/katakana.html">katakana chart</a> and the <a href="kana/katakana-words.html">katakana words</a>, and finish with the <a href="kana/kana-words.html">kana words</a>. Use each chart's self-test (Test me) once the signs look familiar.</p>
+      <p class="exit"><b>Done when:</b> you can read a page of kana words slowly without the rōmaji.</p></div>
+    <div class="stage"><h3>Stage 1 · The kanji plan and survival phrases <span>weeks 1 to 7</span></h3>
+      <p>The <a href="kanji/learn.html">daily study plan</a> every day: reviews first, then the day's new kanji (10 a day is the sweet spot). The <a href="words/phrasebook.html">phrasebook</a> two or three times a week for survival phrases, the <a href="words/patterns.html">particle map</a> once, early, and the <a href="words/drill.html">particle drill</a> from week 2.</p>
+      <p class="exit"><b>Done when:</b> the N5 and N4 kanji are all introduced and the daily reviews are settling down.</p></div>
+    <div class="stage"><h3>Stage 2 · Words, production and ears <span>from about week 6</span></h3>
+      <p>On the study plan's Today tab, switch on word cards (5 to 10 a day) and production cards. Five minutes of <a href="words/listening.html">listening</a> a day, the <a href="words/sentence-builder.html">sentence builder</a> situation by situation, <a href="kanji/kanji-by-situation.html">kanji by situation</a> for reading in context, the <a href="words/grammar.html">grammar page</a> as a reference, and a weekly visit to the <a href="words/weakness.html">weakness page</a>.</p>
+      <p class="exit"><b>Done when:</b> this is the steady state. Stay here until the N4 material feels easy.</p></div>
+    <div class="stage"><h3>Stage 3 · N3, then N2 <span>the long haul</span></h3>
+      <p>Raise the ceiling on the study plan's Today tab, and every level switch on the site with it. Read levels as vocabulary levels: the sentence files at N3 and N2 still lean polite, so give plain forms deliberate attention, in the builder's plain lines and in the patterns. Keep production cards on: they are what carries into speaking.</p>
+      <p class="exit"><b>Done when:</b> you are reading real Japanese and using this site to look things up.</p></div>
+  </div>
+  <p class="sub">What this site does not give you, honestly: speaking feedback (find a tutor or a language exchange), handwriting (skip it unless you want it), graded reading beyond the site's own sentences (try NHK Easy or a graded reader series), listening to real speech (the listening page uses your device's voice), and exam technique (past papers, timed). Build those around the route above.</p>
+
+  <section id="today" hidden>
+    <h2>Today</h2>
+    <p class="sub" id="todayLine"></p>
+    <div class="grid" id="todayLinks"></div>
+  </section>
 </main>
 <footer>
   <p>Data sources and licences are in the <a href="https://github.com/kja101/japanese">repository README</a>. JLPT has not published official lists since 2010, so every level here is a guide.</p>
@@ -82,6 +112,39 @@ footer a{color:var(--indigo)}
     try{ if(t==="auto") localStorage.removeItem("theme"); else localStorage.setItem("theme",t); }catch(e){}
     if(t==="auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",t); label(); };
   label(); })();</script>
+<script>(function(){
+  // Today's panel: drawn from the same stores the study plan, drill, listening and phrasebook
+  // keep. With nothing recorded yet it stays hidden and the route above is the start.
+  let S=null,P=null,stars=[];
+  try{ S=JSON.parse(localStorage.getItem("kanji-srs-v1")||"null"); }catch(e){}
+  try{ P=JSON.parse(localStorage.getItem("practice-v1")||"null"); }catch(e){}
+  try{ stars=JSON.parse(localStorage.getItem("phrasebook-stars")||"[]"); }catch(e){}
+  const hasSrs=S&&S.cards&&Object.keys(S.cards).length>0;
+  const hasPrac=P&&((P.p&&Object.keys(P.p).length>0)||(P.l&&P.l.heard>0));
+  if(!hasSrs&&!hasPrac&&!stars.length) return;
+  const now=Date.now();
+  const dk=t=>{ const d=new Date(t-4*3600e3); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+  let streak=0; if(S&&S.log){ let t=now; if(!S.log[dk(t)]) t-=864e5; while(S.log[dk(t)]){ streak++; t-=864e5; } }
+  const due=hasSrs?Object.values(S.cards).filter(c=>c.due&&c.due<=now).length:0;
+  const doneToday=S&&S.log?(S.log[dk(now)]||0):0;
+  const bits=[];
+  if(streak) bits.push(streak+"-day streak");
+  if(hasSrs) bits.push(due+" reviews due");
+  if(doneToday) bits.push(doneToday+" reviews done today");
+  if(stars.length) bits.push(stars.length+" starred sentences and phrases");
+  document.getElementById("todayLine").textContent=bits.join(" · ")+".";
+  const drillDay=Math.floor(now/864e5)%2===0;
+  const prac=drillDay
+    ? {href:"words/drill.html",jp:"助詞",b:"Particle drill",d:"Five minutes on your weakest particle set."}
+    : {href:"words/listening.html",jp:"聞取",b:"Listening practice",d:"Five minutes of ears: hear it before you see it."};
+  const links=[
+    {href:"kanji/learn.html",jp:"学習",b:"Study plan",d:hasSrs?due+" due now. Reviews first, then today's new kanji.":"Your daily kanji, scheduled."},
+    prac,
+    {href:"words/phrasebook.html",jp:"会話帳",b:"Phrasebook",d:stars.length?"Keep your "+stars.length+" starred phrases fresh in My phrasebook.":"Star a few phrases for your next trip."}
+  ];
+  document.getElementById("todayLinks").innerHTML=links.map(l=>`<a class="card" href="${l.href}"><span class="jp" lang="ja" lang="ja">${l.jp}</span><b>${l.b}</b><span class="d">${l.d}</span></a>`).join("");
+  document.getElementById("today").hidden=false;
+})();</script>
 <p id="offline" style="max-width:1000px;margin:1rem auto 2.5rem;padding:0 1.25rem;font-size:.85rem;opacity:.75">
   <span id="offline-text"></span>
   <button type="button" id="offline-check" hidden style="margin-left:.5rem;font:inherit;color:inherit;background:none;border:1px solid currentColor;border-radius:.4rem;padding:.1rem .5rem;cursor:pointer;opacity:.8">Check now</button>
@@ -89,7 +152,7 @@ footer a{color:var(--indigo)}
 <script>
 if("serviceWorker" in navigator&&location.protocol!=="file:"){
   const el=document.getElementById("offline-text"), btn=document.getElementById("offline-check");
-  const PAGES=["index.html","kanji/master-kanji-shapes.html","kanji/learn.html","kanji/kanji-by-situation.html","words/vocabulary.html","words/phrasebook.html","words/sentence-builder.html","words/grammar.html","kana/hiragana.html","kana/kana-words.html","kana/katakana-words.html","kana/kana-sounds.html","assets/common.js"];
+  const PAGES=["index.html","kanji/learn.html","words/phrasebook.html","words/grammar.html","words/weakness.html","words/drill.html","words/listening.html","words/patterns.html","kana/hiragana.html","kana/katakana.html","kana/kana-words.html","kana/katakana-words.html","kana/kana-sounds.html","assets/common.js?v=54d42a536f"];
   let reg=null, swapped=false;
 
   // A new version arrives as a new worker that saves the new files, then takes over.
@@ -151,10 +214,10 @@ if("serviceWorker" in navigator&&location.protocol!=="file:"){
         return;
       }
       const [here,there]=await Promise.all([onDevice(),published()]);
-      if(!here){ el.textContent="✓ Every page is saved on this device."; return; }
+      if(!here){ el.textContent="✓ The core pages are saved on this device. The big reference pages (the kanji deck, the vocabulary, kanji by situation, the sentence builder) save themselves the first time you open them."; return; }
       const stamp=when(here);
       if(!there){
-        el.textContent=`✓ Every page is saved on this device. Version ${here}, from ${stamp}. No connection just now, so I could not check GitHub for a newer one.`;
+        el.textContent=`✓ The core pages are saved on this device (the big reference pages save themselves when first opened). Version ${here}, from ${stamp}. No connection just now, so I could not check GitHub for a newer one.`;
       }else if(there===here){
         el.textContent=`✓ Up to date with GitHub. Version ${here}, downloaded to this device ${stamp}.`;
       }else{
