@@ -173,12 +173,12 @@ body:not(.no-rdcol) .rd.kana{color:var(--rc)}
     </div>
   </div>
   <div class="rd-legend"><span><span class="rd rd-on"><span class="rb sw">音</span></span>On<span class="rdl"> reading, from Chinese</span></span><span><span class="rd rd-kun"><span class="rb sw">訓</span></span>Kun<span class="rdl"> reading, native Japanese</span></span><span><span class="rd rd-sp"><span class="rb sw">特</span></span>Special<span class="rdl"> reading: learn the whole word</span></span></div>
-  <div class="keybar" aria-label="Block colours"><span style="--c:var(--rW)">WHO / TOPIC<small>は・が</small></span><span style="--c:var(--rT)">TIME<small>に</small></span><span style="--c:var(--rP)">PLACE<small>で・に・へ・から・まで</small></span><span style="--c:var(--rH)">HOW / WITH<small>と・で</small></span><span style="--c:var(--rO)">WHAT<small>を</small></span><span style="--c:var(--rV)">VERB / です</span><span style="--c:var(--rQ)">QUESTION<small>か</small></span><span class="kp">particle<small>tap one</small></span></div>
+  <div class="keybar" aria-label="Block colours"><span style="--c:var(--rW)">WHO / TOPIC<small>は・が</small></span><span style="--c:var(--rT)">TIME<small>に</small></span><span style="--c:var(--rP)">PLACE<small>で・に・へ・から・まで</small></span><span style="--c:var(--rH)">HOW / WITH<small>と・で</small></span><span style="--c:var(--rO)">WHAT<small>を</small></span><span style="--c:var(--rV)">IS / DOES<small>です・ます</small></span><span style="--c:var(--rQ)">QUESTION<small>か</small></span><span class="kp">particle<small>tap one</small></span></div>
   <nav class="topics" id="nav"></nav>
 </div>
 <div class="tosb" id="moresb"></div>
 <main id="main"></main>
-<footer><p>Grammar blocks colour each part of a sentence by its job: <b style="color:var(--rW)">who or topic</b>, <b style="color:var(--rT)">time</b>, <b style="color:var(--rP)">place</b>, <b style="color:var(--rH)">how or with</b>, <b style="color:var(--rO)">what</b>, <b style="color:var(--rV)">verb</b> and <b style="color:var(--rQ)">question</b>. The same colours mark the English, so you can see how the order changes between the two languages. Stars and settings are saved in this browser only.</p></footer>
+<footer><p>Grammar blocks colour each part of a sentence by its job: <b style="color:var(--rW)">who or topic</b>, <b style="color:var(--rT)">time</b>, <b style="color:var(--rP)">place</b>, <b style="color:var(--rH)">how or with</b>, <b style="color:var(--rO)">what</b>, <b style="color:var(--rV)">what it is or does</b> and <b style="color:var(--rQ)">question</b>. The same colours mark the English, so you can see how the order changes between the two languages. Stars and settings are saved in this browser only.</p></footer>
 <script src="../assets/common.js"></script>
 <script>
 
@@ -294,7 +294,7 @@ function phraseBlock(sec){
 }
 function sentBlock(c){
   if(!c.sents.length) return "";
-  return `<div class="blk sents"><h3>Sentences <small>${c.sents.length}</small></h3><div class="legend-b"><span style="--c:var(--rW)">WHO / TOPIC</span><span style="--c:var(--rT)">TIME</span><span style="--c:var(--rP)">PLACE</span><span style="--c:var(--rH)">HOW / WITH</span><span style="--c:var(--rO)">WHAT</span><span style="--c:var(--rV)">VERB</span><span style="--c:var(--rQ)">QUESTION</span></div>${c.sents.map((s,i)=>i<12?sentItem(s):sentItem(s).replace('<div class="it"','<div class="it extra"')).join("")}${c.sents.length>12?`<button class="moresents" data-moresents>Show all ${c.sents.length} sentences</button>`:""}</div>`;
+  return `<div class="blk sents"><h3>Sentences <small>${c.sents.length}</small></h3><div class="legend-b"><span style="--c:var(--rW)">WHO / TOPIC</span><span style="--c:var(--rT)">TIME</span><span style="--c:var(--rP)">PLACE</span><span style="--c:var(--rH)">HOW / WITH</span><span style="--c:var(--rO)">WHAT</span><span style="--c:var(--rV)">IS / DOES</span><span style="--c:var(--rQ)">QUESTION</span></div>${c.sents.map((s,i)=>i<12?sentItem(s):sentItem(s).replace('<div class="it"','<div class="it extra"')).join("")}${c.sents.length>12?`<button class="moresents" data-moresents>Show all ${c.sents.length} sentences</button>`:""}</div>`;
 }
 const main=document.getElementById("main");
 function allItems(){ const out=[]; CH.forEach(c=>{ c.phr.forEach(sec=>sec.items.trim().split("\n").forEach((l,i)=>{ const [jp,en,tag=""]=l.split("|"); out.push({kind:"p",sec,i,p:{jp,en,tag},id:`p:${sec.id}:${i}`,c}); })); }); return out; }

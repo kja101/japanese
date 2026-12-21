@@ -161,7 +161,7 @@ const PINFO={
  "には":["ni wa","に + は","に with extra focus or contrast: \"as for at / in …\".",""],"では":["de wa","で + は","で with extra focus or contrast.",""],
  "にも":["ni mo","に + も","\"To … too\" or \"at … too\".",""],"でも":["de mo","で + も","\"At … too\", or \"even\".",""],"とは":["to wa","と + は","と with extra focus.",""],"へは":["e wa","へ + は","へ with extra focus.",""]
 };
-const ROLEHINT={W:"who or topic",T:"time",P:"place",H:"how or with",O:"what",V:"verb",Q:"question"};
+const ROLEHINT={W:"who or topic",T:"time",P:"place",H:"how or with",O:"what",V:"what it is, or what it does",Q:"question"};
 const PEND=/(から|まで|には|では|へは|とは|にも|でも|は|が|を|に|で|へ|と|も|の|か|ね|よ|や)$/;
 const isKK=c=>!!c&&/[\u4e00-\u9fff\u30a0-\u30ff々]/.test(c);
 function jpChunkParts(k,kn,role){
@@ -571,7 +571,7 @@ function jpSentence(s,link){
   if(s.kj) return {jp:`<span lang="ja">${jpBlocksChunks(s.kj,s.kn,s.roles,link)}</span>`, rom:(s.rj||[]).map((r,i)=>s.roles&&s.roles[i]?jpWrap(s.roles[i],jpEsc(r)):jpEsc(r)).join(" "), en:jpEnHtml(s), say:s.kj.join("")};
   return {jp:`<span lang="ja">${jpBlocksLine(s.n,link,s.roles)}</span>`, rom:jpBlocksRom(s.n,s.roles), en:jpEnHtml(s), say:jpPlainOf(s.n).replace(/ /g,"")};
 }
-function jpKeybar(){ return `<div class="keybar" aria-label="Block colours"><span style="--c:var(--rW)">WHO / TOPIC<small>は・が</small></span><span style="--c:var(--rT)">TIME<small>に</small></span><span style="--c:var(--rP)">PLACE<small>で・に・へ・から・まで</small></span><span style="--c:var(--rH)">HOW / WITH<small>と・で</small></span><span style="--c:var(--rO)">WHAT<small>を</small></span><span style="--c:var(--rV)">VERB / です</span><span style="--c:var(--rQ)">QUESTION<small>か</small></span><span class="kp">particle<small>tap one</small></span></div>`; }
+function jpKeybar(){ return `<div class="keybar" aria-label="Block colours"><span style="--c:var(--rW)">WHO / TOPIC<small>は・が</small></span><span style="--c:var(--rT)">TIME<small>に</small></span><span style="--c:var(--rP)">PLACE<small>で・に・へ・から・まで</small></span><span style="--c:var(--rH)">HOW / WITH<small>と・で</small></span><span style="--c:var(--rO)">WHAT<small>を</small></span><span style="--c:var(--rV)">IS / DOES<small>です・ます</small></span><span style="--c:var(--rQ)">QUESTION<small>か</small></span><span class="kp">particle<small>tap one</small></span></div>`; }
 (function(){ const st=document.createElement("style"); st.textContent=`
 :root{--rW:#e8384f;--rT:#12a5c9;--rP:#22a36b;--rH:#d99a00;--rO:#ef7020;--rV:#7b3fa0;--rQ:#dd3b8c}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rW:#ff6b7d;--rT:#4fc6e6;--rP:#4fcf92;--rH:#f0c040;--rO:#ff9a52;--rV:#b184d6;--rQ:#f06db0}}/*theme-dark*/:root[data-theme="dark"]{--rW:#ff6b7d;--rT:#4fc6e6;--rP:#4fcf92;--rH:#f0c040;--rO:#ff9a52;--rV:#b184d6;--rQ:#f06db0}

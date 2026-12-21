@@ -6,7 +6,7 @@
   "pat": "～です / ～だ",
   "mean": "is, am, are",
   "form": "Noun or な-adjective + です (polite) or だ (plain)",
-  "note": "です is the polite ending you'll use most. Its past is でした and its negative is じゃないです or ではありません.",
+  "note": "です is the polite ending you'll use most. Its past is でした and its negative is じゃないです or ではありません. The word in front of です stays what it was: in 母{はは}の かばん です, かばん is still just a bag. です is what turns it into a statement, which is why the colouring treats the noun and です together as one piece, the part that says something about the topic.",
   "ex": [
    {
     "n": "私{わたし} は 学生{がくせい} です",
