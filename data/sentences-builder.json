@@ -33,7 +33,10 @@
      ]
     ],
     "why": "〜をお願いします is the natural way to order. Saying 〜がほしいです is grammatical but blunt.",
-    "pl": {"n": "冷たい{つめたい} ビール お願{ねが}い", "en": "A cold beer, please"}
+    "pl": {
+     "n": "冷{つめ}たい ビール お願{ねが}い",
+     "en": "A cold beer, please"
+    }
    },
    {
     "kj": [
@@ -63,7 +66,10 @@
      ]
     ],
     "why": "The counter 二つ follows the noun and its を. Counters never take a particle of their own.",
-    "pl": {"n": "ビール 二つ{ふたつ} お願{ねが}い", "en": "Two beers, please"}
+    "pl": {
+     "n": "ビール 二{ふた}つ お願{ねが}い",
+     "en": "Two beers, please"
+    }
    },
    {
     "kj": [
@@ -93,7 +99,10 @@
      ]
     ],
     "why": "一杯 is one glassful; もう in front makes it 'another'.",
-    "pl": {"n": "ビール もう 一杯{いっぱい} お願{ねが}い", "en": "One more beer, please"}
+    "pl": {
+     "n": "ビール もう 一杯{いっぱい} お願{ねが}い",
+     "en": "One more beer, please"
+    }
    },
    {
     "kj": [
@@ -131,7 +140,10 @@
      ]
     ],
     "why": "あります asks whether a thing exists or is in stock. Use います only for living things.",
-    "pl": {"n": "地{じ}ビール ある？", "en": "Do you have local beer?"}
+    "pl": {
+     "n": "地{じ}ビール ある？",
+     "en": "Do you have local beer?"
+    }
    },
    {
     "kj": [
@@ -169,7 +181,10 @@
      ]
     ],
     "why": "Question words stay in their own block: 何 is the object, so it keeps を.",
-    "pl": {"n": "何{なに} が おすすめ？", "en": "What do you recommend?"}
+    "pl": {
+     "n": "何{なに} が おすすめ？",
+     "en": "What do you recommend?"
+    }
    },
    {
     "kj": [
@@ -199,7 +214,10 @@
      ]
     ],
     "why": "同じもの literally 'the same thing'. One of the most useful phrases at a bar.",
-    "pl": {"n": "同{おな}じ の お願{ねが}い", "en": "The same for me"}
+    "pl": {
+     "n": "同{おな}じ の お願{ねが}い",
+     "en": "The same for me"
+    }
    },
    {
     "kj": [
@@ -237,7 +255,10 @@
      ]
     ],
     "why": "も replaces を entirely when it means 'also'. You never write をも.",
-    "pl": {"n": "水{みず} も もらえる？", "en": "Can I have water too?"}
+    "pl": {
+     "n": "水{みず} も もらえる？",
+     "en": "Can I have water too?"
+    }
    },
    {
     "kj": [
@@ -267,7 +288,10 @@
      ]
     ],
     "why": "弱く is the adverb form of 弱い. Adverbs take no particle, so they sit in the HOW block.",
-    "pl": {"n": "少{すこ}し 弱{よわ}く して", "en": "Make it a little weaker"}
+    "pl": {
+     "n": "少{すこ}し 弱{よわ}く して",
+     "en": "Make it a little weaker"
+    }
    },
    {
     "kj": [
@@ -313,7 +337,10 @@
      ]
     ],
     "why": "どこ needs no particle before です. You only add で or に when a verb follows.",
-    "pl": {"n": "トイレ どこ？", "en": "Where's the toilet?"}
+    "pl": {
+     "n": "トイレ どこ？",
+     "en": "Where's the toilet?"
+    }
    },
    {
     "kj": [
@@ -335,7 +362,10 @@
      ]
     ],
     "why": "A fixed expression. No particles, no verb ending — just say it.",
-    "pl": {"n": "乾杯{かんぱい}", "en": "Cheers!"}
+    "pl": {
+     "n": "乾杯{かんぱい}",
+     "en": "Cheers!"
+    }
    }
   ]
  },
@@ -373,7 +403,10 @@
      ]
     ],
     "why": "Stating the number is enough. 二人です on entering is what staff expect.",
-    "pl": {"n": "二人{ふたり}", "en": "A table for two"}
+    "pl": {
+     "n": "二人{ふたり}",
+     "en": "A table for two"
+    }
    },
    {
     "kj": [
@@ -403,7 +436,10 @@
      ]
     ],
     "why": "〜てください is the standard polite request: verb in て-form plus ください.",
-    "pl": {"n": "メニュー 見{み}せて", "en": "Let me see the menu"}
+    "pl": {
+     "n": "メニュー 見{み}せて",
+     "en": "Let me see the menu"
+    }
    },
    {
     "kj": [
@@ -433,7 +469,10 @@
      ]
     ],
     "why": "Pointing plus これを covers most of a menu you cannot read yet.",
-    "pl": {"n": "これ お願{ねが}い", "en": "I'll have this one"}
+    "pl": {
+     "n": "これ お願{ねが}い",
+     "en": "I'll have this one"
+    }
    },
    {
     "kj": [
@@ -471,7 +510,10 @@
      ]
     ],
     "why": "An い-adjective plus です is already a complete predicate. Never add だ or another verb.",
-    "pl": {"n": "これ 辛{から}い？", "en": "Is this spicy?"}
+    "pl": {
+     "n": "これ 辛{から}い？",
+     "en": "Is this spicy?"
+    }
    },
    {
     "kj": [
@@ -501,7 +543,10 @@
      ]
     ],
     "why": "Potential forms take が, not を. This trips up almost everyone at first.",
-    "pl": {"n": "肉{にく} 食{た}べられない", "en": "I can't eat meat"}
+    "pl": {
+     "n": "肉{にく} 食{た}べられない",
+     "en": "I can't eat meat"
+    }
    },
    {
     "kj": [
@@ -551,7 +596,10 @@
      ]
     ],
     "why": "入っています = 'is in it'. The topic は and the subject が can both appear in one sentence.",
-    "pl": {"n": "これ、魚{さかな} 入{はい}ってる？", "en": "Does this have fish in it?"}
+    "pl": {
+     "n": "これ、魚{さかな} 入{はい}ってる？",
+     "en": "Does this have fish in it?"
+    }
    },
    {
     "kj": [
@@ -581,7 +629,10 @@
      ]
     ],
     "why": "お会計 in a restaurant. 勘定 is the older, gruffer word.",
-    "pl": {"n": "お会計{かいけい} お願{ねが}い", "en": "The bill, please"}
+    "pl": {
+     "n": "お会計{かいけい} お願{ねが}い",
+     "en": "The bill, please"
+    }
    },
    {
     "kj": [
@@ -611,7 +662,10 @@
      ]
     ],
     "why": "別々に is adverbial, so it belongs in the HOW block with no を.",
-    "pl": {"n": "別々{べつべつ} で お願{ねが}い", "en": "Separately, please"}
+    "pl": {
+     "n": "別々{べつべつ} で お願{ねが}い",
+     "en": "Separately, please"
+    }
    },
    {
     "kj": [
@@ -633,7 +687,10 @@
      ]
     ],
     "why": "い-adjectives conjugate for past themselves: おいしい becomes おいしかった, then です stays unchanged.",
-    "pl": {"n": "おいしかった", "en": "It was delicious"}
+    "pl": {
+     "n": "おいしかった",
+     "en": "It was delicious"
+    }
    },
    {
     "kj": [
@@ -671,7 +728,10 @@
      ]
     ],
     "why": "の joins two nouns: 英語のメニュー, an English-language menu.",
-    "pl": {"n": "英語{えいご} の メニュー ある？", "en": "Do you have an English menu?"}
+    "pl": {
+     "n": "英語{えいご} の メニュー ある？",
+     "en": "Do you have an English menu?"
+    }
    }
   ]
  },
@@ -725,7 +785,10 @@
      ]
     ],
     "why": "いくら is a question word, so it keeps its block but drops the particle before です.",
-    "pl": {"n": "これ いくら？", "en": "How much is this?"}
+    "pl": {
+     "n": "これ いくら？",
+     "en": "How much is this?"
+    }
    },
    {
     "kj": [
@@ -763,7 +826,10 @@
      ]
     ],
     "why": "の stands in for a noun you have already established — 'a bigger one'.",
-    "pl": {"n": "もっと 大{おお}きい の ある？", "en": "Do you have a bigger one?"}
+    "pl": {
+     "n": "もっと 大{おお}きい の ある？",
+     "en": "Do you have a bigger one?"
+    }
    },
    {
     "kj": [
@@ -801,7 +867,10 @@
      ]
     ],
     "why": "〜てもいいですか is the standard way to ask permission for anything.",
-    "pl": {"n": "これ 着{き}て みて も いい？", "en": "Can I try this on?"}
+    "pl": {
+     "n": "これ 着{き}て みて も いい？",
+     "en": "Can I try this on?"
+    }
    },
    {
     "kj": [
@@ -831,7 +900,10 @@
      ]
     ],
     "why": "ください after を means 'give me'. After a て-form verb it means 'please do'.",
-    "pl": {"n": "これ に する", "en": "I'll take this one"}
+    "pl": {
+     "n": "これ に する",
+     "en": "I'll take this one"
+    }
    },
    {
     "kj": [
@@ -869,7 +941,10 @@
      ]
     ],
     "why": "で marks the means. Payment method, transport, tools all use it.",
-    "pl": {"n": "カード で 払{はら}える？", "en": "Can I pay by card?"}
+    "pl": {
+     "n": "カード で 払{はら}える？",
+     "en": "Can I pay by card?"
+    }
    },
    {
     "kj": [
@@ -907,7 +982,10 @@
      ]
     ],
     "why": "Colour as a noun: 黒 black, 白 white, 赤 red — all usable this way.",
-    "pl": {"n": "これ の 黒{くろ} ある？", "en": "Do you have this in black?"}
+    "pl": {
+     "n": "これ の 黒{くろ} ある？",
+     "en": "Do you have this in black?"
+    }
    },
    {
     "kj": [
@@ -953,7 +1031,10 @@
      ]
     ],
     "why": "The single most reusable sentence pattern in the language: Xはどこですか.",
-    "pl": {"n": "駅{えき} どこ？", "en": "Where's the station?"}
+    "pl": {
+     "n": "駅{えき} どこ？",
+     "en": "Where's the station?"
+    }
    },
    {
     "kj": [
@@ -975,7 +1056,10 @@
      ]
     ],
     "why": "だけ means only. 見ている is the continuous form: currently looking.",
-    "pl": {"n": "見{み}てる だけ", "en": "Just looking"}
+    "pl": {
+     "n": "見{み}てる だけ",
+     "en": "Just looking"
+    }
    },
    {
     "kj": [
@@ -1005,7 +1089,10 @@
      ]
     ],
     "why": "Bags are often charged for now, so you will be asked 袋はいりますか.",
-    "pl": {"n": "袋{ふくろ} お願{ねが}い", "en": "A bag, please"}
+    "pl": {
+     "n": "袋{ふくろ} お願{ねが}い",
+     "en": "A bag, please"
+    }
    },
    {
     "kj": [
@@ -1039,7 +1126,10 @@
      ]
     ],
     "why": "少し is a bare adverb: no particle, sitting just before what it softens.",
-    "pl": {"n": "少{すこ}し 高{たか}い", "en": "It's a little expensive"}
+    "pl": {
+     "n": "少{すこ}し 高{たか}い",
+     "en": "It's a little expensive"
+    }
    }
   ]
  },
@@ -1093,7 +1183,10 @@
      ]
     ],
     "why": "券売機 is on the sign above the machines themselves.",
-    "pl": {"n": "券売機{けんばいき} どこ？", "en": "Where's the ticket machine?"}
+    "pl": {
+     "n": "券売機{けんばいき} どこ？",
+     "en": "Where's the ticket machine?"
+    }
    },
    {
     "kj": [
@@ -1131,7 +1224,10 @@
      ]
     ],
     "why": "まで means 'as far as'. 枚 is the counter for flat things: tickets, sheets, plates.",
-    "pl": {"n": "京都{きょうと} まで 切符{きっぷ} 二枚{にまい} お願{ねが}い", "en": "Two tickets to Kyoto, please"}
+    "pl": {
+     "n": "京都{きょうと} まで 切符{きっぷ} 二枚{にまい} お願{ねが}い",
+     "en": "Two tickets to Kyoto, please"
+    }
    },
    {
     "kj": [
@@ -1169,7 +1265,10 @@
      ]
     ],
     "why": "何 plus a counter makes 'which/how many': 何番線, 何時, 何人.",
-    "pl": {"n": "何番線{なんばんせん}？", "en": "Which platform is it?"}
+    "pl": {
+     "n": "何番線{なんばんせん}？",
+     "en": "Which platform is it?"
+    }
    },
    {
     "kj": [
@@ -1219,7 +1318,10 @@
      ]
     ],
     "why": "へ is written with the hiragana he but pronounced e. One of only two particles that do this.",
-    "pl": {"n": "この 電車{でんしゃ}、大阪{おおさか} へ 行{い}く？", "en": "Does this train go to Osaka?"}
+    "pl": {
+     "n": "この 電車{でんしゃ}、大阪{おおさか} へ 行{い}く？",
+     "en": "Does this train go to Osaka?"
+    }
    },
    {
     "kj": [
@@ -1269,7 +1371,10 @@
      ]
     ],
     "why": "終電 — the last train — is worth knowing before you need it.",
-    "pl": {"n": "終電{しゅうでん} 何時{なんじ} に 出{で}る？", "en": "What time does the last train leave?"}
+    "pl": {
+     "n": "終電{しゅうでん} 何時{なんじ} に 出{で}る？",
+     "en": "What time does the last train leave?"
+    }
    },
    {
     "kj": [
@@ -1299,7 +1404,10 @@
      ]
     ],
     "why": "Drop ます and add たいです to say you want to do something.",
-    "pl": {"n": "美術館{びじゅつかん} へ 行{い}きたい", "en": "I want to go to the museum"}
+    "pl": {
+     "n": "美術館{びじゅつかん} へ 行{い}きたい",
+     "en": "I want to go to the museum"
+    }
    },
    {
     "kj": [
@@ -1337,7 +1445,10 @@
      ]
     ],
     "why": "から marks the starting point. Pairs naturally with まで.",
-    "pl": {"n": "ここ から 遠{とお}い？", "en": "Is it far from here?"}
+    "pl": {
+     "n": "ここ から 遠{とお}い？",
+     "en": "Is it far from here?"
+    }
    },
    {
     "kj": [
@@ -1367,7 +1478,10 @@
      ]
     ],
     "why": "迷う takes に. Said in the past tense even though you are lost right now.",
-    "pl": {"n": "道{みち} に 迷{まよ}った", "en": "I got lost"}
+    "pl": {
+     "n": "道{みち} に 迷{まよ}った",
+     "en": "I got lost"
+    }
    },
    {
     "kj": [
@@ -1397,7 +1511,10 @@
      ]
     ],
     "why": "Show the address to a taxi driver and this sentence does the rest.",
-    "pl": {"n": "この 住所{じゅうしょ} まで お願{ねが}い", "en": "To this address, please"}
+    "pl": {
+     "n": "この 住所{じゅうしょ} まで お願{ねが}い",
+     "en": "To this address, please"
+    }
    },
    {
     "kj": [
@@ -1451,7 +1568,10 @@
      ]
     ],
     "why": "The full chain, in order: WHO, TIME, PLACE, HOW, VERB. Every block doing its own job.",
-    "pl": {"n": "私{わたし} は 七時{しちじ} に 仕事{しごと} へ 電車{でんしゃ} で 行{い}く", "en": "I go to work by train at seven"}
+    "pl": {
+     "n": "私{わたし} は 七時{しちじ} に 仕事{しごと} へ 電車{でんしゃ} で 行{い}く",
+     "en": "I go to work by train at seven"
+    }
    }
   ]
  },
@@ -1489,7 +1609,10 @@
      ]
     ],
     "why": "が, not は — you are announcing new information rather than commenting on a known topic.",
-    "pl": {"n": "予約{よやく} ある", "en": "I have a reservation"}
+    "pl": {
+     "n": "予約{よやく} ある",
+     "en": "I have a reservation"
+    }
    },
    {
     "kj": [
@@ -1519,7 +1642,10 @@
      ]
     ],
     "why": "Loanwords take katakana and behave as ordinary nouns.",
-    "pl": {"n": "チェックイン お願{ねが}い", "en": "Check-in, please"}
+    "pl": {
+     "n": "チェックイン お願{ねが}い",
+     "en": "Check-in, please"
+    }
    },
    {
     "kj": [
@@ -1565,7 +1691,10 @@
      ]
     ],
     "why": "No に on 何時 here, because です follows rather than a verb.",
-    "pl": {"n": "チェックアウト 何時{なんじ}？", "en": "What time is checkout?"}
+    "pl": {
+     "n": "チェックアウト 何時{なんじ}？",
+     "en": "What time is checkout?"
+    }
    },
    {
     "kj": [
@@ -1603,7 +1732,10 @@
      ]
     ],
     "why": "付いています — 'is attached'. Used for anything that comes with something else.",
-    "pl": {"n": "朝食{ちょうしょく} 付{つ}いてる？", "en": "Is breakfast included?"}
+    "pl": {
+     "n": "朝食{ちょうしょく} 付{つ}いてる？",
+     "en": "Is breakfast included?"
+    }
    },
    {
     "kj": [
@@ -1649,7 +1781,10 @@
      ]
     ],
     "why": "に marks where something ends up. で would mark where an activity happens.",
-    "pl": {"n": "ここ に 荷物{にもつ} 置{お}いて も いい？", "en": "Can I leave my luggage here?"}
+    "pl": {
+     "n": "ここ に 荷物{にもつ} 置{お}いて も いい？",
+     "en": "Can I leave my luggage here?"
+    }
    },
    {
     "kj": [
@@ -1679,7 +1814,10 @@
      ]
     ],
     "why": "ません is the polite negative. が because you are reporting a new problem.",
-    "pl": {"n": "エアコン 動{うご}かない", "en": "The air conditioning isn't working"}
+    "pl": {
+     "n": "エアコン 動{うご}かない",
+     "en": "The air conditioning isn't working"
+    }
    },
    {
     "kj": [
@@ -1717,7 +1855,10 @@
      ]
     ],
     "why": "Often written Wi-Fi in Latin script on the sign, but said this way.",
-    "pl": {"n": "ワイファイ ある？", "en": "Is there wifi?"}
+    "pl": {
+     "n": "ワイファイ ある？",
+     "en": "Is there wifi?"
+    }
    },
    {
     "kj": [
@@ -1747,7 +1888,10 @@
      ]
     ],
     "why": "枚 again: the counter for flat, thin things.",
-    "pl": {"n": "タオル もう 一枚{いちまい} お願{ねが}い", "en": "One more towel, please"}
+    "pl": {
+     "n": "タオル もう 一枚{いちまい} お願{ねが}い",
+     "en": "One more towel, please"
+    }
    },
    {
     "kj": [
@@ -1777,7 +1921,10 @@
      ]
     ],
     "why": "泊 is the counter for nights of accommodation.",
-    "pl": {"n": "もう 一泊{いっぱく} したい", "en": "I want to stay one more night"}
+    "pl": {
+     "n": "もう 一泊{いっぱく} したい",
+     "en": "I want to stay one more night"
+    }
    },
    {
     "kj": [
@@ -1827,7 +1974,10 @@
      ]
     ],
     "why": "閉まります is the intransitive form: the bath closes. 閉めます would mean someone closes it.",
-    "pl": {"n": "お風呂{ふろ} 何時{なんじ} に 閉{し}まる？", "en": "What time does the bath close?"}
+    "pl": {
+     "n": "お風呂{ふろ} 何時{なんじ} に 閉{し}まる？",
+     "en": "What time does the bath close?"
+    }
    }
   ]
  },
@@ -1865,7 +2015,10 @@
      ]
     ],
     "why": "The body part that hurts takes が. Swap in 歯 tooth, お腹 stomach, 足 leg.",
-    "pl": {"n": "頭{あたま} 痛{いた}い", "en": "My head hurts"}
+    "pl": {
+     "n": "頭{あたま} 痛{いた}い",
+     "en": "My head hurts"
+    }
    },
    {
     "kj": [
@@ -1895,7 +2048,10 @@
      ]
     ],
     "why": "Colds are 'pulled' in Japanese: 風邪を引く. A set phrase, not a logical one.",
-    "pl": {"n": "風邪{かぜ} ひいた", "en": "I've caught a cold"}
+    "pl": {
+     "n": "風邪{かぜ} ひいた",
+     "en": "I've caught a cold"
+    }
    },
    {
     "kj": [
@@ -1933,7 +2089,10 @@
      ]
     ],
     "why": "風邪の薬 — medicine of a cold. の does the work an English adjective would.",
-    "pl": {"n": "風邪薬{かぜぐすり} ある？", "en": "Do you have cold medicine?"}
+    "pl": {
+     "n": "風邪薬{かぜぐすり} ある？",
+     "en": "Do you have cold medicine?"
+    }
    },
    {
     "kj": [
@@ -1963,7 +2122,10 @@
      ]
     ],
     "why": "Worth memorising exactly, swapping in your own allergen, before you travel.",
-    "pl": {"n": "卵{たまご} アレルギー が ある", "en": "I have an egg allergy"}
+    "pl": {
+     "n": "卵{たまご} アレルギー が ある",
+     "en": "I have an egg allergy"
+    }
    },
    {
     "kj": [
@@ -2009,7 +2171,10 @@
      ]
     ],
     "why": "薬局 on the shopfront; ドラッグストア is the larger chain sort.",
-    "pl": {"n": "薬局{やっきょく} どこ？", "en": "Where's the pharmacy?"}
+    "pl": {
+     "n": "薬局{やっきょく} どこ？",
+     "en": "Where's the pharmacy?"
+    }
    },
    {
     "kj": [
@@ -2039,7 +2204,10 @@
      ]
     ],
     "why": "Point as you say it. が marks the spot that is doing the hurting.",
-    "pl": {"n": "ここ 痛{いた}い", "en": "It hurts here"}
+    "pl": {
+     "n": "ここ 痛{いた}い",
+     "en": "It hurts here"
+    }
    },
    {
     "kj": [
@@ -2065,7 +2233,10 @@
      ]
     ],
     "why": "気分が悪い is feeling ill or nauseous, not being in a bad mood.",
-    "pl": {"n": "気分{きぶん} 悪{わる}い", "en": "I feel ill"}
+    "pl": {
+     "n": "気分{きぶん} 悪{わる}い",
+     "en": "I feel ill"
+    }
    },
    {
     "kj": [
@@ -2111,7 +2282,10 @@
      ]
     ],
     "why": "一日に — 'per day'. に turns a time span into a rate.",
-    "pl": {"n": "一日{いちにち} に 何回{なんかい}？", "en": "How many times a day?"}
+    "pl": {
+     "n": "一日{いちにち} に 何回{なんかい}？",
+     "en": "How many times a day?"
+    }
    },
    {
     "kj": [
@@ -2141,7 +2315,10 @@
      ]
     ],
     "why": "呼ぶ is to call someone over. Phoning is 電話します.",
-    "pl": {"n": "医者{いしゃ} 呼{よ}んで", "en": "Call a doctor"}
+    "pl": {
+     "n": "医者{いしゃ} 呼{よ}んで",
+     "en": "Call a doctor"
+    }
    },
    {
     "kj": [
@@ -2171,7 +2348,10 @@
      ]
     ],
     "why": "もう means 'already/now'. 大丈夫です covers everything from 'I'm fine' to 'no thanks'.",
-    "pl": {"n": "もう 大丈夫{だいじょうぶ}", "en": "I'm all right now"}
+    "pl": {
+     "n": "もう 大丈夫{だいじょうぶ}",
+     "en": "I'm all right now"
+    }
    }
   ]
  },
@@ -2201,7 +2381,10 @@
      ]
     ],
     "why": "Said only on a first meeting. Usually followed by よろしくお願いします.",
-    "pl": {"n": "はじめまして", "en": "Nice to meet you"}
+    "pl": {
+     "n": "はじめまして",
+     "en": "Nice to meet you"
+    }
    },
    {
     "kj": [
@@ -2231,7 +2414,10 @@
      ]
     ],
     "why": "Foreign names go in katakana. 私は is often dropped once it is obvious.",
-    "pl": {"n": "私{わたし} は ケビン", "en": "I'm Kevin"}
+    "pl": {
+     "n": "私{わたし} は ケビン",
+     "en": "I'm Kevin"
+    }
    },
    {
     "kj": [
@@ -2269,7 +2455,10 @@
      ]
     ],
     "why": "から for origin. イギリス comes from the Portuguese for 'English', not from 'UK'.",
-    "pl": {"n": "私{わたし} は イギリス から 来{き}た", "en": "I came from the UK"}
+    "pl": {
+     "n": "私{わたし} は イギリス から 来{き}た",
+     "en": "I came from the UK"
+    }
    },
    {
     "kj": [
@@ -2315,7 +2504,10 @@
      ]
     ],
     "why": "The honorific お on 仕事 is because it is the other person's job, not yours.",
-    "pl": {"n": "仕事{しごと} は 何{なに}？", "en": "What do you do for work?"}
+    "pl": {
+     "n": "仕事{しごと} は 何{なに}？",
+     "en": "What do you do for work?"
+    }
    },
    {
     "kj": [
@@ -2345,7 +2537,10 @@
      ]
     ],
     "why": "〜ています for something ongoing over a long period, not just this moment.",
-    "pl": {"n": "日本語{にほんご} 勉強{べんきょう} してる", "en": "I'm studying Japanese"}
+    "pl": {
+     "n": "日本語{にほんご} 勉強{べんきょう} してる",
+     "en": "I'm studying Japanese"
+    }
    },
    {
     "kj": [
@@ -2391,7 +2586,10 @@
      ]
     ],
     "why": "います for people and animals; あります for objects.",
-    "pl": {"n": "日本{にほん} に どのくらい いる の？", "en": "How long have you been in Japan?"}
+    "pl": {
+     "n": "日本{にほん} に どのくらい いる の？",
+     "en": "How long have you been in Japan?"
+    }
    },
    {
     "kj": [
@@ -2445,7 +2643,10 @@
      ]
     ],
     "why": "どこ takes で here because an activity happens there. どこに would mark a destination.",
-    "pl": {"n": "どこ で 日本語{にほんご} 勉強{べんきょう} する の？", "en": "Where do you study Japanese?"}
+    "pl": {
+     "n": "どこ で 日本語{にほんご} 勉強{べんきょう} する の？",
+     "en": "Where do you study Japanese?"
+    }
    },
    {
     "kj": [
@@ -2483,7 +2684,10 @@
      ]
     ],
     "why": "The plain present tense covers habits: do you drink, as a rule.",
-    "pl": {"n": "お酒{さけ} 飲{の}む？", "en": "Do you drink alcohol?"}
+    "pl": {
+     "n": "お酒{さけ} 飲{の}む？",
+     "en": "Do you drink alcohol?"
+    }
    },
    {
     "kj": [
@@ -2513,7 +2717,10 @@
      ]
     ],
     "why": "ましょう is 'let's'. 一緒に is a fixed adverb meaning together.",
-    "pl": {"n": "一緒{いっしょ} に 行{い}こう", "en": "Let's go together"}
+    "pl": {
+     "n": "一緒{いっしょ} に 行{い}こう",
+     "en": "Let's go together"
+    }
    },
    {
     "kj": [
@@ -2535,7 +2742,10 @@
      ]
     ],
     "why": "分かりません, not 知りません. The second sounds like refusing to engage.",
-    "pl": {"n": "ごめん、わからない", "en": "Sorry, I don't understand"}
+    "pl": {
+     "n": "ごめん、わからない",
+     "en": "Sorry, I don't understand"
+    }
    }
   ]
  },
@@ -2565,7 +2775,10 @@
      ]
     ],
     "why": "Gets attention, apologises, and thanks someone. The hardest-working word in Japanese.",
-    "pl": {"n": "ごめん", "en": "Sorry"}
+    "pl": {
+     "n": "ごめん",
+     "en": "Sorry"
+    }
    },
    {
     "kj": [
@@ -2595,7 +2808,10 @@
      ]
     ],
     "why": "度 is the counter for occasions. もう一度 — one more time.",
-    "pl": {"n": "もう 一度{いちど} 言{い}って", "en": "Say it once more"}
+    "pl": {
+     "n": "もう 一度{いちど} 言{い}って",
+     "en": "Say it once more"
+    }
    },
    {
     "kj": [
@@ -2625,7 +2841,10 @@
      ]
     ],
     "why": "もっと makes any adverb comparative: もっとゆっくり, もっと大きく.",
-    "pl": {"n": "もっと ゆっくり 話{はな}して", "en": "Speak more slowly"}
+    "pl": {
+     "n": "もっと ゆっくり 話{はな}して",
+     "en": "Speak more slowly"
+    }
    },
    {
     "kj": [
@@ -2655,7 +2874,10 @@
      ]
     ],
     "why": "なくす is to lose an object. 道に迷う is to lose your way.",
-    "pl": {"n": "財布{さいふ} なくした", "en": "I've lost my wallet"}
+    "pl": {
+     "n": "財布{さいふ} なくした",
+     "en": "I've lost my wallet"
+    }
    },
    {
     "kj": [
@@ -2685,7 +2907,10 @@
      ]
     ],
     "why": "〜てもらえますか is a soft request: could I receive the favour of you doing this.",
-    "pl": {"n": "手伝{てつだ}って もらえる？", "en": "Could you help me?"}
+    "pl": {
+     "n": "手伝{てつだ}って もらえる？",
+     "en": "Could you help me?"
+    }
    },
    {
     "kj": [
@@ -2723,7 +2948,10 @@
      ]
     ],
     "why": "話せます is the potential form — are you able to. Many speakers say 英語が話せますか with が.",
-    "pl": {"n": "英語{えいご} 話{はな}せる？", "en": "Can you speak English?"}
+    "pl": {
+     "n": "英語{えいご} 話{はな}せる？",
+     "en": "Can you speak English?"
+    }
    },
    {
     "kj": [
@@ -2745,7 +2973,10 @@
      ]
     ],
     "why": "Often more useful than asking someone to repeat themselves.",
-    "pl": {"n": "書{か}いて", "en": "Write it down"}
+    "pl": {
+     "n": "書{か}いて",
+     "en": "Write it down"
+    }
    },
    {
     "kj": [
@@ -2767,7 +2998,10 @@
      ]
     ],
     "why": "Softer than it looks in English. Perfectly polite on its own.",
-    "pl": {"n": "わからない", "en": "I don't know"}
+    "pl": {
+     "n": "わからない",
+     "en": "I don't know"
+    }
    },
    {
     "kj": [
@@ -2789,7 +3023,10 @@
      ]
     ],
     "why": "The bare て-form, shouted. Emergencies only.",
-    "pl": {"n": "助{たす}けて", "en": "Help!"}
+    "pl": {
+     "n": "助{たす}けて",
+     "en": "Help!"
+    }
    },
    {
     "kj": [
@@ -2835,7 +3072,10 @@
      ]
     ],
     "why": "交番 are small neighbourhood police posts, and the standard place to hand in lost property.",
-    "pl": {"n": "交番{こうばん} どこ？", "en": "Where's the police box?"}
+    "pl": {
+     "n": "交番{こうばん} どこ？",
+     "en": "Where's the police box?"
+    }
    }
   ]
  },
@@ -2889,7 +3129,10 @@
      ]
     ],
     "why": "今 takes no に. Nor do あした, きょう, まいにち — only specific clock times and dates do.",
-    "pl": {"n": "今{いま} 何時{なんじ}？", "en": "What time is it?"}
+    "pl": {
+     "n": "今{いま} 何時{なんじ}？",
+     "en": "What time is it?"
+    }
    },
    {
     "kj": [
@@ -2927,7 +3170,10 @@
      ]
     ],
     "why": "Here 何時 does take に, because a verb follows rather than です.",
-    "pl": {"n": "何時{なんじ} に 開{あ}く？", "en": "What time does it open?"}
+    "pl": {
+     "n": "何時{なんじ} に 開{あ}く？",
+     "en": "What time does it open?"
+    }
    },
    {
     "kj": [
@@ -2957,7 +3203,10 @@
      ]
     ],
     "why": "は on a time word contrasts it: tomorrow, as opposed to other days.",
-    "pl": {"n": "明日{あした} 暇{ひま}", "en": "I'm free tomorrow"}
+    "pl": {
+     "n": "明日{あした} 暇{ひま}",
+     "en": "I'm free tomorrow"
+    }
    },
    {
     "kj": [
@@ -2987,7 +3236,10 @@
      ]
     ],
     "why": "会う takes に for the person met as well: 友達に会います.",
-    "pl": {"n": "六時{ろくじ} に 会{あ}おう", "en": "Let's meet at six"}
+    "pl": {
+     "n": "六時{ろくじ} に 会{あ}おう",
+     "en": "Let's meet at six"
+    }
    },
    {
     "kj": [
@@ -3017,7 +3269,10 @@
      ]
     ],
     "why": "遅れます — I will be late. 遅いです means late in the day, or slow.",
-    "pl": {"n": "少{すこ}し 遅{おく}れる", "en": "I'll be a bit late"}
+    "pl": {
+     "n": "少{すこ}し 遅{おく}れる",
+     "en": "I'll be a bit late"
+    }
    },
    {
     "kj": [
@@ -3055,7 +3310,10 @@
      ]
     ],
     "why": "空いています — literally 'is open'. Used of schedules, seats and trains alike.",
-    "pl": {"n": "今週末{こんしゅうまつ} 空{あ}いてる？", "en": "Are you free this weekend?"}
+    "pl": {
+     "n": "今週末{こんしゅうまつ} 空{あ}いてる？",
+     "en": "Are you free this weekend?"
+    }
    },
    {
     "kj": [
@@ -3085,7 +3343,10 @@
      ]
     ],
     "why": "来 means coming: 来週 next week, 来年 next year, 来月 next month.",
-    "pl": {"n": "来週{らいしゅう} 忙{いそが}しい", "en": "I'm busy next week"}
+    "pl": {
+     "n": "来週{らいしゅう} 忙{いそが}しい",
+     "en": "I'm busy next week"
+    }
    },
    {
     "kj": [
@@ -3123,7 +3384,10 @@
      ]
     ],
     "why": "かかる covers both time taken and money costed.",
-    "pl": {"n": "どのくらい かかる？", "en": "How long does it take?"}
+    "pl": {
+     "n": "どのくらい かかる？",
+     "en": "How long does it take?"
+    }
    },
    {
     "kj": [
@@ -3145,7 +3409,10 @@
      ]
     ],
     "why": "No verb at all. また plus a time word is a complete goodbye.",
-    "pl": {"n": "また 明日{あした}", "en": "See you tomorrow"}
+    "pl": {
+     "n": "また 明日{あした}",
+     "en": "See you tomorrow"
+    }
    },
    {
     "kj": [
@@ -3175,7 +3442,10 @@
      ]
     ],
     "why": "Days of the week take に. 曜日 is the same 曜 in every one of them.",
-    "pl": {"n": "金曜日{きんようび} に 行{い}く", "en": "I'll go on Friday"}
+    "pl": {
+     "n": "金曜日{きんようび} に 行{い}く",
+     "en": "I'll go on Friday"
+    }
    }
   ]
  },
@@ -3213,7 +3483,10 @@
      ]
     ],
     "why": "で because the working happens there. に would just place the company on a map.",
-    "pl": {"n": "ロンドン の 会社{かいしゃ} で 働{はたら}いてる", "en": "I work at a company in London"}
+    "pl": {
+     "n": "ロンドン の 会社{かいしゃ} で 働{はたら}いてる",
+     "en": "I work at a company in London"
+    }
    },
    {
     "kj": [
@@ -3243,7 +3516,10 @@
      ]
     ],
     "why": "Job titles borrowed from English stay in katakana.",
-    "pl": {"n": "私{わたし} は プログラマー", "en": "I'm a programmer"}
+    "pl": {
+     "n": "私{わたし} は プログラマー",
+     "en": "I'm a programmer"
+    }
    },
    {
     "kj": [
@@ -3281,7 +3557,10 @@
      ]
     ],
     "why": "始まります — it starts. 始めます would mean someone starts it.",
-    "pl": {"n": "会議{かいぎ} は 十時{じゅうじ} に 始{はじ}まる", "en": "The meeting starts at ten"}
+    "pl": {
+     "n": "会議{かいぎ} は 十時{じゅうじ} に 始{はじ}まる",
+     "en": "The meeting starts at ten"
+    }
    },
    {
     "kj": [
@@ -3319,7 +3598,10 @@
      ]
     ],
     "why": "毎日 takes no に, the same as 今 and 明日.",
-    "pl": {"n": "毎日{まいにち} 漢字{かんじ} 勉強{べんきょう} する", "en": "I study kanji every day"}
+    "pl": {
+     "n": "毎日{まいにち} 漢字{かんじ} 勉強{べんきょう} する",
+     "en": "I study kanji every day"
+    }
    },
    {
     "kj": [
@@ -3349,7 +3631,10 @@
      ]
     ],
     "why": "この attaches to a noun; これ stands alone as one.",
-    "pl": {"n": "この 漢字{かんじ} 難{むずか}しい", "en": "This kanji is difficult"}
+    "pl": {
+     "n": "この 漢字{かんじ} 難{むずか}しい",
+     "en": "This kanji is difficult"
+    }
    },
    {
     "kj": [
@@ -3395,7 +3680,10 @@
      ]
     ],
     "why": "どう means 'how' and takes no particle, so it sits in the HOW block.",
-    "pl": {"n": "この 漢字{かんじ}、どう 読{よ}む の？", "en": "How do you read this kanji?"}
+    "pl": {
+     "n": "この 漢字{かんじ}、どう 読{よ}む の？",
+     "en": "How do you read this kanji?"
+    }
    },
    {
     "kj": [
@@ -3425,7 +3713,10 @@
      ]
     ],
     "why": "送る covers email, post and seeing someone off.",
-    "pl": {"n": "メール 送{おく}って", "en": "Send me the email"}
+    "pl": {
+     "n": "メール 送{おく}って",
+     "en": "Send me the email"
+    }
    },
    {
     "kj": [
@@ -3455,7 +3746,10 @@
      ]
     ],
     "why": "習う is learning from a teacher; 勉強する is studying under your own steam.",
-    "pl": {"n": "まだ 習{なら}ってる", "en": "I'm still learning"}
+    "pl": {
+     "n": "まだ 習{なら}ってる",
+     "en": "I'm still learning"
+    }
    },
    {
     "kj": [
@@ -3505,7 +3799,10 @@
      ]
     ],
     "why": "どういう意味ですか — the phrase that unlocks every other phrase.",
-    "pl": {"n": "これ、どういう 意味{いみ}？", "en": "What does this mean?"}
+    "pl": {
+     "n": "これ、どういう 意味{いみ}？",
+     "en": "What does this mean?"
+    }
    },
    {
     "kj": [
@@ -3535,7 +3832,10 @@
      ]
     ],
     "why": "まだ plus a negative means 'not yet' rather than 'still not'.",
-    "pl": {"n": "まだ 読{よ}めない", "en": "I can't read it yet"}
+    "pl": {
+     "n": "まだ 読{よ}めない",
+     "en": "I can't read it yet"
+    }
    }
   ]
  },
@@ -3581,7 +3881,10 @@
      ]
     ],
     "why": "The skeleton sentence: WHO, TIME, VERB. Everything else is an addition to this.",
-    "pl": {"n": "私{わたし} は 六時{ろくじ} に 起{お}きる", "en": "I get up at six"}
+    "pl": {
+     "n": "私{わたし} は 六時{ろくじ} に 起{お}きる",
+     "en": "I get up at six"
+    }
    },
    {
     "kj": [
@@ -3611,7 +3914,10 @@
      ]
     ],
     "why": "住む always takes に, and always appears as 住んでいます rather than 住みます.",
-    "pl": {"n": "ロンドン に 住{す}んでる", "en": "I live in London"}
+    "pl": {
+     "n": "ロンドン に 住{す}んでる",
+     "en": "I live in London"
+    }
    },
    {
     "kj": [
@@ -3665,7 +3971,10 @@
      ]
     ],
     "why": "Five blocks, five jobs, in order. で the location of the action, と the person you did it with.",
-    "pl": {"n": "私{わたし} は カフェ で 友達{ともだち} と コーヒー を 飲{の}んだ", "en": "I drank coffee with my friend at a cafe"}
+    "pl": {
+     "n": "私{わたし} は カフェ で 友達{ともだち} と コーヒー を 飲{の}んだ",
+     "en": "I drank coffee with my friend at a cafe"
+    }
    },
    {
     "kj": [
@@ -3703,7 +4012,10 @@
      ]
     ],
     "why": "〜の後で means 'after'. The で marks the time frame the action sits inside.",
-    "pl": {"n": "夕食{ゆうしょく} の 後{あと} で 皿{さら} を 洗{あら}う", "en": "I wash the dishes after dinner"}
+    "pl": {
+     "n": "夕食{ゆうしょく} の 後{あと} で 皿{さら} を 洗{あら}う",
+     "en": "I wash the dishes after dinner"
+    }
    },
    {
     "kj": [
@@ -3741,7 +4053,10 @@
      ]
     ],
     "why": "近い measures from somewhere, so it pairs with から.",
-    "pl": {"n": "私{わたし} の 家{いえ} は 駅{えき} から 近{ちか}い", "en": "My house is near the station"}
+    "pl": {
+     "n": "私{わたし} の 家{いえ} は 駅{えき} から 近{ちか}い",
+     "en": "My house is near the station"
+    }
    },
    {
     "kj": [
@@ -3779,7 +4094,10 @@
      ]
     ],
     "why": "帰る is specifically to return home or to where you belong. 行く is just going.",
-    "pl": {"n": "七時{しちじ} に 家{いえ} へ 帰{かえ}る", "en": "I go home at seven"}
+    "pl": {
+     "n": "七時{しちじ} に 家{いえ} へ 帰{かえ}る",
+     "en": "I go home at seven"
+    }
    },
    {
     "kj": [
@@ -3809,7 +4127,10 @@
      ]
     ],
     "why": "が rather than は: you are pointing something out, not commenting on a known topic.",
-    "pl": {"n": "部屋{へや} 暗{くら}い", "en": "The room is dark"}
+    "pl": {
+     "n": "部屋{へや} 暗{くら}い",
+     "en": "The room is dark"
+    }
    },
    {
     "kj": [
@@ -3843,7 +4164,10 @@
      ]
     ],
     "why": "〜ています here is the true present continuous: happening at this moment.",
-    "pl": {"n": "今{いま} 料理{りょうり} 作{つく}ってる", "en": "I'm cooking right now"}
+    "pl": {
+     "n": "今{いま} 料理{りょうり} 作{つく}ってる",
+     "en": "I'm cooking right now"
+    }
    },
    {
     "kj": [
@@ -3873,7 +4197,10 @@
      ]
     ],
     "why": "開けます is someone opening it; 開きます is it opening by itself.",
-    "pl": {"n": "窓{まど} 開{あ}けて", "en": "Open the window"}
+    "pl": {
+     "n": "窓{まど} 開{あ}けて",
+     "en": "Open the window"
+    }
    },
    {
     "kj": [
@@ -3931,7 +4258,10 @@
      ]
     ],
     "why": "朝 as a general time of day takes no に. 朝六時に would.",
-    "pl": {"n": "朝{あさ} 何{なに} 飲{の}む？", "en": "What do you drink in the morning?"}
+    "pl": {
+     "n": "朝{あさ} 何{なに} 飲{の}む？",
+     "en": "What do you drink in the morning?"
+    }
    }
   ]
  },
@@ -3969,7 +4299,10 @@
      ]
     ],
     "why": "も replaces は here. You never write 私はも.",
-    "pl": {"n": "私{わたし} も そう 思{おも}う", "en": "I think so too"}
+    "pl": {
+     "n": "私{わたし} も そう 思{おも}う",
+     "en": "I think so too"
+    }
    },
    {
     "kj": [
@@ -3999,7 +4332,10 @@
      ]
     ],
     "why": "好き is an adjective, not a verb, so what you like takes が and never を.",
-    "pl": {"n": "和食{わしょく} 好{す}き", "en": "I like Japanese food"}
+    "pl": {
+     "n": "和食{わしょく} 好{す}き",
+     "en": "I like Japanese food"
+    }
    },
    {
     "kj": [
@@ -4029,7 +4365,10 @@
      ]
     ],
     "why": "あまり always pairs with a negative ending. On its own it is incomplete.",
-    "pl": {"n": "あまり 好{す}き じゃない", "en": "I don't like it much"}
+    "pl": {
+     "n": "あまり 好{す}き じゃない",
+     "en": "I don't like it much"
+    }
    },
    {
     "kj": [
@@ -4059,7 +4398,10 @@
      ]
     ],
     "why": "面白い covers interesting and funny. Context does the separating.",
-    "pl": {"n": "それ 面白{おもしろ}い", "en": "That's interesting"}
+    "pl": {
+     "n": "それ 面白{おもしろ}い",
+     "en": "That's interesting"
+    }
    },
    {
     "kj": [
@@ -4089,7 +4431,10 @@
      ]
     ],
     "why": "Past tense, because the tiring already happened and you are in its result.",
-    "pl": {"n": "私{わたし} は 疲{つか}れた", "en": "I'm tired"}
+    "pl": {
+     "n": "私{わたし} は 疲{つか}れた",
+     "en": "I'm tired"
+    }
    },
    {
     "kj": [
@@ -4111,7 +4456,10 @@
      ]
     ],
     "why": "嬉しい is your own feeling. For someone else's you would need 嬉しそうです.",
-    "pl": {"n": "うれしい", "en": "I'm glad"}
+    "pl": {
+     "n": "うれしい",
+     "en": "I'm glad"
+    }
    },
    {
     "kj": [
@@ -4133,7 +4481,10 @@
      ]
     ],
     "why": "楽しい to 楽しかった. The い-adjective carries the past tense, not the です.",
-    "pl": {"n": "楽{たの}しかった", "en": "It was fun"}
+    "pl": {
+     "n": "楽{たの}しかった",
+     "en": "It was fun"
+    }
    },
    {
     "kj": [
@@ -4163,7 +4514,10 @@
      ]
     ],
     "why": "と quotes the thought. Everything before it is what you think.",
-    "pl": {"n": "少{すこ}し 高{たか}い と 思{おも}う", "en": "I think it's a bit expensive"}
+    "pl": {
+     "n": "少{すこ}し 高{たか}い と 思{おも}う",
+     "en": "I think it's a bit expensive"
+    }
    },
    {
     "kj": [
@@ -4193,7 +4547,10 @@
      ]
     ],
     "why": "たい describes your own desire only. For other people, use 行きたがっています.",
-    "pl": {"n": "日本{にほん} へ 行{い}きたい", "en": "I want to go to Japan"}
+    "pl": {
+     "n": "日本{にほん} へ 行{い}きたい",
+     "en": "I want to go to Japan"
+    }
    },
    {
     "kj": [
@@ -4215,7 +4572,10 @@
      ]
     ],
     "why": "Agreement, reassurance, or a polite refusal. Tone decides which.",
-    "pl": {"n": "大丈夫{だいじょうぶ}", "en": "That's fine"}
+    "pl": {
+     "n": "大丈夫{だいじょうぶ}",
+     "en": "That's fine"
+    }
    }
   ]
  }

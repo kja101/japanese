@@ -269,12 +269,26 @@ def mark(s):
     s.pop("jr", None); s.pop("er", None)
     return s
 
+def check_furigana(where, n):
+    """A reading must hang off the kanji it reads, so 冷{つめ}たい and never 冷たい{つめたい},
+    and no kanji may go bare. Otherwise NOTE_RE cannot strip it: the braces reach the page
+    and the kana and romaji lines show raw kanji. Every other field is checked this way;
+    the plain-form lines were not, which is how two of them shipped broken."""
+    for m in re.finditer(r".\{[^}]*\}", n):
+        if not re.match(r"[\u4e00-\u9fff々ヶ]\{", m.group(0)):
+            raise SystemExit(f"{where}: reading does not attach to a kanji: {m.group(0)!r} in {n!r}")
+    bare = re.findall(r"[\u4e00-\u9fff々ヶ]", NOTE_RE.sub("", n))
+    if bare:
+        raise SystemExit(f"{where}: kanji with no reading {''.join(bare)!r} in {n!r}")
+
 def sentence_builder_sentences():
     """The 120 core sentences, from data/sentences-builder.json, grouped by their topic."""
     out = {}
     for t in load("sentences-builder.json"):
         for i, s in enumerate(t["sents"]):
             s = dict(s)
+            if s.get("pl"):
+                check_furigana(f"sentences-builder.json {t['id']}-{i} plain form", s["pl"]["n"])
             enc = s.pop("enc")
             s["id"] = f"s{t['id']}-{i}"
             s["en"] = natural_en.get(f"{t['id']}-{i}") or " ".join(x[1] for x in enc)
@@ -597,12 +611,16 @@ def krRomaji(kana):
         out = []
         for i, ch in enumerate(s):
             if ch in "ゃゅょ" and out:
-                out[-1] = out[-1][:-1] + {"ゃ":"ya","ゅ":"yu","ょ":"yo"}[ch] if out[-1].endswith("i") else out[-1]
+                # しゃ is "sha", ちょ is "cho", じゅ is "ju", but きゃ is "kya": the sh/ch/j
+                # rows drop the i, the rest keep a y. Same rule as krRomaji in common.js.
+                b, v = out[-1], {"ゃ": "a", "ゅ": "u", "ょ": "o"}[ch]
+                if b.endswith("i"):
+                    out[-1] = (b[:-1] if b in ("shi", "chi", "ji") else b[:-1] + "y") + v
             elif ch == "ー" and out and out[-1]:
                 out.append(out[-1][-1])
             elif ch == "っ":
                 # the doubled letter comes from the next syllable, exactly as krRomaji in common.js does it:
-                # がっこう is "gakkou", and before ち-row sounds it is "t" (まっちゃ is "matcha")
+                # がっこう is "gakkou", and before a ち-row sound it is "t" (まっちゃ is "matcha")
                 r = conv(s[i + 1:i + 3])
                 out.append("t" if r.startswith("ch") else (r[0] if r else ""))
             else:
