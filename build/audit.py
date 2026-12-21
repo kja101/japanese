@@ -63,6 +63,25 @@ def walk():
                    "".join(s["kj"]), " ".join(x[1] for x in s["enc"]), jp, en, s)
 
 
+def phrasebook_errors():
+    """Every phrasebook line must split into 2 or 3 pipe fields (Japanese | English | tag),
+    and a line with a ___ slot must be fillable: either it carries a third field, or its
+    section has a swap-in word list. A line that does not split cleanly is silently
+    misread by the build, so it is an error here."""
+    errs = []
+    for c in load("phrasebook.json"):
+        for sec in c["phr"]:
+            has_words = bool((sec.get("words") or "").strip())
+            for i, line in enumerate(sec["items"].strip().split("\n")):
+                fields = line.split("|")
+                where = f"{c['id']} line {i + 1}"
+                if not 2 <= len(fields) <= 3:
+                    errs.append(f"{where}: {len(fields)} pipe fields (want 2 or 3): {line[:60]}")
+                elif "___" in fields[0] and len(fields) < 3 and not has_words:
+                    errs.append(f"{where}: slot line with no tag field and no word list in its section: {line[:60]}")
+    return errs
+
+
 def main():
     show_all = "--list" in sys.argv
     bad, total, concat = [], 0, []
@@ -93,7 +112,12 @@ def main():
             print(f"        only-JP {sorted(jp - enr)}  only-EN {sorted(enr - jp)}")
     for src, sid, n, marked in concat:
         print(f"CONCAT {src} [{sid}] {n} != {marked}")
-    return 1 if bad or concat else 0
+    pb = phrasebook_errors()
+    for e in pb:
+        print(f"PHRASEBOOK {e}")
+    if pb:
+        print(f"{len(pb)} phrasebook line-structure errors")
+    return 1 if bad or concat or pb else 0
 
 
 if __name__ == "__main__":
