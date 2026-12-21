@@ -115,11 +115,12 @@ table.wk td.n{text-align:right;white-space:nowrap;color:var(--muted);font-size:.
 </head>
 <body class="jb-page">
 <header class="top">
-  <h1>弱点</h1>
-  <p class="sub">What the study plan has learned about you: the kanji and words you keep getting wrong, in order. Nothing here is new material, and nothing is recorded that the study plan does not already know. Everything links to its card, so you can rewrite the story or read the word in context, which is what usually fixes it.</p>
+  <h1 lang="ja">弱点</h1>
+  <p class="sub">What the app has learned about you: the kanji and words you keep getting wrong, in order, plus what the particle drill and the listening practice have recorded. Nothing here is new material. Everything links to its card, so you can rewrite the story or read the word in context, which is what usually fixes it.</p>
 </header>
 <main id="main"></main>
 <footer><p>Read from this device\'s study progress. If you study on two devices, export and import on the study plan first, or each will only show its own.</p></footer>
+<script src="../assets/sentences.js"></script>
 <script src="../assets/common.js"></script>
 <script>
 const D=__DATA__, esc=jpEsc;
@@ -149,18 +150,45 @@ function table(list,render,empty){
   if(!list.length) return `<p class="empty">${empty}</p>`;
   return `<table class="wk"><thead><tr><th></th><th>What it is</th><th class="n">Trouble</th></tr></thead><tbody>${list.map(render).join("")}</tbody></table>`;
 }
+const dayKey=(t=Date.now())=>{ const d=new Date(t-4*3600e3); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+function streak(){ let n=0, t=Date.now(); if(!(S.log||{})[dayKey(t)]) t-=864e5; while((S.log||{})[dayKey(t)]){ n++; t-=864e5; } return n; }
+function practicePanel(){
+  const P=practiceLoad();
+  const prow=Object.entries(P.p).filter(([,r])=>r.seen>0).sort((a,b)=>(a[1].right/a[1].seen)-(b[1].right/b[1].seen));
+  const dSeen=prow.reduce((n,[,r])=>n+r.seen,0), dRight=prow.reduce((n,[,r])=>n+r.right,0);
+  const byId={}; if(typeof JP_SENTENCES!=="undefined") for(const s of JP_SENTENCES) byId[s.id]=s;
+  const missed=Object.entries(P.l.miss||{}).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(!dSeen&&!P.l.heard) return `<div class="panel"><h3>Particles and listening</h3>
+    <p class="empty">Nothing yet. The <a href="drill.html">particle drill</a> and <a href="listening.html">listening practice</a> keep their own records, and they will show here.</p></div>`;
+  return `<div class="panel"><h3>Particles and listening</h3>
+    <div class="nums"><div><b>${dSeen?Math.round(dRight/dSeen*100)+"%":"–"}</b><span>drill right (${dRight}/${dSeen})</span></div>
+      <div><b>${P.l.heard?Math.round(P.l.got/P.l.heard*100)+"%":"–"}</b><span>listening first time (${P.l.got}/${P.l.heard})</span></div></div>
+    ${prow.length?`<table class="wk"><thead><tr><th>Particle</th><th>Seen</th><th class="n">Right</th></tr></thead><tbody>
+      ${prow.map(([p,r])=>`<tr><td class="j">${esc(p)}</td><td>${r.seen}</td><td class="n">${Math.round(r.right/r.seen*100)}%</td></tr>`).join("")}</tbody></table>
+      <p class="advice">Weakest first. Five minutes on the worst set in the <a href="drill.html">particle drill</a> usually moves it; the drill opens on that set by itself.</p>`:""}
+    ${missed.length?`<p class="advice">Sentences you miss most when listening:</p><ul>
+      ${missed.map(([id,n])=>{ const s=byId[id]; if(!s) return ""; const jp=s.kj?s.kj.join(""):jpPlainOf(s.n).replace(/ /g,"");
+        return `<li><a href="sentence-builder.html?from=wk#${esc(s.sec)}">${esc(jp)}</a> — missed ${n}× · ${esc(s.en)}</li>`; }).join("")}</ul>`:""}
+  </div>`;
+}
 function render(){
   const kan=rows(id=>id.startsWith("m:")||id.startsWith("w:")||id.startsWith("pk:"));
   const wrd=rows(id=>id.startsWith("v:")||id.startsWith("pv:"));
   const all=cards.length, leeches=cards.filter(([,c])=>(c.lapses||0)>=4).length;
   const slips=cards.reduce((n,[,c])=>n+(c.lapses||0),0);
   const days=Object.keys(S.log||{}).length, done=Object.values(S.log||{}).reduce((a,b)=>a+b,0);
+  const wordsStarted=cards.filter(([id])=>id.startsWith("v:")||id.startsWith("pv:")).length;
+  let starred=0; try{ starred=JSON.parse(localStorage.getItem("phrasebook-stars")||"[]").filter(id=>!String(id).startsWith("p:")).length; }catch(e){}
+  const P=practiceLoad();
+  const dSeen=Object.values(P.p).reduce((n,r)=>n+r.seen,0), dRight=Object.values(P.p).reduce((n,r)=>n+r.right,0);
   document.getElementById("main").innerHTML=`
   <div class="panel"><h3>Where you are</h3>
-    <div class="nums"><div><b>${all}</b><span>cards started</span></div><div><b>${slips}</b><span>slips in total</span></div>
-      <div><b>${leeches}</b><span>keep coming back</span></div><div><b>${done}</b><span>reviews done</span></div><div><b>${days}</b><span>days studied</span></div></div>
+    <div class="nums"><div><b>${all}</b><span>cards started</span></div><div><b>${wordsStarted}</b><span>word cards among them</span></div><div><b>${streak()}</b><span>day streak</span></div><div><b>${slips}</b><span>slips in total</span></div>
+      <div><b>${leeches}</b><span>keep coming back</span></div><div><b>${done}</b><span>reviews done</span></div><div><b>${days}</b><span>days studied</span></div>
+      <div><b>${starred}</b><span>starred sentences</span></div><div><b>${dSeen?Math.round(dRight/dSeen*100)+"%":"–"}</b><span>drill right</span></div><div><b>${P.l.heard?Math.round(P.l.got/P.l.heard*100)+"%":"–"}</b><span>listening first time</span></div></div>
     ${all?"":`<p class="advice">Nothing yet. Once you have done a few days on the <a href="../kanji/learn.html">study plan</a>, this page fills itself in.</p>`}
   </div>
+  ${practicePanel()}
   <div class="panel"><h3>Kanji that keep coming back</h3>
     ${table(kan,kanjiRow,"Nothing troublesome yet.")}
     ${kan.length?`<p class="advice">For anything with four or more slips, rewrite the story in your own words on its card: a story you wrote is remembered far better than one you read. If two kanji keep swapping, open both and compare the look-alikes.</p>`:""}
