@@ -594,10 +594,10 @@ body.jb-on .keybar{display:flex}
 .jb-page .pp-c{background:rgba(127,127,127,.12);border-radius:4px;padding:4px 8px}
 .jb-page .pp-e{opacity:.75;font-size:.85rem}`; document.head.appendChild(st); })();
 
-// ---------- light or dark: follow the device, or choose ----------
-function jpTheme(){ try{ return localStorage.getItem("theme")||"auto"; }catch(e){ return "auto"; } }
+// ---------- light by default; dark, or follow the device, if you choose ----------
+function jpTheme(){ try{ return localStorage.getItem("theme")||"light"; }catch(e){ return "light"; } }
 function jpSetTheme(t){
-  try{ if(t==="auto") localStorage.removeItem("theme"); else localStorage.setItem("theme",t); }catch(e){}
+  try{ localStorage.setItem("theme",t); }catch(e){}
   if(t==="auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme",t);
   document.querySelectorAll(".themebtn").forEach(b=>jpThemeLabel(b));
 }

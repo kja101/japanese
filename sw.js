@@ -5,9 +5,9 @@
 // saves each one the first time it is visited, so a first install stays small and the reference
 // pages still work offline once they have been opened. A new version of the site arrives as a new
 // worker, which saves the new files together and then takes over, so a page and its scripts always match.
-const VERSION = "aa5606c24f";
+const VERSION = "39a4a92f04";
 const CACHE = "japanese-" + VERSION;
-const FILES = ["./","./index.html","./manifest.webmanifest","./assets/icons/icon-192.png","./assets/icons/icon-512.png","./assets/icons/icon-180.png","./assets/common.js","./assets/search-index.js","./words/phrasebook.html","./assets/sentences.js","./kanji/learn.html","./kanji/learn-n5-n4.html","./words/phrase-guide.html","./kana/hiragana.html","./kana/katakana.html","./kana/kana-sounds.html","./kana/kana-words.html","./kana/katakana-words.html","./words/weakness.html","./words/drill.html","./words/listening.html","./words/patterns.html","./words/grammar.html","./assets/common.js?v=a6c983fad3","./assets/search-index.js?v=3c8e7ea7ce","./assets/sentences.js?v=42039e3fce"];
+const FILES = ["./","./index.html","./manifest.webmanifest","./assets/icons/icon-192.png","./assets/icons/icon-512.png","./assets/icons/icon-180.png","./assets/common.js","./assets/search-index.js","./words/phrasebook.html","./assets/sentences.js","./kanji/learn.html","./kanji/learn-n5-n4.html","./words/phrase-guide.html","./kana/hiragana.html","./kana/katakana.html","./kana/kana-sounds.html","./kana/kana-words.html","./kana/katakana-words.html","./words/weakness.html","./words/drill.html","./words/listening.html","./words/patterns.html","./words/grammar.html","./assets/common.js?v=e77773c61b","./assets/search-index.js?v=3c8e7ea7ce","./assets/sentences.js?v=42039e3fce"];
 self.addEventListener("install", e => {
   // one by one, so one failure can't stop the rest from being saved
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => c.add(new Request(f, { cache: "reload" })).catch(() => null)))).then(() => self.skipWaiting()));

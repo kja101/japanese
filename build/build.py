@@ -38,7 +38,8 @@ SENTENCES_VERSION = ""
 COMMON_VERSION = ""   # set once assets/common.js is written; pages load common.js?v=<version> so a page and its script always match
 
 THEME_BOOT = ('<script>try{var t=localStorage.getItem("theme");'
-              'if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>')
+              'if(t==="dark")document.documentElement.setAttribute("data-theme","dark");'
+              'else if(t!=="auto")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>')
 
 def _theme_rules(inner, prefix):
     """Prefix every selector in a block of CSS rules, so a theme attribute on <html> can switch it on or off."""
