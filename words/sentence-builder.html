@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.setAttribute("data-theme","dark");else if(t!=="auto")document.documentElement.setAttribute("data-theme","light")}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sentence builder: 1,562 sentences in colour-coded blocks</title><style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -262,7 +262,7 @@ body{background:var(--bg);color:var(--ink)}
  window.doSearch=function(){ clearTimeout(searchTimer); searchTimer=setTimeout(function(){ if(window.render) window.render(); },180); };
  q.addEventListener('input',window.doSearch);
 })();
-</script><script src="../assets/common.js?v=a6c983fad3"></script>
+</script><script src="../assets/common.js?v=e77773c61b"></script>
 <script>
 
 
